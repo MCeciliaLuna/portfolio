@@ -134,6 +134,13 @@ const data = {
   "certifications": [
     {
       id: uuidv4(),
+      "title": "Diplomatura en Product Management",
+      "institution": "Centro de E-Learning UTN-BA",
+      "year": "2026",
+      "imageUrl": "/images/certificates/product-management-certificado.jpg"
+    },
+    {
+      id: uuidv4(),
       "title": "Especialización en Claude Code",
       "institution": "Rolling Code School",
       "year": "2026",

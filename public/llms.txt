@@ -6,7 +6,7 @@
 
 - [Inicio](https://mcecilialuna-dev.netlify.app/#hero): Presentación y perfil profesional.
 - [Sobre mí](https://mcecilialuna-dev.netlify.app/#about): Descripción de perfil y aptitudes clave (Creatividad, Adaptabilidad, Curiosidad, Colaboración, Detallismo).
-- [Certificaciones](https://mcecilialuna-dev.netlify.app/#certifications): Formación y certificados (Especialización en Claude Code, Prompt Engineering, Desarrollo Web UX/UI, Agile Management, JS y React Avanzado, Full Stack Web Developer).
+- [Certificaciones](https://mcecilialuna-dev.netlify.app/#certifications): Formación y certificados (Diplomatura en Product Management, Especialización en Claude Code, Prompt Engineering, Desarrollo Web UX/UI, Agile Management, JS y React Avanzado, Full Stack Web Developer).
 - [Skills](https://mcecilialuna-dev.netlify.app/#skills): Tecnologías y habilidades principales (React, Next.js, Express.js, Node.js, MongoDB, Git, UX/UI, Agile, Docencia, IA aplicada, Automatización).
 - [Proyectos](https://mcecilialuna-dev.netlify.app/#projects): Galería de proyectos destacados (Sigmma.net, Bless Inmobiliaria, Procrastinant APP, etc.).
 - [Referencias](https://mcecilialuna-dev.netlify.app/#referencias): Testimonios de empleadores, compañeros y estudiantes, publicados con su consentimiento.
