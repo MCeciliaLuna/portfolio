@@ -30,6 +30,13 @@ const data = {
       "imageUrl": "/images/projects/idc_optimized.webp",
       "liveUrl": "https://iglesiadecristotuc.org/",
     },
+    {
+      id: uuidv4(),
+      "title": "Web informativa para asesor de ventas",
+      "description": "Page informativa mobile desarrollada con ReactJs",
+      "imageUrl": "/images/projects/web-asesor-santiago.png",
+      "liveUrl": "https://santiagoposse-rcmora.vercel.app/",
+    },
      {
       id: uuidv4(),
       "title": "Plan Go APP",
@@ -228,15 +235,6 @@ const data = {
       "startDate": "2026-03",
       "endDate": null
     },
-    {
-      id: uuidv4(),
-      "name": "Conti Latam",
-      "logo": "/images/companies/conti.webp",
-      "url": "https://contilatam.com/",
-      "role": "Desarrolladora de Front-end",
-      "startDate": "2024-11",
-      "endDate": "2025-12"
-    }
   ]
 };
 
