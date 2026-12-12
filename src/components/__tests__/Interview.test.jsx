@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import Interview from "../Interview";
 import data from "../../db/data.js";
 
@@ -57,29 +57,22 @@ const movimientoReducido = () =>
   }));
 
 describe("Interview", () => {
-  it("muestra el título, la frase y el video sin cargar (sin iframe) hasta hacer clic", () => {
+  it("muestra el título, la frase y el video ya cargado, sin botón de reproducir", () => {
     const { container } = render(<Interview />);
 
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(/entrevista como caso\s*de éxito de rolling\s*code school/i);
     expect(screen.getByText(data.interview.subtitle)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Reproducir entrevista" })).toBeInTheDocument();
-    expect(screen.getByText("Video cargado al hacer clic")).toBeInTheDocument();
-    expect(container.querySelector("iframe")).toBeNull();
-  });
-
-  it("al hacer clic carga el video con reproducción automática, conservando el minuto de inicio", () => {
-    const { container } = render(<Interview />);
-
-    fireEvent.click(screen.getByRole("button", { name: "Reproducir entrevista" }));
+    expect(screen.queryByRole("button", { name: "Reproducir entrevista" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Video cargado al hacer clic")).not.toBeInTheDocument();
 
     const iframe = container.querySelector("iframe");
     expect(iframe).not.toBeNull();
     expect(iframe).toHaveAttribute("title", data.interview.videoTitle);
+    expect(iframe).toHaveAttribute("loading", "lazy");
     const src = new URL(iframe.getAttribute("src"));
     expect(src.hostname).toBe("www.youtube.com");
-    expect(src.searchParams.get("autoplay")).toBe("1");
-    expect(src.searchParams.get("start")).toBe("231");
-    expect(screen.queryByRole("button", { name: "Reproducir entrevista" })).not.toBeInTheDocument();
+    expect(src.searchParams.get("start")).toBe("231"); // conserva el minuto de inicio
+    expect(src.searchParams.has("autoplay")).toBe(false); // no arranca solo
   });
 
   it("prepara el recorte de la mancha: un contorno y 7 gotas, decorativo", () => {

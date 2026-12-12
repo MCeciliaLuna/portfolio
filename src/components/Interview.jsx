@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import data from "../db/data.js";
 import { clamp } from "../utils/dealLayout";
 import { STAIN_DROPS, computeStain } from "../utils/stain";
@@ -19,21 +19,6 @@ const Interview = () => {
   const videoRef = useRef(null);
   const pathRef = useRef(null);
   const dropRefs = useRef([]);
-  const iframeRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
-
-  // El video se carga recién al hacer clic: sin tráfico de terceros ni peso hasta que se pide
-  const videoSrc = (() => {
-    const url = new URL(interview.videoUrl);
-    url.searchParams.set("autoplay", "1");
-    return url.toString();
-  })();
-
-  useEffect(() => {
-    if (playing) {
-      iframeRef.current?.focus();
-    }
-  }, [playing]);
 
   // La sección queda fija y la mancha crece desde el video con el scroll, revelando el panel oscuro
   useLayoutEffect(() => {
@@ -135,28 +120,14 @@ const Interview = () => {
           </div>
 
           <div ref={videoRef} className="interview-video">
-            {playing ? (
-              <iframe
-                ref={iframeRef}
-                id="interview-youtube-embed"
-                src={videoSrc}
-                title={interview.videoTitle}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className="interview-play"
-                  aria-label="Reproducir entrevista"
-                  onClick={() => setPlaying(true)}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-                </button>
-                <span className="interview-video-note">Video cargado al hacer clic</span>
-              </>
-            )}
+            <iframe
+              id="interview-youtube-embed"
+              src={interview.videoUrl}
+              title={interview.videoTitle}
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
           </div>
         </div>
       </div>
