@@ -10,7 +10,7 @@
 - [Presentación](https://mcecilialuna-dev.netlify.app/#presentacion): Programa desde 2022 y da clases de programación; descarga del CV.
 - [Cómo trabajo](https://mcecilialuna-dev.netlify.app/#como-trabajo): Cinco pasos: charlamos, definimos el alcance, diseño, desarrollo y publicamos.
 - [Proyectos](https://mcecilialuna-dev.netlify.app/#proyectos): Proyectos destacados: web institucional de SIGMMA (Next.js), Fundación Valores Para Mi Ciudad y Bless Inmobiliaria (React, backend propio y panel de gestión). Más proyectos en GitHub.
-- [Stack](https://mcecilialuna-dev.netlify.app/#stack): Diseño (UX/UI, Figma, sistemas de diseño); Front-end (React, Next.js, Vite, CSS); Back-end (Node.js, Express, MongoDB, Git); Producto e IA (Product Discovery, metodologías ágiles, Claude Code, Antigravity, GoHighLevel).
+- [Stack](https://mcecilialuna-dev.netlify.app/#stack): Diseño (UX/UI, sistemas de diseño); Front-end (React, Next.js, Vite, CSS); Back-end (Node.js, Express, MongoDB, Git); Producto e IA (Product Discovery, metodologías ágiles, Claude Code, Antigravity, GoHighLevel).
 - [Certificaciones](https://mcecilialuna-dev.netlify.app/#certificaciones): Diplomatura en Product Management, Especialización en Claude Code, Curso de Prompt Engineering, Diplomatura en Desarrollo Web UX/UI, Diplomatura Universitaria en Agile Management, JS y React Avanzado y Full Stack Web Developer.
 - [Entrevista](https://mcecilialuna-dev.netlify.app/#entrevista): Entrevista como caso de éxito de Rolling Code School.
 - [Contacto](https://mcecilialuna-dev.netlify.app/#contacto): Formulario de contacto y redes.
@@ -23,4 +23,4 @@
 
 - [LinkedIn](https://www.linkedin.com/in/mcecilialuna1/): Perfil profesional de LinkedIn.
 - [GitHub](https://github.com/MCeciliaLuna): Repositorio de proyectos.
-- [Email](mailto:lunama.cecilia@gmail.com): Contacto directo vía correo electrónico.
+- [Email](mailto:lunama.cecilia@live.com): Contacto directo vía correo electrónico.

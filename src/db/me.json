@@ -27,7 +27,7 @@
     },
     {
       "id": "email",
-      "url": "mailto:lunama.cecilia@gmail.com",
+      "url": "mailto:lunama.cecilia@live.com",
       "icon": "MailOutlined",
       "title": "Email"
     }
@@ -43,6 +43,11 @@
       "id": 4,
       "title": "Entrevista: caso de éxito",
       "url": "https://www.youtube.com/watch?v=4pwIPI3ecD8"
+    },
+    {
+      "id": 5,
+      "title": "Substack",
+      "url": "https://substack.com/@mcecilialuna"
     },
     {
       "id": 2,
