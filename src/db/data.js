@@ -29,11 +29,24 @@ const data = {
   "stack": {
     "titleLines": ["Con qué", "construyo."],
     "intro": "Elijo herramientas que hacen que tu web cargue rápido y sea fácil de mantener.",
-    "groups": [
-      { "label": "Diseño", "items": ["UX/UI", "Figma", "Sistemas de diseño"] },
-      { "label": "Front-end", "items": ["React", "Next.js", "Vite", "CSS"] },
-      { "label": "Back-end", "items": ["Node.js", "Express", "MongoDB", "Git"] },
-      { "label": "Producto e IA", "items": ["Product Discovery", "Metodologías ágiles", "Claude Code", "Antigravity", "GoHighLevel"] }
+    // Cada herramienta lleva el trazo de su ícono (atributo d de un <path> en viewBox 24×24)
+    "tools": [
+      { "group": "Diseño", "name": "UX/UI", "icon": "M4 4h16v16H4zM4 9h16M9 9v11" },
+      { "group": "Diseño", "name": "Figma", "icon": "M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" },
+      { "group": "Diseño", "name": "Sistemas de diseño", "icon": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
+      { "group": "Front-end", "name": "React", "icon": "M12 3a4 9 0 1 0 0 18a4 9 0 1 0 0-18M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0M12 12h.01" },
+      { "group": "Front-end", "name": "Next.js", "icon": "M8 17V7l8 10V7" },
+      { "group": "Front-end", "name": "Vite", "icon": "M13 3L5 14h6l-1 7 8-11h-6z" },
+      { "group": "Front-end", "name": "CSS", "icon": "M9 4L7 20M17 4l-2 16M4 9h16M3 15h16" },
+      { "group": "Back-end", "name": "Node.js", "icon": "M12 3l8 4.5v9L12 21l-8-4.5v-9z" },
+      { "group": "Back-end", "name": "Express", "icon": "M4 12h13M12 6l6 6-6 6" },
+      { "group": "Back-end", "name": "MongoDB", "icon": "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" },
+      { "group": "Back-end", "name": "Git", "icon": "M6 3v12M6 15a3 3 0 1 0 0 6a3 3 0 0 0 0-6M18 9a3 3 0 1 0 0-6a3 3 0 0 0 0 6M18 9a9 9 0 0 1-9 9" },
+      { "group": "Producto e IA", "name": "Product Discovery", "icon": "M10 4a6 6 0 1 0 0 12a6 6 0 0 0 0-12M15 15l5 5" },
+      { "group": "Producto e IA", "name": "Metodologías ágiles", "icon": "M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" },
+      { "group": "Producto e IA", "name": "Claude Code", "icon": "M4 5h16v14H4zM8 10l3 2-3 2M13 15h4" },
+      { "group": "Producto e IA", "name": "Antigravity", "icon": "M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M3 12c0-2 4-4 9-4M21 12c0 2-4 4-9 4" },
+      { "group": "Producto e IA", "name": "GoHighLevel", "icon": "M4 5h16l-6 8v6l-4-2v-4z" }
     ]
   },
   "interview": {

@@ -1,0 +1,127 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { render, act, fireEvent, within } from "@testing-library/react";
+import Stack from "../Stack";
+import data from "../../db/data.js";
+
+// El setup trae un IntersectionObserver inerte: acá se captura para avisar «entró en pantalla»
+let entrar;
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(callback) {
+        entrar = () => callback([{ isIntersecting: true }]);
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+  );
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+const items = (container) => [...container.querySelectorAll(".stack-orb-i")];
+const centro = (container) => container.querySelector(".stack-orb-s.stack-on .stack-orb-t")?.textContent;
+
+describe("Stack", () => {
+  it("dibuja las 16 herramientas en círculo, equiespaciadas y decorativas", () => {
+    const { container } = render(<Stack />);
+
+    const lista = items(container);
+    expect(lista).toHaveLength(16);
+    expect(lista[0].style.getPropertyValue("--angle")).toBe("0.00deg");
+    expect(lista[4].style.getPropertyValue("--angle")).toBe("90.00deg");
+    expect(container.querySelector(".stack-orb")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("para el lector de pantalla ofrece una lista por grupos con las 16 herramientas", () => {
+    render(<Stack />);
+
+    const grupos = document.querySelectorAll(".stack-group");
+    expect(grupos).toHaveLength(4);
+    expect(within(grupos[0]).getByText("Diseño")).toBeInTheDocument();
+    expect(grupos[3]).toHaveTextContent("Claude Code");
+    const total = [...grupos].reduce((n, g) => n + g.querySelector("dd").textContent.split(" / ").length, 0);
+    expect(total).toBe(data.stack.tools.length);
+  });
+
+  it("el centro arranca en la primera herramienta y no gira hasta entrar en pantalla", () => {
+    const { container } = render(<Stack />);
+
+    expect(centro(container)).toBe("UX/UI");
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(centro(container)).toBe("UX/UI");
+    expect(container.querySelector(".stack-orb-w")).not.toHaveClass("stack-in");
+  });
+
+  it("al entrar, da una vuelta y el centro avanza una herramienta cada 1,1 s, cuatro veces", () => {
+    const { container } = render(<Stack />);
+
+    act(() => entrar());
+    expect(container.querySelector(".stack-orb-w")).toHaveClass("stack-in");
+
+    act(() => {
+      vi.advanceTimersByTime(1100);
+    });
+    expect(centro(container)).toBe("Figma");
+    act(() => {
+      vi.advanceTimersByTime(3300);
+    });
+    expect(centro(container)).toBe("Next.js"); // quinta: índice 4
+
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(centro(container)).toBe("Next.js"); // se detiene
+  });
+
+  it("al apuntar a una herramienta el centro la muestra y la vuelta se pausa; al salir se suelta", () => {
+    const { container } = render(<Stack />);
+    act(() => entrar());
+
+    const lista = items(container);
+    fireEvent.pointerEnter(lista[11]);
+    expect(centro(container)).toBe("Product Discovery");
+    expect(container.querySelector(".stack-orb")).toHaveClass("stack-paused");
+
+    act(() => {
+      vi.advanceTimersByTime(2200);
+    });
+    expect(centro(container)).toBe("Product Discovery"); // el ciclo no avanza mientras se apunta
+
+    fireEvent.pointerLeave(lista[11]);
+    expect(container.querySelector(".stack-orb")).not.toHaveClass("stack-paused");
+  });
+
+  it("sin IntersectionObserver la órbita igual da la vuelta", () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const { container } = render(<Stack />);
+
+    expect(container.querySelector(".stack-orb-w")).toHaveClass("stack-in");
+  });
+
+  it("con movimiento reducido no rota el centro", () => {
+    vi.stubGlobal("matchMedia", (query) => ({
+      matches: query.includes("reduce"),
+      media: query,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    }));
+    const { container } = render(<Stack />);
+    act(() => entrar());
+    act(() => {
+      vi.advanceTimersByTime(6000);
+    });
+
+    expect(centro(container)).toBe("UX/UI");
+  });
+});
