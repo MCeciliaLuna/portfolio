@@ -50,7 +50,7 @@ describe("MePage", () => {
     expect(portfolio).toHaveTextContent("01"); // el número; las letras animadas van con aria-hidden
 
     const entrevista = within(nav).getByRole("link", {
-      name: "Entrevista: caso de éxito, se abre en una pestaña nueva",
+      name: "Caso de éxito, se abre en una pestaña nueva",
     });
     expect(entrevista).toHaveAttribute("target", "_blank");
     expect(entrevista).toHaveAttribute("rel", "noopener noreferrer");
