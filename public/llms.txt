@@ -1,19 +1,26 @@
-# Cecilia Luna - Portfolio
+# María Cecilia Luna - Portfolio
 
-> Portfolio profesional de Cecilia Luna, Desarrolladora Full Stack especializada en React, Next.js, Node.js y Diseño UX/UI.
+> Portfolio de María Cecilia Luna (Cecilia Luna), desarrolladora full stack y diseñadora UX/UI de Tucumán, Argentina. Diseño y desarrollo webs para PyMEs y profesionales de Tucumán. Lema: «Vos contame, yo me encargo.»
 
-## Navegación Principal
+## Secciones de la página principal
 
-- [Inicio](https://mcecilialuna-dev.netlify.app/#hero): Presentación y perfil profesional.
-- [Sobre mí](https://mcecilialuna-dev.netlify.app/#about): Descripción de perfil y aptitudes clave (Creatividad, Adaptabilidad, Curiosidad, Colaboración, Detallismo).
-- [Certificaciones](https://mcecilialuna-dev.netlify.app/#certifications): Formación y certificados (Diplomatura en Product Management, Especialización en Claude Code, Prompt Engineering, Desarrollo Web UX/UI, Agile Management, JS y React Avanzado, Full Stack Web Developer).
-- [Skills](https://mcecilialuna-dev.netlify.app/#skills): Tecnologías y habilidades principales (React, Next.js, Express.js, Node.js, MongoDB, Git, UX/UI, Agile, Docencia, IA aplicada, Automatización).
-- [Proyectos](https://mcecilialuna-dev.netlify.app/#projects): Galería de proyectos destacados (Sigmma.net, Bless Inmobiliaria, Procrastinant APP, etc.).
-- [Referencias](https://mcecilialuna-dev.netlify.app/#referencias): Testimonios de empleadores, compañeros y estudiantes, publicados con su consentimiento.
-- [Contacto](https://mcecilialuna-dev.netlify.app/#contacto): Medios de contacto y redes sociales.
+- [Inicio](https://mcecilialuna-dev.netlify.app/#inicio): Presentación y llamado a contarle el proyecto.
+- [Empresas](https://mcecilialuna-dev.netlify.app/#empresas): Dónde trabajó o trabaja: SIGMMA (desarrolladora front-end, desde 05/2024), Instituto NOA (profesora, desde 08/2025), Iglesia de Cristo Tucumán (desarrolladora front-end, desde 11/2025), Bless Inmobiliaria (programadora full stack, desde 02/2026) y Fundación Valores Para Mi Ciudad (programadora full stack, desde 03/2026).
+- [Referencias](https://mcecilialuna-dev.netlify.app/#referencias): Testimonios de empleadores, compañeros y estudiantes, publicados con su consentimiento. La sección sólo aparece si hay referencias publicadas.
+- [Presentación](https://mcecilialuna-dev.netlify.app/#presentacion): Programa desde 2022 y da clases de programación; descarga del CV.
+- [Cómo trabajo](https://mcecilialuna-dev.netlify.app/#como-trabajo): Cinco pasos: charlamos, definimos el alcance, diseño, desarrollo y publicamos.
+- [Proyectos](https://mcecilialuna-dev.netlify.app/#proyectos): Proyectos destacados: web institucional de SIGMMA (Next.js), Fundación Valores Para Mi Ciudad y Bless Inmobiliaria (React, backend propio y panel de gestión). Más proyectos en GitHub.
+- [Stack](https://mcecilialuna-dev.netlify.app/#stack): Diseño (UX/UI, Figma, sistemas de diseño); Front-end (React, Next.js, Vite, CSS); Back-end (Node.js, Express, MongoDB, Git); Producto e IA (Product Discovery, metodologías ágiles, Claude Code, Antigravity, GoHighLevel).
+- [Certificaciones](https://mcecilialuna-dev.netlify.app/#certificaciones): Diplomatura en Product Management, Especialización en Claude Code, Curso de Prompt Engineering, Diplomatura en Desarrollo Web UX/UI, Diplomatura Universitaria en Agile Management, JS y React Avanzado y Full Stack Web Developer.
+- [Entrevista](https://mcecilialuna-dev.netlify.app/#entrevista): Entrevista como caso de éxito de Rolling Code School.
+- [Contacto](https://mcecilialuna-dev.netlify.app/#contacto): Formulario de contacto y redes.
+
+## Otras páginas
+
+- [Enlaces](https://mcecilialuna-dev.netlify.app/me): Portfolio, entrevista, blogs y redes en un solo lugar.
 
 ## Redes y Contacto
 
 - [LinkedIn](https://www.linkedin.com/in/mcecilialuna1/): Perfil profesional de LinkedIn.
-- [GitHub](https://github.com/MCeciliaLuna): Repositorio de proyectos de código abierto.
+- [GitHub](https://github.com/MCeciliaLuna): Repositorio de proyectos.
 - [Email](mailto:lunama.cecilia@gmail.com): Contacto directo vía correo electrónico.

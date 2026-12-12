@@ -1,0 +1,59 @@
+import { describe, it, expect } from "vitest";
+import { render, waitFor } from "@testing-library/react";
+import { HelmetProvider } from "react-helmet-async";
+import SEO from "../SEO";
+
+const SITE = "https://mcecilialuna-dev.netlify.app";
+
+// Helmet actualiza el <head> de forma asíncrona
+const meta = async (selector) => {
+  await waitFor(() => expect(document.head.querySelector(selector)).not.toBeNull());
+  return document.head.querySelector(selector).getAttribute("content");
+};
+
+const montar = (props) =>
+  render(
+    <HelmetProvider>
+      <SEO {...props} />
+    </HelmetProvider>
+  );
+
+describe("SEO", () => {
+  it("por defecto usa la imagen Open Graph de 1200×630 con URL absoluta, texto alternativo y medidas", async () => {
+    montar();
+
+    expect(await meta('meta[property="og:image"]')).toBe(`${SITE}/images/og.jpg`);
+    expect(await meta('meta[property="twitter:image"]')).toBe(`${SITE}/images/og.jpg`);
+    expect(await meta('meta[property="og:image:width"]')).toBe("1200");
+    expect(await meta('meta[property="og:image:height"]')).toBe("630");
+    expect(await meta('meta[property="og:image:type"]')).toBe("image/jpeg");
+    expect(await meta('meta[property="og:image:alt"]')).toMatch(/vos contame, yo me encargo/i);
+    expect(await meta('meta[property="twitter:image:alt"]')).toMatch(/PyMEs/);
+  });
+
+  it("completa con el dominio una imagen pasada como ruta relativa", async () => {
+    montar({ image: "/images/perfil-hero.webp", title: "Enlaces" });
+
+    expect(await meta('meta[property="og:image"]')).toBe(`${SITE}/images/perfil-hero.webp`);
+    // sin las medidas de la imagen por defecto, que no valen para otra imagen
+    expect(document.head.querySelector('meta[property="og:image:width"]')).toBeNull();
+    expect(await meta('meta[property="og:image:alt"]')).toBe("Enlaces");
+  });
+
+  it("respeta una imagen que ya viene con URL completa", async () => {
+    montar({ image: "https://ejemplo.test/foto.png" });
+
+    expect(await meta('meta[property="og:image"]')).toBe("https://ejemplo.test/foto.png");
+  });
+
+  it("arma la URL canónica con el dominio: sin barra final en la raíz y con la ruta en las demás", async () => {
+    const { unmount } = montar({ url: "/" });
+    await waitFor(() => expect(document.head.querySelector('link[rel="canonical"]')).not.toBeNull());
+    expect(document.head.querySelector('link[rel="canonical"]').getAttribute("href")).toBe(SITE);
+    unmount();
+
+    montar({ url: "/me" });
+    await waitFor(() => expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`${SITE}/me`));
+    expect(await meta('meta[property="og:url"]')).toBe(`${SITE}/me`);
+  });
+});
