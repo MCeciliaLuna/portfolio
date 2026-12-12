@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { Suspense, lazy } from "react";
-import { render, screen, act } from "@testing-library/react";
+import { render, screen, act, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Navbar from "../Navbar";
 import { resetReferencesCache } from "../../services/referencesApi";
@@ -87,29 +87,71 @@ describe("Navbar: link de la sección activa", () => {
     vi.unstubAllGlobals();
   });
 
-  it("resalta las secciones eager al hacer scroll", async () => {
+  const abrirMenu = () => fireEvent.click(screen.getByRole("button", { name: "Abrir menú de navegación" }));
+
+  it("marca en el menú la sección activa (secciones eager)", async () => {
     renderPagina();
     await screen.findByText("Proyectos", { selector: "section" });
 
     intersectar("presentacion");
+    abrirMenu();
 
-    expect(screen.getByRole("link", { name: "Presentación" })).toHaveClass("active");
-    expect(screen.getByRole("link", { name: "Inicio" })).not.toHaveClass("active");
+    expect(screen.getByRole("link", { name: /Presentación/ })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("link", { name: /Inicio/ })).not.toHaveAttribute("aria-current");
   });
 
-  it("resalta las secciones lazy que se montan después del Navbar", async () => {
+  it("marca en el menú las secciones lazy que se montan después del Navbar", async () => {
     renderPagina();
     await screen.findByText("Proyectos", { selector: "section" });
+    abrirMenu();
 
     for (const [id, nombre] of [
-      ["certificaciones", "Certificaciones"],
-      ["stack", "Stack"],
-      ["proyectos", "Proyectos"],
-      ["entrevista", "Entrevista"],
+      ["certificaciones", /Certificaciones/],
+      ["stack", /Stack/],
+      ["proyectos", /Proyectos/],
+      ["entrevista", /Entrevista/],
     ]) {
       intersectar(id);
-      expect(screen.getByRole("link", { name: nombre })).toHaveClass("active");
-      expect(screen.getByRole("link", { name: "Presentación" })).not.toHaveClass("active");
+      expect(screen.getByRole("link", { name: nombre })).toHaveAttribute("aria-current", "true");
+      expect(screen.getByRole("link", { name: /Presentación/ })).not.toHaveAttribute("aria-current");
     }
+  });
+
+  it("el menú numera las secciones, oculta Referencias sin datos y se cierra con Escape devolviendo el foco", async () => {
+    renderPagina();
+    await screen.findByText("Proyectos", { selector: "section" });
+    const abrir = screen.getByRole("button", { name: "Abrir menú de navegación" });
+    expect(abrir).toHaveAttribute("aria-expanded", "false");
+
+    abrirMenu();
+
+    const menu = screen.getByRole("dialog", { name: "Menú de navegación" });
+    expect(menu).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cerrar menú" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "01 Inicio" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "09 Contacto" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Referencias/ })).not.toBeInTheDocument();
+    expect(document.querySelector("main")).not.toBeNull();
+
+    vi.useFakeTimers();
+    fireEvent.keyDown(document, { key: "Escape" });
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    vi.useRealTimers();
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(abrir).toHaveFocus();
+  });
+
+  it("muestra el nombre, el sobre para escribir y el botón Charlemos", () => {
+    renderPagina();
+    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveTextContent("María Cecilia Luna");
+    expect(screen.getByRole("link", { name: "Escribime" })).toHaveAttribute("href", expect.stringMatching(/^mailto:/));
+    // Arriba de todo el botón volver arriba existe pero no se ve ni recibe foco
+    const volver = document.querySelector(".nav-totop");
+    expect(volver).toHaveAttribute("aria-label", "Volver arriba");
+    expect(volver).not.toHaveClass("nav-on");
+    expect(volver).toHaveAttribute("tabindex", "-1");
   });
 });

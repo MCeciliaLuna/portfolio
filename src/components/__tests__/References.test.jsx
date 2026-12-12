@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import References from "../References";
 import Navbar from "../Navbar";
@@ -137,8 +137,10 @@ describe("Navbar con referencias", () => {
   it("muestra el link Referencias cuando hay referencias publicadas", async () => {
     global.fetch.mockResolvedValueOnce(apiResponse([referenciaComun]));
     renderNavbar();
+    // Los links viven en el menú a pantalla completa
+    fireEvent.click(screen.getByRole("button", { name: "Abrir menú de navegación" }));
 
-    expect(await screen.findByRole("link", { name: "Referencias" })).toHaveAttribute(
+    expect(await screen.findByRole("link", { name: "03 Referencias" })).toHaveAttribute(
       "href",
       "#referencias"
     );
@@ -153,7 +155,10 @@ describe("Navbar con referencias", () => {
     global.fetch.mockResolvedValueOnce(apiResponse([]));
     renderNavbar();
 
+    fireEvent.click(screen.getByRole("button", { name: "Abrir menú de navegación" }));
+
     await waitFor(() => expect(global.fetch).toHaveBeenCalled());
-    expect(screen.queryByRole("link", { name: "Referencias" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "03 Presentación" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Referencias/ })).not.toBeInTheDocument();
   });
 });

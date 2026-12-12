@@ -1,227 +1,74 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import data from "../db/data.js";
 
 import SplitHeading from "./SplitHeading";
 import { shouldPlayLoader } from "../utils/loaderState";
 import "./Hero.css";
 
+const scrollToSection = (event, id) => {
+  event.preventDefault();
+  const element = document.getElementById(id);
+  if (element) {
+    const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  }
+};
+
+// Composición del wireframe v1.0: bajada y botones a la izquierda, retrato sobre un círculo en el
+// centro y el lema a la derecha. Con loader, todo entra cuando el loader libera la pantalla (2,4 s).
 const Hero = () => {
   const { hero } = data;
-  const heroRef = useRef(null);
-  // Si el loader va a correr, el titular espera a que libere la pantalla (design system: 2,4 s)
-  const [titleDelay] = useState(() => (shouldPlayLoader() ? 2400 : 0));
+  const [withLoader] = useState(shouldPlayLoader);
+  const [entered, setEntered] = useState(false);
 
-  // Configuration for 5 shapes representing the color palette
-  const shapesData = [
-    {
-      id: 1,
-      wrapperClass: "hero-b-shape-1-wrapper",
-      color: "radial-gradient(circle, rgba(var(--accent-pink-rgb), 0.16), transparent 70%)" // Pink
-    },
-    {
-      id: 2,
-      wrapperClass: "hero-b-shape-2-wrapper",
-      color: "radial-gradient(circle, rgba(var(--accent-orange-rgb), 0.20), transparent 70%)" // Orange
-    },
-    {
-      id: 3,
-      wrapperClass: "hero-b-shape-3-wrapper",
-      color: "radial-gradient(circle, rgba(var(--purple-dark-rgb), 0.18), transparent 70%)" // Purple
-    },
-    {
-      id: 4,
-      wrapperClass: "hero-b-shape-4-wrapper",
-      color: "radial-gradient(circle, rgba(var(--accent-green-rgb), 0.16), transparent 70%)" // Lime/Green
-    },
-    {
-      id: 5,
-      wrapperClass: "hero-b-shape-5-wrapper",
-      color: "radial-gradient(circle, rgba(var(--accent-orange-rgb), 0.18), transparent 70%)" // Secondary Orange/Yellow
-    }
-  ];
-
-  // Dynamic ref arrays: cada shape se asigna por índice en su callback ref,
-  // así no hace falta vaciarlos durante el render
-  const shapeRefs = useRef([]);
-  const wrapperRefs = useRef([]);
-
-  const handleLinkClick = (e, href) => {
-    e.preventDefault();
-    const id = href.replace("#", "");
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
+  // Un cuadro después de montar, para que la transición de entrada arranque desde el estado inicial
   useEffect(() => {
-    const heroElement = heroRef.current;
-    if (!heroElement) {return;}
-
-    // Respect prefers-reduced-motion
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) {return;}
-
-    // Estado de repulsión persistente para cada shape — interpolado con lerp
-    const shapeStates = shapeRefs.current.map(() => ({
-      currentX: 0,
-      currentY: 0,
-      targetX: 0,
-      targetY: 0,
-    }));
-
-    const threshold = 350;      // Radio activo de detección del cursor (px)
-    const maxRepulsion = 180;   // Distancia máxima de empuje (px)
-    const lerpSpeed = 0.06;     // Factor de interpolación (más bajo = más suave/lento)
-    const returnSpeed = 0.03;   // Velocidad de retorno al soltar el mouse (más suave)
-
-    let mouseX = -9999;
-    let mouseY = -9999;
-    let isMouseInHero = false;
-    let rafId = null;
-
-    const handleMouseMove = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      isMouseInHero = true;
-    };
-
-    const handleMouseLeave = () => {
-      isMouseInHero = false;
-    };
-
-    // Animation loop con requestAnimationFrame para movimiento fluido
-    const animate = () => {
-      shapeRefs.current.forEach((inner, idx) => {
-        const wrapper = wrapperRefs.current[idx];
-        const state = shapeStates[idx];
-        if (!inner || !wrapper || !state) {return;}
-
-        // Calcular target de repulsión basado en posición del cursor
-        if (isMouseInHero) {
-          const rect = wrapper.getBoundingClientRect();
-          const shapeCenterX = rect.left + rect.width / 2;
-          const shapeCenterY = rect.top + rect.height / 2;
-
-          const dx = shapeCenterX - mouseX;
-          const dy = shapeCenterY - mouseY;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < threshold) {
-            // Fuerza proporcional inversa a la distancia — curva cuadrática para más naturalidad
-            const force = Math.pow((threshold - distance) / threshold, 1.5);
-            state.targetX = (dx / (distance || 1)) * force * maxRepulsion;
-            state.targetY = (dy / (distance || 1)) * force * maxRepulsion;
-          } else {
-            state.targetX = 0;
-            state.targetY = 0;
-          }
-        } else {
-          // Mouse fuera del hero: volver lentamente a la posición base
-          state.targetX = 0;
-          state.targetY = 0;
-        }
-
-        // Interpolación lineal (lerp) para movimiento suave
-        const speed = isMouseInHero ? lerpSpeed : returnSpeed;
-        state.currentX += (state.targetX - state.currentX) * speed;
-        state.currentY += (state.targetY - state.currentY) * speed;
-
-        // Solo aplicar transform si hay movimiento significativo (evitar micro-jitter)
-        if (Math.abs(state.currentX) > 0.1 || Math.abs(state.currentY) > 0.1) {
-          inner.style.transform = `translate3d(${state.currentX}px, ${state.currentY}px, 0)`;
-        } else {
-          state.currentX = 0;
-          state.currentY = 0;
-          inner.style.transform = "translate3d(0px, 0px, 0)";
-        }
-      });
-
-      rafId = requestAnimationFrame(animate);
-    };
-
-    heroElement.addEventListener("mousemove", handleMouseMove);
-    heroElement.addEventListener("mouseleave", handleMouseLeave);
-
-    // Iniciar el loop de animación
-    rafId = requestAnimationFrame(animate);
-
-    return () => {
-      heroElement.removeEventListener("mousemove", handleMouseMove);
-      heroElement.removeEventListener("mouseleave", handleMouseLeave);
-      if (rafId) {cancelAnimationFrame(rafId);}
-    };
+    const raf = requestAnimationFrame(() => setEntered(true));
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   return (
-    <section ref={heroRef} id="inicio" className="hero-section-b">
-      {/* Imagen de perfil de fondo a la derecha */}
-      <div className="hero-b-bg-image-container">
-        <picture style={{ display: "contents" }}>
-          <source media="(max-width: 767px)" srcSet="/images/perfil-mobile.png" />
-          <img
-            src="/images/perfil.png"
-            alt="Cecilia Luna"
-            className="hero-b-bg-image"
-            loading="eager"
-            fetchPriority="high"
-            width={1600}
-            height={2400}
-          />
-        </picture>
-        <div className="hero-b-bg-image-white-filter"></div>
-        <div className="hero-b-bg-image-fade"></div>
-      </div>
-
-      {/* Decorative blurred background shapes inside wrappers for slow animation */}
-      {shapesData.map((shape, index) => (
-        <div
-          key={shape.id}
-          ref={(el) => {
-            if (el) {
-              wrapperRefs.current[index] = el;
-            }
-          }}
-          className={`hero-b-shape-wrapper ${shape.wrapperClass}`}
-        >
-          <div
-            ref={(el) => {
-              if (el) {
-                shapeRefs.current[index] = el;
-              }
-            }}
-            className="hero-b-shape"
-            style={{ background: shape.color }}
-          ></div>
-        </div>
-      ))}
-
-      <div className="hero-b-content-wrapper">
+    <section
+      id="inicio"
+      className={`hero${entered ? " hero-in" : ""}${withLoader ? " hero-after-loader" : ""}`}
+      aria-labelledby="hero-title"
+    >
+      <div className="hero-inner">
         <SplitHeading
           as="h1"
-          className="hero-b-title"
+          id="hero-title"
+          className="hero-title"
           lines={hero.titleLines}
-          delay={titleDelay}
+          delay={withLoader ? 2400 : 0}
         />
 
-        <p className="hero-b-subtitle" data-reveal="up" data-delay="300">{hero.subtitle}</p>
+        <div className="hero-art" aria-hidden="true">
+          <div className="hero-circle" />
+          {/* Mobile usa el recorte cuadrado del wireframe (sin piernas, se lee mejor en 390 px) */}
+          <picture style={{ display: "contents" }}>
+            <source media="(max-width: 767px)" srcSet="/images/perfil-recorte.webp" width={1194} height={1194} />
+            <img
+              className="hero-img"
+              src="/images/perfil-hero.webp"
+              width={640}
+              height={960}
+              alt=""
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
 
-        <div data-reveal="up" data-delay="400" className="hero-b-buttons">
-          <a
-            href="#contacto"
-            className="hero-b-btn-primary"
-            data-guide=""
-            onClick={(e) => handleLinkClick(e, "#contacto")}
-          >
-            {hero.primaryCta}
-          </a>
-          <a
-            href="#proyectos"
-            className="hero-b-btn-secondary"
-            onClick={(e) => handleLinkClick(e, "#proyectos")}
-          >
-            {hero.secondaryCta}
-          </a>
+        <div className="hero-side">
+          <p className="hero-p">{hero.subtitle}</p>
+          <div className="hero-cta">
+            <a href="#contacto" className="hero-btn" data-guide="" onClick={(event) => scrollToSection(event, "contacto")}>
+              <span>{hero.primaryCta}</span>
+            </a>
+            <a href="#proyectos" className="hero-lk" onClick={(event) => scrollToSection(event, "proyectos")}>
+              {hero.secondaryCta}
+            </a>
+          </div>
         </div>
       </div>
     </section>

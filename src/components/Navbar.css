@@ -1,193 +1,316 @@
-.navbar-custom {
+/* Navegación del wireframe v1.0: sin barra de fondo. Controles flotantes (menú, nombre, dock y
+   volver arriba) que cambian de color sobre las secciones oscuras. */
+.nav {
+  --nav-cb: var(--ink);  /* fondo de los círculos */
+  --nav-cf: var(--cta);  /* ícono de los círculos */
+  --nav-fg: var(--ink);  /* nombre */
+}
+
+.nav-dark {
+  --nav-cb: var(--cta);
+  --nav-cf: var(--ink);
+  --nav-fg: var(--s1);
+}
+
+.nav-circ {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--nav-cb);
+  color: var(--nav-cf);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.6s var(--ease-out), color 0.6s var(--ease-out), transform 0.3s var(--ease-out),
+    opacity 0.3s var(--ease-out), visibility 0s;
+}
+
+.nav-circ svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-circ:active {
+  transform: scale(0.94);
+}
+
+.nav a:focus-visible,
+.nav button:focus-visible {
+  outline: 3px solid var(--cta);
+  outline-offset: 3px;
+}
+
+.nav-dark a:focus-visible,
+.nav-dark button:focus-visible,
+.nav-menu a:focus-visible,
+.nav-menu button:focus-visible {
+  outline-color: var(--cta);
+}
+
+/* Nombre: centrado arriba en desktop */
+.nav-brand {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
+  z-index: 30;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 14px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--nav-fg);
+  text-decoration: none;
+  transition: color 0.6s var(--ease-out);
+}
+
+/* Barra: en desktop sólo ubica el menú (izquierda) y el dock (derecha) arriba */
+.nav-bar {
+  position: fixed;
+  z-index: 30;
+  top: 24px;
+  left: 24px;
+  right: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 40px;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+  pointer-events: none;
 }
 
-.navbar-custom.scrolled {
-  background: var(--bg-navbar);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 12px 40px;
+.nav-bar > * {
+  pointer-events: auto;
 }
 
-.navbar-menu-container {
+/* Dock: el sobre se convierte en el botón "Charlemos" al pasar el Hero */
+.nav-dock {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  transition: width 0.5s var(--ease-out);
+}
+
+.nav-bar-on .nav-dock {
+  width: 144px;
+}
+
+.nav-dk-m,
+.nav-dk-c {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.nav-bar-on .nav-dk-m {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s var(--ease-out), visibility 0s 0.15s;
+}
+
+.nav-dk-c {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 24px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cta);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s var(--ease-out), visibility 0s 0.5s;
+}
+
+.nav-bar-on .nav-dk-c {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s var(--ease-out) 0.2s, visibility 0s;
+}
+
+/* Volver arriba */
+.nav-totop {
+  position: fixed;
+  z-index: 30;
+  left: 24px;
+  bottom: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out), visibility 0s linear 0.3s,
+    background-color 0.6s var(--ease-out), color 0.6s var(--ease-out);
+}
+
+.nav-totop.nav-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) {
+  .nav-totop.nav-on:hover {
+    transform: scale(1.08);
+  }
+}
+
+/* Menú a pantalla completa: se abre como un círculo desde el botón */
+.nav-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
   display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-.navbar-link {
-  text-decoration: none;
-  color: var(--text-mauve);
-  font-size: 15px;
-  white-space: nowrap;
-  transition: color 0.25s;
-}
-
-.navbar-link:hover,
-.navbar-link.active {
-  color: var(--purple-dark);
-}
-
-.navbar-cta-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: var(--white);
-  background: var(--accent-pink);
-  padding: 10px 20px;
-  border-radius: 999px;
-  font-size: 15px;
-  transition: background 0.3s ease, color 0.3s ease, transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: transform;
-}
-
-.navbar-cta-button:hover {
-  background: var(--purple-dark);
-  color: var(--white);
-  transform: scale(1.03);
-}
-
-.navbar-cta-button:active {
-  transform: scale(0.97);
-}
-
-.navbar-cv-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: var(--white);
-  background: var(--purple-dark);
-  padding: 10px 20px;
-  border-radius: 999px;
-  font-size: 15px;
-  transition: background 0.3s ease, color 0.3s ease, transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: transform;
-}
-
-.navbar-cv-button:hover {
-  background: var(--accent-pink);
-  color: var(--white);
-  transform: scale(1.03);
-}
-
-.navbar-cv-button:active {
-  transform: scale(0.97);
-}
-
-.navbar-back-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  border: 1.5px solid rgba(var(--ink-rgb), 0.3);
-  color: var(--purple-dark);
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-family: var(--font-body);
-  cursor: pointer;
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: transform;
-}
-
-.navbar-back-button:hover {
-  background: var(--purple-dark);
-  color: var(--white);
-  border-color: var(--purple-dark);
-  transform: scale(1.03);
-}
-
-.navbar-back-button:active {
-  transform: scale(0.97);
-}
-
-/* Burger Button */
-.navbar-burger-button {
-  display: none;
-  background: transparent;
-  border: none;
-  cursor: pointer;
   flex-direction: column;
-  gap: 5px;
-  padding: 6px;
-  z-index: 1001;
+  justify-content: center;
+  padding: 96px 120px 40px;
+  overflow-y: auto;
+  background: var(--ink);
+  color: var(--s1);
+  animation: nav-menu-in 0.6s var(--ease-out);
 }
 
-.navbar-burger-button span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: var(--text-dark);
-  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
-}
-
-.navbar-cta-button,
-.navbar-cv-button {
-  white-space: nowrap;
-}
-
-/* Tablet ancha / laptop chica: con el link Referencias, gap 30px no entra en una línea */
-@media (max-width: 1040px) {
-  .navbar-menu-container {
-    gap: 12px;
+@keyframes nav-menu-in {
+  from {
+    clip-path: circle(0 at 48px 48px);
+  }
+  to {
+    clip-path: circle(160% at 48px 48px);
   }
 }
 
-/* Mobile responsive menu */
-@media (max-width: 880px) {
-  .navbar-burger-button {
-    display: flex;
+.nav-close {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: var(--cta);
+  color: var(--ink);
+}
+
+.nav-menu nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-mi {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  min-height: 56px;
+  color: var(--s1);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.6rem + 2.4vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.nav-mi small {
+  min-width: 32px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cta);
+}
+
+.nav-mi[aria-current="true"] span,
+.nav-mi:hover span {
+  text-decoration: underline;
+  text-decoration-color: var(--cta);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+/* Mobile: el nombre va arriba a la izquierda y el menú y el dock en una barra inferior */
+@media (max-width: 767px) {
+  .nav-brand {
+    top: 12px;
+    left: 12px;
+    transform: none;
+    padding: 0 12px;
+    font-size: 22px;
   }
 
-  .navbar-menu-container {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 20px;
-    flex-direction: column;
-    align-items: flex-end;
+  .nav-bar {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .nav-bar-on .nav-dock {
+    width: 120px;
+  }
+
+  .nav-dk-c {
+    padding: 0 16px;
+    font-size: 20px;
+  }
+
+  .nav-totop {
+    z-index: 40;
+    left: 12px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .nav-menu {
+    padding: 72px 24px 96px;
+  }
+
+  .nav-close {
+    top: 12px;
+    left: 12px;
+  }
+
+  .nav-mi {
     gap: 16px;
-    background: var(--white);
-    padding: 20px 24px;
-    border-radius: 16px;
-    box-shadow: 0 16px 40px rgba(var(--ink-rgb), 0.14);
-    min-width: 200px;
+    min-height: 48px;
+    font-size: 40px;
+    line-height: 1.1;
   }
 
-  .navbar-menu-container.open {
-    display: flex;
+  .nav-mi small {
+    min-width: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dock,
+  .nav-dk-m,
+  .nav-dk-c,
+  .nav-circ,
+  .nav-totop {
+    transition: none !important;
   }
 
-  /* Hamburger transform when menu is open */
-  .navbar-burger-button.open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+  .nav-totop {
+    transform: none;
   }
-  .navbar-burger-button.open span:nth-child(2) {
-    opacity: 0;
-  }
-  .navbar-burger-button.open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-  
-  .navbar-custom {
-    padding: 16px 20px;
-  }
-  .navbar-custom.scrolled {
-    padding: 12px 20px;
+
+  .nav-menu {
+    animation: none;
   }
 }

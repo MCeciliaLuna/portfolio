@@ -1,10 +1,9 @@
-import { useState, useEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeftOutlined } from "@ant-design/icons";
+import { useCallback, useEffect, useRef, useState } from "react";
+import data from "../db/data.js";
 import { usePublishedReferences } from "../utils/usePublishedReferences";
 import "./Navbar.css";
 
-// Orden del wireframe v1.0. "Referencias" solo aparece si la API devolvió referencias.
+// Orden y numeración del menú del wireframe v1.0. "Referencias" sólo aparece si la API devolvió referencias.
 const NAV_LINKS = [
   { id: "inicio", label: "Inicio" },
   { id: "empresas", label: "Empresas" },
@@ -15,66 +14,69 @@ const NAV_LINKS = [
   { id: "stack", label: "Stack" },
   { id: "certificaciones", label: "Certificaciones" },
   { id: "entrevista", label: "Entrevista" },
+  { id: "contacto", label: "Contacto" },
 ];
 
+// Sobre el fondo oscuro de Entrevista los controles invierten sus colores (wireframe: data-cb2/cf2/fg2)
+const DARK_FROM = 0.72;
+
+const prefersReducedMotion = () =>
+  typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const scrollToSection = (id) => {
+  const element = document.getElementById(id);
+  if (!element) {
+    return;
+  }
+  element.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  // El foco acompaña al salto, para teclado y lector de pantalla
+  if (!element.hasAttribute("tabindex")) {
+    element.setAttribute("tabindex", "-1");
+  }
+  element.focus({ preventScroll: true });
+};
+
+const Icon = ({ d }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    {d.map((path) => (
+      <path key={path} d={path} />
+    ))}
+  </svg>
+);
+
+const ICON_MENU = ["M4 7h16M4 12h16M4 17h16"];
+const ICON_CLOSE = ["M6 6l12 12M18 6L6 18"];
+const ICON_MAIL = ["M4 6h16v12H4z", "M4 7l8 6 8-6"];
+const ICON_UP = ["M6 15l6-6 6 6"];
+
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
-  const location = useLocation();
-  const navigate = useNavigate();
-  const navbarRef = useRef(null);
+  const [pastHero, setPastHero] = useState(false);
+  const [showToTop, setShowToTop] = useState(false);
+  const [dark, setDark] = useState(false);
+  const openerRef = useRef(null);
+  const closeRef = useRef(null);
   const { references } = usePublishedReferences();
   const hasReferences = references.length > 0;
+  const links = NAV_LINKS.filter((link) => link.id !== "referencias" || hasReferences);
 
-  // Close menu when clicking outside
+  // Sección activa: la que cruza la franja de lectura. Casi todas las secciones son React.lazy y
+  // Referencias espera al fetch, así que se vuelven a buscar cada vez que cambia el DOM.
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (menuOpen && navbarRef.current && !navbarRef.current.contains(event.target)) {
-        setMenuOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [menuOpen]);
-
-  // Scroll event for styling
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Intersection Observer to highlight active link
-  useEffect(() => {
-    if (location.pathname !== "/") {return;}
-
-    const sections = [...NAV_LINKS.map((link) => link.id), "contacto"];
-    const observerOptions = {
-      root: null,
-      rootMargin: "-20% 0px -60% 0px",
-      threshold: 0,
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    }, observerOptions);
-
-    // Casi todas las secciones son React.lazy y Referencias espera al fetch: no
-    // existen al montar el Navbar. Se vuelve a buscar cada vez que cambia el DOM
-    // (mismo enfoque que useScrollReveal) y se observa cada elemento una sola vez.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { root: null, rootMargin: "-20% 0px -60% 0px", threshold: 0 }
+    );
     const observed = new Set();
     const observeSections = () => {
-      sections.forEach((id) => {
+      NAV_LINKS.forEach(({ id }) => {
         const el = document.getElementById(id);
         if (el && !observed.has(el)) {
           observed.add(el);
@@ -82,101 +84,149 @@ const Navbar = () => {
         }
       });
     };
-
     observeSections();
-
     const mutationObserver = new MutationObserver(observeSections);
     mutationObserver.observe(document.body, { childList: true, subtree: true });
-
     return () => {
       observer.disconnect();
       mutationObserver.disconnect();
     };
-  }, [location.pathname]);
+  }, []);
 
-  const handleLinkClick = (e, href, isRoute) => {
-    e.preventDefault();
-    setMenuOpen(false);
-
-    if (isRoute) {
-      navigate(href);
-    } else if (location.pathname === "/") {
-      const id = href.replace("#", "");
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+  // Estados ligados al scroll: dock expandido, botón volver arriba y colores sobre Entrevista
+  useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const y = window.scrollY;
+      const hero = document.getElementById("inicio");
+      // Arriba de todo nunca cuenta como pasado (también cubre un Hero que todavía no tiene alto)
+      setPastHero(y > 0 && y > (hero ? hero.offsetHeight : vh) - 160);
+      setShowToTop(y > vh * 0.6);
+      const interview = document.getElementById("entrevista");
+      if (interview) {
+        const rect = interview.getBoundingClientRect();
+        const progress = -rect.top / Math.max(1, interview.offsetHeight - vh);
+        setDark(rect.top <= vh * 0.5 && rect.bottom > vh * 0.5 && progress > DARK_FROM);
+      } else {
+        setDark(false);
       }
-    } else {
-      navigate("/");
-      setTimeout(() => {
-        const id = href.replace("#", "");
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 100);
+    };
+    const onScroll = () => {
+      if (!raf) {
+        raf = requestAnimationFrame(measure);
+      }
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    // El foco vuelve al botón que abrió el menú
+    setTimeout(() => openerRef.current?.focus(), 80);
+  }, []);
+
+  // Menú abierto: el resto de la página queda inerte y sin scroll; Escape cierra
+  useEffect(() => {
+    if (!menuOpen) {
+      return undefined;
     }
+    closeRef.current?.focus();
+    const outside = [document.getElementById("main-content"), ...document.querySelectorAll("[data-nav-outside]")];
+    outside.forEach((el) => el?.setAttribute("inert", ""));
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      outside.forEach((el) => el?.removeAttribute("inert"));
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen, closeMenu]);
+
+  const go = (id) => (event) => {
+    event.preventDefault();
+    setMenuOpen(false);
+    // Se espera a que el menú se desmonte y el body recupere el scroll
+    setTimeout(() => scrollToSection(id), 0);
   };
 
-  const isHome = location.pathname === "/";
+  const barOn = pastHero && activeSection !== "contacto";
 
   return (
-    <nav ref={navbarRef} className={`navbar-custom ${isScrolled ? "scrolled" : ""}`}>
-      <div className="navbar-brand">
+    <div className={`nav${dark ? " nav-dark" : ""}${barOn ? " nav-bar-on" : ""}`}>
+      <a className="nav-brand" href="#inicio" onClick={go("inicio")} aria-label="Ir al inicio" data-nav-outside="">
+        {data.contact.legalName}
+      </a>
+
+      <div className="nav-bar" data-nav-outside="">
+        <button
+          ref={openerRef}
+          type="button"
+          className="nav-circ nav-open"
+          aria-label="Abrir menú de navegación"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(true)}
+        >
+          <Icon d={ICON_MENU} />
+        </button>
+
+        <div className="nav-dock">
+          <a className="nav-circ nav-dk-m" href={`mailto:${data.profile.email}`} aria-label="Escribime" tabIndex={barOn ? -1 : 0}>
+            <Icon d={ICON_MAIL} />
+          </a>
+          <a className="nav-dk-c" href="#contacto" onClick={go("contacto")} tabIndex={barOn ? 0 : -1} aria-hidden={!barOn}>
+            <span>Charlemos</span>
+          </a>
+        </div>
       </div>
 
-      {!isHome ? (
-        <button
-          className="navbar-back-button"
-          onClick={() => navigate("/")}
-          aria-label="Volver al inicio"
-        >
-          <ArrowLeftOutlined /> Volver atrás
-        </button>
-      ) : (
-        <>
-          <div className={`navbar-menu-container ${menuOpen ? "open" : ""}`}>
-            {NAV_LINKS.filter((link) => link.id !== "referencias" || hasReferences).map((link) => (
+      <button
+        type="button"
+        className={`nav-circ nav-totop${showToTop ? " nav-on" : ""}`}
+        aria-label="Volver arriba"
+        tabIndex={showToTop ? 0 : -1}
+        onClick={go("inicio")}
+        data-nav-outside=""
+      >
+        <Icon d={ICON_UP} />
+      </button>
+
+      {menuOpen && (
+        <div className="nav-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+          <button ref={closeRef} type="button" className="nav-circ nav-close" aria-label="Cerrar menú" onClick={closeMenu}>
+            <Icon d={ICON_CLOSE} />
+          </button>
+          <nav aria-label="Secciones">
+            {links.map((link, index) => (
               <a
                 key={link.id}
+                className="nav-mi"
                 href={`#${link.id}`}
-                className={`navbar-link ${activeSection === link.id ? "active" : ""}`}
-                onClick={(e) => handleLinkClick(e, `#${link.id}`, false)}
+                aria-current={activeSection === link.id ? "true" : undefined}
+                onClick={go(link.id)}
               >
-                {link.label}
+                <small>{String(index + 1).padStart(2, "0")}</small>
+                <span>{link.label}</span>
               </a>
             ))}
-            <a
-              href="#contacto"
-              className="navbar-cta-button"
-              onClick={(e) => handleLinkClick(e, "#contacto", false)}
-            >
-              Trabajemos
-            </a>
-            <a
-              href="/CV-cecilia.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="navbar-cv-button"
-              onClick={() => setMenuOpen(false)}
-            >
-              Mi CV
-            </a>
-          </div>
-
-          <button
-            className={`navbar-burger-button ${menuOpen ? "open" : ""}`}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Menú de navegación"
-            aria-expanded={menuOpen}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </>
+          </nav>
+        </div>
       )}
-    </nav>
+    </div>
   );
 };
 
