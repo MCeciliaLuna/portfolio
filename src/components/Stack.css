@@ -143,6 +143,12 @@
   stroke-linejoin: round;
 }
 
+/* Los logos de marca son figuras rellenas, no trazos: se pintan con el color del círculo */
+.stack-orb svg.stack-logo {
+  fill: currentColor;
+  stroke: none;
+}
+
 .stack-orb-ci svg {
   width: 26px;
   height: 26px;

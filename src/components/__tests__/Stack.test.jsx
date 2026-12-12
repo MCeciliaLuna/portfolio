@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, act, fireEvent, within } from "@testing-library/react";
 import Stack from "../Stack";
 import data from "../../db/data.js";
+import { stackIcons } from "../../utils/stackIcons";
 
 // El setup trae un IntersectionObserver inerte: acá se captura para avisar «entró en pantalla»
 let entrar;
@@ -123,5 +124,29 @@ describe("Stack", () => {
     });
 
     expect(centro(container)).toBe("UX/UI");
+  });
+
+  it("cada herramienta tiene un logo registrado o un trazo genérico (un nombre mal escrito no se vería)", () => {
+    data.stack.tools.forEach((tool) => {
+      if (tool.brand) {
+        expect(stackIcons[tool.brand], `logo «${tool.brand}» de ${tool.name}`).toBeDefined();
+      } else {
+        expect(tool.icon, `ícono de ${tool.name}`).toMatch(/^M/);
+      }
+    });
+  });
+
+  it("dibuja el logo de cada herramienta en la órbita y en el centro, todo decorativo", () => {
+    const { container } = render(<Stack />);
+
+    const conLogo = data.stack.tools.filter((tool) => tool.brand).length;
+    const sinLogo = data.stack.tools.length - conLogo;
+    // Un logo en el círculo de la órbita y otro en el centro, por herramienta
+    expect(container.querySelectorAll(".stack-orb svg.stack-logo")).toHaveLength(conLogo * 2);
+    // Las que no tienen logo siguen mostrando su trazo
+    expect(container.querySelectorAll(".stack-orb svg:not(.stack-logo) path")).toHaveLength(sinLogo * 2);
+    container.querySelectorAll(".stack-orb svg").forEach((svg) => {
+      expect(svg).toHaveAttribute("aria-hidden", "true");
+    });
   });
 });

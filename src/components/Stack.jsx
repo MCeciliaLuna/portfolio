@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import data from "../db/data.js";
+import { stackIcons } from "../utils/stackIcons";
 import "./Stack.css";
 
 // Una sola vuelta de 4 s al entrar; el centro rota por 4 herramientas, una cada 1,1 s, y se detiene
@@ -22,6 +23,19 @@ const groupTools = (tools) => {
     }
   });
   return groups;
+};
+
+// Logo de la herramienta si tiene (data "brand"); si no, el trazo genérico de "icon"
+const ToolIcon = ({ tool }) => {
+  const Logo = tool.brand ? stackIcons[tool.brand] : null;
+  if (Logo) {
+    return <Logo className="stack-logo" aria-hidden="true" focusable="false" />;
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d={tool.icon} />
+    </svg>
+  );
 };
 
 const Stack = () => {
@@ -119,7 +133,7 @@ const Stack = () => {
                 {tools.map((tool, index) => (
                   <div key={tool.name} className={`stack-orb-s${index === shown ? " stack-on" : ""}`}>
                     <span className="stack-orb-ci">
-                      <svg viewBox="0 0 24 24"><path d={tool.icon} /></svg>
+                      <ToolIcon tool={tool} />
                     </span>
                     <p className="stack-orb-g">{tool.group}</p>
                     <p className="stack-orb-t">{tool.name}</p>
@@ -144,7 +158,7 @@ const Stack = () => {
                   }}
                 >
                   <span className="stack-orb-b">
-                    <svg viewBox="0 0 24 24"><path d={tool.icon} /></svg>
+                    <ToolIcon tool={tool} />
                   </span>
                 </div>
               ))}
