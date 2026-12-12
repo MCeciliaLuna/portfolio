@@ -58,7 +58,8 @@ describe("References", () => {
       expect.objectContaining({ signal: expect.any(AbortSignal) })
     );
 
-    const citas = screen.getAllByRole("figure");
+    // Solo la tarjeta central es accesible: las laterales van con aria-hidden
+    const citas = screen.getAllByRole("figure", { hidden: true });
     expect(citas).toHaveLength(2);
     expect(citas[0]).toHaveTextContent("Martín Gómez");
     expect(citas[0]).toHaveClass("references-card--featured");
@@ -82,10 +83,12 @@ describe("References", () => {
     global.fetch.mockResolvedValueOnce(apiResponse([referenciaComun, conUrlAjena]));
     render(<References />);
 
-    const link = await screen.findByRole("link", { name: /linkedin de laura pérez/i });
+    // La destacada (con URL ajena) queda al centro; la de Laura, en una tarjeta lateral
+    const link = await screen.findByRole("link", { name: /linkedin de laura pérez/i, hidden: true });
     expect(link).toHaveAttribute("href", referenciaComun.linkedin);
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(link).toHaveAttribute("tabindex", "-1");
+    expect(screen.getAllByRole("link", { hidden: true })).toHaveLength(1);
   });
 
   it("no renderiza nada si no hay referencias publicadas", async () => {

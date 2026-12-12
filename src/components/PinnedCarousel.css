@@ -1,0 +1,316 @@
+/* Sección fija: la altura total es la pantalla más el recorrido de scroll que pasa las tarjetas */
+.pc-section {
+  --pc-travel: 1600px;
+  --pc-dx: 470px;
+  --pc-rot: 2.5deg;
+  --pc-cw: 420px;
+  --pc-ch: 380px;
+  --pc-cp: 32px;
+  --pc-stage-h: 440px;
+  position: relative;
+  height: calc(100vh + var(--pc-travel));
+  height: calc(100svh + var(--pc-travel));
+  scroll-margin-top: 0;
+  color: var(--ink);
+}
+
+.pc-refs {
+  background: var(--s2);
+}
+
+.pc-proj {
+  --pc-ch: 440px;
+  --pc-cp: 24px;
+  --pc-stage-h: 500px;
+  background: var(--s1);
+}
+
+.pc-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.pc-inner {
+  position: relative;
+  height: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 112px 120px 0;
+}
+
+.pc-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pc-title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.pc-refs .pc-title {
+  font-size: clamp(2.25rem, 1.6rem + 2.667vw, 4rem);
+}
+
+.pc-proj .pc-title {
+  font-size: clamp(2.5rem, 1.757rem + 3.048vw, 4.5rem);
+}
+
+.pc-stage {
+  position: relative;
+  height: var(--pc-stage-h);
+  margin-top: 16px;
+}
+
+.pc-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  width: var(--pc-cw);
+  height: var(--pc-ch);
+  padding: var(--pc-cp);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--can);
+  color: var(--ink);
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.7s var(--ease-out) var(--dl, 0s),
+    opacity 0.5s var(--ease-out) var(--dl, 0s),
+    background-color 0.5s var(--ease-out),
+    color 0.5s var(--ease-out),
+    visibility 0s linear 0.7s;
+}
+
+.pc-card > * {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  min-height: 0;
+  margin: 0;
+}
+
+.pc-c,
+.pc-l,
+.pc-r {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    transform 0.7s var(--ease-out) var(--dl, 0s),
+    opacity 0.5s var(--ease-out) var(--dl, 0s),
+    background-color 0.5s var(--ease-out),
+    color 0.5s var(--ease-out),
+    visibility 0s;
+}
+
+.pc-c {
+  --dl: 0.1s;
+  z-index: 3;
+  cursor: default;
+  background: var(--ink);
+  color: var(--s1);
+  transform: translate(-50%, -50%) translateY(-24px);
+}
+
+.pc-l {
+  --dl: 0s;
+  z-index: 2;
+  transform: translate(-50%, -50%) translateX(calc(var(--pc-dx) * -1)) translateY(24px) rotate(calc(var(--pc-rot) * -1));
+}
+
+.pc-r {
+  --dl: 0.2s;
+  z-index: 2;
+  transform: translate(-50%, -50%) translateX(var(--pc-dx)) translateY(24px) rotate(var(--pc-rot));
+}
+
+.pc-hl {
+  transform: translate(-50%, -50%) translateX(calc(var(--pc-dx) * -1.9)) rotate(-4deg);
+}
+
+.pc-hr {
+  transform: translate(-50%, -50%) translateX(calc(var(--pc-dx) * 1.9)) rotate(4deg);
+}
+
+.pc-h {
+  transform: translate(-50%, -50%) translateY(40px) scale(0.9);
+}
+
+/* Antes de entrar en pantalla las tarjetas esperan abajo, escondidas (con movimiento reducido no) */
+@media (prefers-reduced-motion: no-preference) {
+  .pc-stage:not(.pc-in) .pc-card {
+    opacity: 0 !important;
+    transform: translate(-50%, -50%) translateY(120px) scale(0.94) !important;
+  }
+}
+
+.pc-c a:focus-visible,
+.pc-c button:focus-visible,
+.pc-c [tabindex="0"]:focus-visible {
+  outline-color: var(--cta);
+}
+
+.pc-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.pc-nums {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.pc-num {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.pc-num[aria-current="true"] {
+  background: var(--cta);
+}
+
+@media (hover: hover) {
+  .pc-num:not([aria-current="true"]):hover {
+    background: var(--can);
+  }
+}
+
+.pc-num:active {
+  transform: scale(0.94);
+}
+
+.pc-more {
+  padding: 0 0 2px;
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-size 0.4s var(--ease-out), color 0.3s;
+}
+
+.pc-more:hover,
+.pc-more:focus-visible {
+  background-image: linear-gradient(var(--cta), var(--cta));
+  background-size: 100% 100%;
+  color: var(--ink);
+}
+
+.pc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .pc-section {
+    --pc-dx: 36vw;
+  }
+
+  .pc-inner {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (max-height: 820px) {
+  .pc-inner {
+    padding-top: 88px;
+  }
+}
+
+/* Mobile: tarjetas de 282 px, recorrido de scroll de 1150 px */
+@media (max-width: 767px) {
+  .pc-section {
+    --pc-travel: 1150px;
+    --pc-dx: 236px;
+    --pc-rot: 3deg;
+    --pc-cw: 282px;
+    --pc-ch: 340px;
+    --pc-cp: 24px;
+    --pc-stage-h: 390px;
+  }
+
+  .pc-proj {
+    --pc-ch: 480px;
+    --pc-cp: 16px;
+    --pc-stage-h: 530px;
+  }
+
+  .pc-inner {
+    padding: 84px 24px 0;
+  }
+
+  .pc-stage {
+    margin-left: -24px;
+    margin-right: -24px;
+  }
+
+  .pc-c {
+    transform: translate(-50%, -50%) translateY(-16px);
+  }
+
+  .pc-num {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+
+  .pc-nums {
+    max-width: 300px;
+  }
+
+  .pc-ctrl .pc-more {
+    flex: 0 0 auto;
+  }
+}
+
+/* Movimiento reducido: las tarjetas cambian sin transición; el scroll sigue avanzando los pasos */
+@media (prefers-reduced-motion: reduce) {
+  .pc-card,
+  .pc-num,
+  .pc-more {
+    transition: none !important;
+  }
+}

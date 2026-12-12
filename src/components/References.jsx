@@ -1,4 +1,5 @@
 import { LinkedinOutlined } from "@ant-design/icons";
+import PinnedCarousel from "./PinnedCarousel";
 import { usePublishedReferences } from "../utils/usePublishedReferences";
 import "./References.css";
 
@@ -31,53 +32,56 @@ const References = () => {
     return null;
   }
 
-  return (
-    <section id="referencias" className="references-section" aria-labelledby="references-title">
-      <div className="references-header">
-        <p className="references-label" data-reveal="up">03 — Referencias</p>
-        <h2 id="references-title" className="references-title" data-reveal="up" data-delay="80">
-          Lo que dicen<br />de mi trabajo.
-        </h2>
-      </div>
+  const renderCard = (ref, { isCenter }) => {
+    const fullName = [ref.firstName, ref.lastName].filter(Boolean).join(" ");
+    const roleLabel = roleLabels[ref.role];
+    const linkedinUrl = getSafeLinkedinUrl(ref.linkedin);
 
-      {/* Versión estática: grilla. La sección fija con tarjetas escalonadas va en la fase de animaciones */}
-      <div className="references-grid">
-        {references.map((ref, index) => {
-          const fullName = [ref.firstName, ref.lastName].filter(Boolean).join(" ");
-          const roleLabel = roleLabels[ref.role];
-          const linkedinUrl = getSafeLinkedinUrl(ref.linkedin);
-
-          return (
-            <figure
-              key={ref.id ?? index}
-              className={`references-card${ref.isFeatured ? " references-card--featured" : ""}`}
-              data-reveal="up"
-              data-delay={Math.min(index, 5) * 100}
+    return (
+      <figure className={`references-card${ref.isFeatured ? " references-card--featured" : ""}`}>
+        {/* Texto plano de un tercero. Si es largo, la tarjeta central se desplaza y se alcanza con Tab */}
+        <blockquote className="references-text" tabIndex={isCenter ? 0 : -1}>
+          “{ref.recommendation}”
+        </blockquote>
+        <figcaption className="references-author">
+          <span className="references-author-info">
+            <span className="references-author-name">{fullName}</span>
+            {roleLabel && <span className="references-author-role">{roleLabel}</span>}
+          </span>
+          {linkedinUrl && (
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="references-linkedin"
+              aria-label={`Perfil de LinkedIn de ${fullName}`}
+              tabIndex={isCenter ? 0 : -1}
             >
-              <span className="references-quote-mark" aria-hidden="true">“</span>
-              <blockquote className="references-text">{ref.recommendation}</blockquote>
-              <figcaption className="references-author">
-                <span className="references-author-info">
-                  <span className="references-author-name">{fullName}</span>
-                  {roleLabel && <span className="references-author-role">{roleLabel}</span>}
-                </span>
-                {linkedinUrl && (
-                  <a
-                    href={linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="references-linkedin"
-                    aria-label={`Perfil de LinkedIn de ${fullName}`}
-                  >
-                    <LinkedinOutlined />
-                  </a>
-                )}
-              </figcaption>
-            </figure>
-          );
-        })}
-      </div>
-    </section>
+              <LinkedinOutlined />
+            </a>
+          )}
+        </figcaption>
+      </figure>
+    );
+  };
+
+  return (
+    <PinnedCarousel
+      id="referencias"
+      variant="refs"
+      label="03 — Referencias"
+      titleLines={["Lo que dicen", "de mi trabajo."]}
+      ariaLabel="Referencias"
+      itemName="Referencia"
+      items={references}
+      getKey={(ref, index) => ref.id ?? index}
+      renderCard={renderCard}
+      more={({ jump }) => (
+        <button type="button" className="pc-more" onClick={jump}>
+          Ver más referencias
+        </button>
+      )}
+    />
   );
 };
 
