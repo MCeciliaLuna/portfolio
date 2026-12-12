@@ -32,7 +32,7 @@ const MePage = () => {
   return (
     <main className={`me-page${entered ? " me-on" : ""}`} aria-label={`Links de ${name}`}>
       <SEO
-        title="Sobre mí - Enlaces | Cecilia Luna"
+        title="Sobre mí - Enlaces | María Cecilia Luna"
         description="Conoce mis redes, portfolio y enlaces de contacto directo. Full Stack Developer, UX/UI Designer y docente en Tucumán, Argentina. Disponible para trabajo remoto."
         url="/me"
       />

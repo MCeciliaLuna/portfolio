@@ -12,8 +12,8 @@ const toAbsoluteUrl = (path) =>
   /^https?:\/\//i.test(path) ? path : `${SITE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 
 const SEO = ({
-  title = "Cecilia Luna | Desarrolladora Full Stack, Diseño UX/UI & Docente",
-  description = "Portfolio de Cecilia Luna, desarrolladora Full Stack y UX/UI Designer de Tucumán, Argentina. Especializada en React, Next.js, Node.js y creación de experiencias digitales (Remoto/Local).",
+  title = "María Cecilia Luna | Diseño y desarrollo de webs en Tucumán",
+  description = "Vos contame, yo me encargo. Diseño y desarrollo webs para PyMEs y profesionales de Tucumán: desde la primera charla hasta que tu web está online.",
   keywords = "desarrolladora full stack argentina, full stack developer tucuman, frontend developer tucuman, react, next.js, node.js, ux ui designer tucuman, portfolio cecilia luna, desarrollo web remoto, javascript, prompt engineering, claude code",
   url = "/",
   image = DEFAULT_IMAGE,
