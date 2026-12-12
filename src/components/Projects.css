@@ -41,24 +41,49 @@
 }
 
 .proj-card-link {
+  display: grid;
+  place-items: center;
+  flex: none;
   align-self: flex-start;
+  width: 48px;
+  height: 48px;
   margin-top: auto;
-  padding-bottom: 2px;
-  color: inherit;
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.4;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cta);
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
-  transition: background-size 0.4s var(--ease-out), color 0.3s;
+  transition: transform 0.3s var(--ease-out), background-color 0.3s, color 0.3s;
 }
 
-.proj-card-link:hover,
-.proj-card-link:focus-visible {
-  background-image: linear-gradient(var(--cta), var(--cta));
-  background-size: 100% 100%;
+.proj-card-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* En la tarjeta central (fondo tinta) el botón se invierte, como en el wireframe */
+.pc-c .proj-card-link {
+  background: var(--cta);
   color: var(--ink);
+}
+
+@media (hover: hover) {
+  .proj-card-link:hover {
+    transform: scale(1.08);
+  }
+}
+
+.proj-card-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.proj-card-link:active {
+  transform: scale(0.94);
 }
 
 .proj-sr {

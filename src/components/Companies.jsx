@@ -11,6 +11,10 @@ const formatMonth = (yearMonth) => {
 const formatPeriod = ({ startDate, endDate }) =>
   `${formatMonth(startDate)} – ${endDate ? formatMonth(endDate) : "actual"}`;
 
+// Recorte por logo del wireframe (clase companies-lg-<archivo>): cada imagen trae márgenes
+// distintos, así que se encuadra para que todas pesen parecido en la caja de 120 px
+const logoKey = (src) => src.split("/").pop().replace(/\.[a-z]+$/, "");
+
 const Companies = () => {
   return (
     <section id="empresas" className="companies-section" aria-labelledby="companies-title">
@@ -35,13 +39,15 @@ const Companies = () => {
                 rel="noopener noreferrer"
               >
                 <span className="companies-logo-box">
-                  <img
-                    className="companies-logo"
-                    src={company.logo}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <span className={`companies-logo-crop companies-lg-${logoKey(company.logo)}`}>
+                    <img
+                      className="companies-logo"
+                      src={company.logo}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
                 </span>
                 <span className="companies-name">{company.name}</span>
                 <span className="companies-meta">
