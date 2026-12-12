@@ -1,13 +1,37 @@
+/* Certificaciones: sección fija con cartas que se reparten según el scroll (wireframe v1.0, animación 9).
+   El alto de la sección y la posición de cada carta los calcula useLayoutEffect en Certifications.jsx. */
 .cert-section {
-  scroll-margin-top: 80px;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-margin-top: 0;
+  padding: 0;
   background: var(--s2);
   color: var(--ink);
-  padding: 120px 120px;
 }
 
-.cert-container {
-  max-width: 1200px;
-  margin: 0 auto;
+.cert-pane {
+  --tint: var(--cta);
+  --tint-ink: var(--ink);
+  --shade: var(--ink);
+  --radius: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.cert-head {
+  position: absolute;
+  z-index: 3;
+  left: 120px;
+  right: 120px;
+  top: 84px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
 }
 
 .cert-label {
@@ -23,74 +47,222 @@
   margin-top: 20px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.5rem, 1.386rem + 4.571vw, 5.5rem);
+  font-size: clamp(2.25rem, 1.757rem + 2.03vw, 3.25rem);
   line-height: 0.95;
 }
 
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 64px;
-  list-style: none;
+/* Escenario 3D: el centro de la pantalla es el origen de todas las cartas */
+.cert-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
 }
 
 .cert-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cert-str {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.cert-flat {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.cert-sp {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cert-sc {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.cert-sn {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.cert-fc {
+  position: absolute;
+  inset: 0;
+}
+
+/* Cara de color: aparece como un barrido desde la esquina superior derecha mientras la carta aterriza */
+.cert-ff {
+  --deal-bg: var(--tint);
+  --deal-ink: var(--tint-ink);
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, var(--ink) calc(var(--fill) * 150% - 40%), transparent calc(var(--fill) * 150%));
+  mask-image: radial-gradient(circle at 100% 0%, var(--ink) calc(var(--fill) * 150% - 40%), transparent calc(var(--fill) * 150%));
+}
+
+.cert-cc {
+  position: relative;
   width: 100%;
   height: 100%;
-  padding: 16px;
-  border: 0;
-  border-radius: 24px;
-  background: var(--can);
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  container-type: size;
+  background: var(--deal-bg, var(--can));
+  color: var(--deal-ink, var(--ink));
 }
 
-.cert-card:hover,
-.cert-card:focus-visible {
-  background: var(--cta);
-  transform: translateY(-4px);
-}
-
-.cert-card-img {
+.cert-cim {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  object-position: top;
-  border-radius: 12px;
-  background: var(--s1);
 }
 
-.cert-card-title {
-  margin-top: 8px;
+.cert-cov {
+  position: absolute;
+  inset: 0;
+  background: var(--shade);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+/* Texto en unidades de contenedor (cqw): escala con el ancho de la carta */
+.cert-cx {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 6cqw;
+}
+
+.cert-cn {
+  font-family: var(--font-display);
+  font-size: 13cqw;
+  line-height: 1;
+}
+
+.cert-cb {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+
+.cert-ctt {
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 6.2cqw;
   font-weight: 600;
+  line-height: 1.2;
+}
+
+.cert-cin {
+  font-family: var(--font-body);
+  font-size: 4.6cqw;
+  font-weight: 500;
   line-height: 1.3;
 }
 
-.cert-card-meta {
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.4;
+/* En la cara con imagen el texto aparece sólo al pasar el mouse, sobre un velo --ink */
+.cert-fc:not(.cert-ff) .cert-cx {
+  position: relative;
+  color: var(--can);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
 }
 
-.cert-sr {
+.cert-card:hover .cert-cov {
+  opacity: 0.88;
+}
+
+.cert-card:hover .cert-fc:not(.cert-ff) .cert-cx {
+  opacity: 1;
+}
+
+/* Sombreado: más oscuro cuanto más de canto queda la carta, y en el borde de la hoja curvada */
+.cert-s1,
+.cert-s2,
+.cert-s3 {
   position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cert-s1 {
+  background: var(--shade);
+  opacity: var(--sh);
+}
+
+.cert-s2 {
+  background: var(--shade);
+  opacity: calc(var(--edge-r) * 0.6);
+}
+
+.cert-s3 {
+  background: var(--shade);
+  opacity: calc(var(--edge-l) * 0.6);
+}
+
+/* Botones de teclado: invisibles hasta recibir el foco */
+.cert-kbl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert-kb {
+  position: absolute;
+  left: 88px;
+  bottom: 24px;
+  z-index: 5;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+  border: 0;
+  background: var(--cta);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.2;
+  cursor: pointer;
 }
 
-/* Panel con el certificado completo (<dialog> nativo) */
+.cert-kb:focus-visible {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 112px);
+  margin: 0;
+  padding: 12px 20px;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+/* ── Modal del certificado ── */
 .cert-modal {
   width: 100vw;
   max-width: 100vw;
@@ -157,25 +329,24 @@
   to { opacity: 1; }
 }
 
-@media (max-width: 960px) {
-  .cert-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 767px) {
+  .cert-head {
+    left: 24px;
+    right: 24px;
+    top: 84px;
+  }
+
+  .cert-kb {
+    left: 24px;
+    bottom: 24px;
+    max-width: calc(100% - 48px);
   }
 }
 
-@media (max-width: 768px) {
-  .cert-section {
-    padding: 80px 24px;
-  }
-
-  .cert-grid {
-    margin-top: 48px;
-    gap: 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .cert-grid {
-    grid-template-columns: 1fr;
+/* Movimiento reducido: sin transiciones; las cartas ya están en su lugar (lo resuelve dealLayout) */
+@media (prefers-reduced-motion: reduce) {
+  .cert-cov,
+  .cert-fc:not(.cert-ff) .cert-cx {
+    transition: none;
   }
 }
