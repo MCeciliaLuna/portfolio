@@ -163,6 +163,7 @@ const ContactForm = ({ onSuccess, buttonText = "Enviar mensaje" }) => {
         <button
           type="submit"
           className="form-submit-btn"
+          data-guide=""
           disabled={loading || status === "success"}
         >
           {loading ? "Enviando…" : status === "success" ? "¡Enviado!" : buttonText}

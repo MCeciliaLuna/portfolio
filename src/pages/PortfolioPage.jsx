@@ -4,6 +4,7 @@ import { useScrollReveal } from "../utils/useScrollReveal";
 import SkipNavigation from "../components/SkipNavigation";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import GuideCursor from "../components/GuideCursor";
 import Loader from "../components/Loader";
 import { shouldPlayLoader } from "../utils/loaderState";
 
@@ -28,6 +29,7 @@ const HomePage = () => {
       <SEO />
       <SkipNavigation />
       <Navbar />
+      <GuideCursor />
       <main id="main-content">
         <Hero />
         <Suspense fallback={null}>

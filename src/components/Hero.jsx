@@ -210,6 +210,7 @@ const Hero = () => {
           <a
             href="#contacto"
             className="hero-b-btn-primary"
+            data-guide=""
             onClick={(e) => handleLinkClick(e, "#contacto")}
           >
             {hero.primaryCta}

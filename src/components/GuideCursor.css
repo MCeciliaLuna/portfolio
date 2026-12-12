@@ -1,0 +1,9 @@
+/* Lienzo a pantalla completa, por encima del contenido y sin capturar el mouse */
+.guide-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
