@@ -154,7 +154,7 @@
 .hero-b-bg-image-white-filter {
   position: absolute;
   inset: 0;
-  background-color: rgba(251, 249, 244, 0.65);
+  background-color: rgba(var(--can-rgb), 0.65);
   z-index: 2;
   pointer-events: none;
 }
@@ -165,7 +165,7 @@
   bottom: 0;
   left: 0;
   width: 250px;
-  background: linear-gradient(to right, var(--bg-main) 0%, rgba(251, 249, 244, 0.5) 40%, transparent 100%);
+  background: linear-gradient(to right, var(--bg-main) 0%, rgba(var(--can-rgb), 0.5) 40%, transparent 100%);
   z-index: 3;
   pointer-events: none;
 }
@@ -183,7 +183,7 @@
     object-position: center bottom;
   }
   .hero-b-bg-image-white-filter {
-    background-color: rgba(251, 249, 244, 0.15);
+    background-color: rgba(var(--can-rgb), 0.15);
   }
   .hero-b-bg-image-fade {
     width: 100%;
@@ -196,14 +196,14 @@
 
 .hero-b-greeting {
   margin-left: 1.5rem;
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 36px;
   color: var(--accent-pink);
   margin-bottom:4px;
 }
 
 .hero-b-name {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 132px;
   line-height: 0.82;
@@ -230,7 +230,7 @@
 }
 
 .hero-b-role {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 30px;
   font-weight: 500;
   margin: 0 0 14px;
@@ -241,7 +241,7 @@
 
 @media (max-width: 1023px) {
   .hero-b-role {
-    color: #201a1e84;
+    color: rgba(var(--ink-rgb), 0.52);
   }
 }
 
@@ -254,7 +254,7 @@
 
 .hero-b-role .ampersand {
   color: var(--accent-pink);
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
 }
 
 

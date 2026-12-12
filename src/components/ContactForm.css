@@ -16,7 +16,7 @@
 }
 
 .form-label {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 24px;
   color: var(--purple-dark);
 }
@@ -24,7 +24,7 @@
 .form-input,
 .form-textarea {
   border: none;
-  border-bottom: 1.5px solid rgba(0, 0, 0, 0.2);
+  border-bottom: 1.5px solid rgba(var(--ink-rgb), 0.2);
   border-radius: 0;
   background: transparent;
   padding: 8px 2px;
@@ -46,12 +46,12 @@
 
 .form-input.error,
 .form-textarea.error {
-  border-bottom-color: #D10000;
+  border-bottom-color: var(--acc);
   animation: shake 0.4s ease-in-out;
 }
 
 .field-error {
-  color: #D10000;
+  color: var(--acc);
   font-size: 13px;
   margin-top: 4px;
 }
@@ -63,7 +63,7 @@
 .char-counter {
   align-self: flex-end;
   font-size: 13px;
-  color: #9a9096;
+  color: var(--ink);
   margin-top: 4px;
 }
 
@@ -75,7 +75,7 @@
   border: none;
   border-radius: 999px;
   font-size: 17px;
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   cursor: pointer;
   transition: background 0.3s ease, transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
@@ -105,11 +105,11 @@
   right: 0;
   bottom: -74px;
   background: var(--accent-green);
-  color: #3E000C;
+  color: var(--ink);
   padding: 16px 22px;
   border-radius: 14px;
   font-size: 16px;
-  box-shadow: 0 12px 30px rgba(251, 75, 78, 0.35);
+  box-shadow: 0 12px 30px rgba(var(--acc-rgb), 0.35);
   z-index: 10;
 }
 
@@ -121,18 +121,18 @@
 }
 
 .success-heading {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 26px;
   font-weight: 700;
 }
 
 .form-error-overlay {
   margin-top: 15px;
-  background: #fde8e8;
-  color: #7C0B2B;
+  background: var(--s1);
+  color: var(--ink);
   padding: 12px 18px;
   border-radius: 8px;
-  border: 1px solid #FFCBDD;
+  border: 1px solid var(--s1);
   font-size: 15px;
   display: flex;
   justify-content: space-between;
@@ -141,13 +141,13 @@
 }
 
 .error-copy-btn {
-  background: #7C0B2B;
+  background: var(--ink);
   color: var(--white);
   border: none;
   border-radius: 20px;
   padding: 6px 14px;
   font-size: 13px;
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   cursor: pointer;
   transition: opacity 0.2s;
 }

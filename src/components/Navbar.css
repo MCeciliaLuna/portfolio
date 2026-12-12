@@ -94,12 +94,12 @@
   align-items: center;
   gap: 8px;
   background: transparent;
-  border: 1.5px solid rgba(124, 11, 43, 0.3);
+  border: 1.5px solid rgba(var(--ink-rgb), 0.3);
   color: var(--purple-dark);
   padding: 8px 18px;
   border-radius: 999px;
   font-size: 15px;
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   cursor: pointer;
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
@@ -165,7 +165,7 @@
     background: var(--white);
     padding: 20px 24px;
     border-radius: 16px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 16px 40px rgba(var(--ink-rgb), 0.14);
     min-width: 200px;
   }
 

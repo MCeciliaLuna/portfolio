@@ -35,7 +35,7 @@
 }
 
 .proj-desktop-subtitle {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 34px;
   color: var(--accent-pink);
   display: block;
@@ -43,7 +43,7 @@
 }
 
 .proj-desktop-title {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 40px;
   font-weight: 600;
   color: var(--text-dark);
@@ -51,7 +51,7 @@
 }
 
 .proj-skip-link-btn {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 26px;
   color: var(--accent-pink);
   text-decoration: none;
@@ -112,7 +112,7 @@
   transform: translateY(-50%);
   width: 3px;
   height: 120px;
-  background: rgba(0, 0, 0, 0.08);
+  background: rgba(var(--ink-rgb), 0.08);
   border-radius: 999px;
   overflow: hidden;
   z-index: 10;

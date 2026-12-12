@@ -9,7 +9,8 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const antTheme = {
   token: {
-    colorPrimary: "#7C0B2B",
+    // antd deriva su paleta de un hex real: no acepta var(--ink). Mantener igual a --ink.
+    colorPrimary: "#64113f",
     borderRadius: 10,
   },
 };

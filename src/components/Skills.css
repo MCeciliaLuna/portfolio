@@ -17,14 +17,14 @@
 }
 
 .skills-subtitle {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 34px;
   color: var(--accent-green);
   margin: 0 0 4px;
 }
 
 .skills-title {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 40px;
   font-weight: 600;
   margin: 0;
@@ -46,7 +46,7 @@
 }
 
 .skills-column-title {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 30px;
   margin: 0 0 20px;
 }
@@ -68,7 +68,7 @@
 }
 
 .skill-span-item {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 27px;
   color: var(--text-dark);
   cursor: pointer;
@@ -97,7 +97,7 @@
 }
 
 .skill-name-text {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 27px;
   font-weight: 600;
   color: var(--text-dark);

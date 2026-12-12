@@ -22,14 +22,14 @@
 }
 
 .interview-subtitle {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 34px;
   color: var(--accent-pink);
   margin: 0 0 6px;
 }
 
 .interview-title {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 36px;
   font-weight: 600;
   line-height: 1.2;
@@ -52,7 +52,7 @@
   aspect-ratio: 16 / 9;
   border-radius: 20px;
   overflow: hidden;
-  background-color: #000;
+  background-color: var(--ink);
 }
 
 .interview-video-frame iframe {

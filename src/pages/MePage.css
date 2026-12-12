@@ -157,7 +157,7 @@
 }
 
 .me-page-name {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 3.2rem;
   font-weight: 700;
   color: var(--purple-dark);
@@ -166,7 +166,7 @@
 }
 
 .me-page-tagline {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--text-mauve);
   margin: 0;
@@ -229,7 +229,7 @@
   border-radius: 50px !important;
   height: 52px !important;
   font-size: 1.05rem !important;
-  font-family: var(--font-lora) !important;
+  font-family: var(--font-body) !important;
   font-weight: 400 !important;
   color: var(--text-mauve) !important;
   display: flex !important;
@@ -251,10 +251,10 @@
 
 .me-span-section {
   color: var(--text-mauve);
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 22px;
   text-align: center;
-  border-top: 1px dashed rgba(124, 11, 43, 0.15);
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.15);
   width: 100%;
   padding-top: 20px;
   background-color: transparent !important;

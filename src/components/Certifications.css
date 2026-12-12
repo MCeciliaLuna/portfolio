@@ -27,7 +27,7 @@
   aspect-ratio: 4 / 3;
   border-radius: 24px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(var(--can-rgb), 0.15);
   background-color: var(--purple-very-dark);
 }
 
@@ -70,14 +70,14 @@
 
 .cert-desktop-subtitle {
   color: var(--accent-yellow) !important;
-  font-family: var(--font-caveat) !important;
+  font-family: var(--font-display) !important;
   font-size: 34px !important;
   display: block;
   margin-bottom: 8px;
 }
 
 .cert-desktop-title {
-  font-family: var(--font-lora) !important;
+  font-family: var(--font-body) !important;
   font-size: 40px !important;
   font-weight: 600 !important;
   color: var(--white) !important;
@@ -98,7 +98,7 @@
 }
 
 .cert-skip-link-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(var(--can-rgb), 0.1);
   text-decoration: none;
 }
 

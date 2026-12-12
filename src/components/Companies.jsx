@@ -4,7 +4,7 @@ import data from "../db/data.js";
 import TypewriterText from "./TypewriterText";
 import "./Companies.css";
 
-const dotColors = ["#FB4B4E", "#D10000", "#FFCBDD", "#7C0B2B"];
+const dotColors = ["var(--acc)", "var(--acc)", "var(--s1)", "var(--ink)"];
 
 // Duplicate the companies list to ensure continuous scrolling
 const marqueeItems = [...data.companies, ...data.companies, ...data.companies];

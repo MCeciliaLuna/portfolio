@@ -1,6 +1,6 @@
 .footer-custom {
   background: var(--purple-very-dark);
-  color: #FFCBDD;
+  color: var(--s1);
   padding: 64px 40px 40px;
 }
 
@@ -36,7 +36,7 @@
 }
 
 .footer-brand-name {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 44px;
   font-weight: 700;
   color: var(--white);
@@ -48,9 +48,9 @@
   font-size: 14px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 203, 221, 0.7);
+  color: rgba(var(--s1-rgb), 0.7);
   margin: 0;
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
 }
 
 .footer-links-col {
@@ -67,10 +67,10 @@
 }
 
 .footer-link-item {
-  color: #FFCBDD;
+  color: var(--s1);
   text-decoration: none;
   transition: color 0.3s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -97,8 +97,8 @@
 .footer-bottom-row {
   margin: 34px auto 0;
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(var(--can-rgb), 0.15);
   font-size: 13px;
-  color: rgba(255, 203, 221, 0.6);
-  font-family: var(--font-lora);
+  color: rgba(var(--s1-rgb), 0.6);
+  font-family: var(--font-body);
 }

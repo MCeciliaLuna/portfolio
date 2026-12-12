@@ -8,7 +8,7 @@
 
 .companies-subtitle {
   text-align: center;
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 34px;
   color: var(--accent-orange);
   margin: 0 0 8px;
@@ -16,7 +16,7 @@
 
 .companies-title {
   text-align: center;
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 34px;
   font-weight: 600;
   margin: 0 0 44px;
@@ -93,7 +93,7 @@
 }
 
 .marquee-company-name-fallback {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 28px;
   color: var(--purple-dark);
   font-weight: 600;

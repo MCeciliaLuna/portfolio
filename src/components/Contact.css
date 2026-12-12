@@ -3,7 +3,7 @@
   width: 100%;
   max-width: 100%;
   padding: 120px 0;
-  background-color: #FFF0F3; /* Soft warm pink accent from the palette */
+  background-color: var(--can); /* Soft warm pink accent from the palette */
 }
 
 @media (max-width: 768px) {
@@ -36,14 +36,14 @@
 }
 
 .contact-small-title {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 38px;
   color: var(--accent-pink);
   margin: 0 0 2px;
 }
 
 .contact-main-title {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 3.5em;
   font-weight: 700;
   color: var(--purple-dark);
@@ -60,7 +60,7 @@
 .contact-desc-text {
   font-size: 19px;
   line-height: 1.7;
-  color: #3a3238;
+  color: var(--ink);
   max-width: 420px;
   margin: 0 0 34px;
 }
@@ -82,7 +82,7 @@
 }
 
 .contact-row-link {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 27px;
   color: var(--text-dark);
   text-decoration: none;
@@ -113,7 +113,7 @@
 }
 
 .contact-row-name {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 27px;
   font-weight: 600;
   color: var(--text-dark);

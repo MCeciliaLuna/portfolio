@@ -13,19 +13,19 @@ const Contact = () => {
       name: "LinkedIn",
       url: profile.linkedin,
       icon: <LinkedinOutlined />,
-      color: "#FB4B4E",
+      color: "var(--acc)",
     },
     {
       name: "GitHub",
       url: profile.github,
       icon: <GithubOutlined />,
-      color: "#D10000",
+      color: "var(--acc)",
     },
     {
       name: "Email",
       url: `mailto:${profile.email}`,
       icon: <MailOutlined />,
-      color: "#7C0B2B",
+      color: "var(--ink)",
       displayUrl: profile.email,
     },
   ];

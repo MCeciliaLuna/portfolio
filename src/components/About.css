@@ -33,14 +33,14 @@
 }
 
 .about-subtitle {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 34px;
   color: var(--accent-pink);
   margin: 0 0 6px;
 }
 
 .about-title {
-  font-family: var(--font-lora);
+  font-family: var(--font-body);
   font-size: 40px;
   font-weight: 600;
   line-height: 1.15;
@@ -58,12 +58,12 @@
 .about-description {
   font-size: 20px;
   line-height: 1.75;
-  color: #3a3238;
+  color: var(--ink);
   margin: 0 0 30px;
 }
 
 .about-description strong {
-  font-family: var(--font-caveat);
+  font-family: var(--font-display);
   font-size: 1.25em;
   font-weight: 700;
   color:var(--purple-dark)
