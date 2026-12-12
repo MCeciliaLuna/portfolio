@@ -1,32 +1,49 @@
+/* Loader del wireframe v1.0: fondo del Hero y, encima, la capa tinta con el lema recortada por
+   la mancha (clip-path que dibuja Loader.jsx). */
 .loader {
   position: fixed;
   inset: 0;
   z-index: 9999; /* por encima del Navbar (1000) y del enlace de salto (999) */
-  display: grid;
-  place-items: center;
   overflow: hidden;
-  background: var(--s1); /* el fondo del Hero */
+  background: var(--s1);
 }
 
-.loader-defs {
+.loader-stain {
   position: absolute;
+  pointer-events: none;
 }
 
-.loader-canvas {
+.loader-ink {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: url(#loader-goo);
-}
-
-.loader-text {
-  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 6px;
   padding: 0 24px;
+  background: var(--ink);
   color: var(--s1);
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 2.757rem + 3.048vw, 5.5rem);
-  line-height: 0.94;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.05;
   text-align: center;
-  opacity: 0;
+  /* Sin recorte todavía, la capa no se ve (Loader.jsx le pone el clip-path antes del primer cuadro) */
+  clip-path: inset(50%);
+}
+
+.loader-ink b {
+  font-weight: 400;
+  color: var(--cta);
+}
+
+@media (max-width: 767px) {
+  .loader-ink {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    display: none;
+  }
 }
