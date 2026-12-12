@@ -1,12 +1,15 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import data from "../db/data.js";
 
-import TypewriterText from "./TypewriterText";
+import SplitHeading from "./SplitHeading";
+import { shouldPlayLoader } from "../utils/loaderState";
 import "./Hero.css";
 
 const Hero = () => {
-  const { profile } = data;
+  const { hero } = data;
   const heroRef = useRef(null);
+  // Si el loader va a correr, el titular espera a que libere la pantalla (design system: 2,4 s)
+  const [titleDelay] = useState(() => (shouldPlayLoader() ? 2400 : 0));
 
   // Configuration for 5 shapes representing the color palette
   const shapesData = [
@@ -194,41 +197,29 @@ const Hero = () => {
       ))}
 
       <div className="hero-b-content-wrapper">
-        <p className="hero-b-greeting">
-          ¡Hola! soy
-        </p>
-
-        <h1 className="hero-b-name">
-          {profile.name}
-        </h1>
-
-        <TypewriterText
-          as="p"
-          segments={[
-            { text: "Full Stack Developer " },
-            { text: ",", className: "ampersand" },
-            { text: " UX/UI Designer " },
-            { text: "&", className: "ampersand" },
-            { text: " Docente" },
-          ]}
-          className="hero-b-role"
-          delay={0.8}
+        <SplitHeading
+          as="h1"
+          className="hero-b-title"
+          lines={hero.titleLines}
+          delay={titleDelay}
         />
 
-        <div data-reveal="up" data-delay="300" className="hero-b-buttons">
-          <a
-            href="#proyectos"
-            className="hero-b-btn-secondary"
-            onClick={(e) => handleLinkClick(e, "#proyectos")}
-          >
-            Ver proyectos
-          </a>
+        <p className="hero-b-subtitle" data-reveal="up" data-delay="300">{hero.subtitle}</p>
+
+        <div data-reveal="up" data-delay="400" className="hero-b-buttons">
           <a
             href="#contacto"
             className="hero-b-btn-primary"
             onClick={(e) => handleLinkClick(e, "#contacto")}
           >
-            Trabajemos juntos
+            {hero.primaryCta}
+          </a>
+          <a
+            href="#proyectos"
+            className="hero-b-btn-secondary"
+            onClick={(e) => handleLinkClick(e, "#proyectos")}
+          >
+            {hero.secondaryCta}
           </a>
         </div>
       </div>

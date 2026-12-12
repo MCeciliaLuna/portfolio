@@ -42,6 +42,12 @@ const data = {
     "videoUrl": "https://www.youtube.com/embed/4pwIPI3ecD8?start=231",
     "videoTitle": "Entrevista como caso de éxito para Rolling Code School — Cecilia Luna"
   },
+  "hero": {
+    "titleLines": ["Vos contame,", "yo me encargo."],
+    "subtitle": "Diseño y desarrollo webs para PyMEs y profesionales de Tucumán.",
+    "primaryCta": "Charlemos sobre tu proyecto",
+    "secondaryCta": "Ver proyectos"
+  },
   "contact": {
     "intro": "Contame qué hace tu negocio y qué te gustaría resolver.",
     "claim": "Vos contame, yo me encargo.",

@@ -1,0 +1,44 @@
+.split-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.split-line {
+  display: block;
+}
+
+.split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Cada letra es una caja que recorta lo que sale de su línea. El relleno vertical (y el margen
+   negativo que lo compensa) evita cortar tildes, la ñ y las comillas con interlineado bajo. */
+.split-char {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.14em 0.03em 0.1em;
+  margin: -0.14em -0.03em -0.1em;
+  vertical-align: top;
+}
+
+.split-char-inner {
+  display: inline-block;
+  transform: translateY(118%);
+  transition: transform 0.5s var(--ease-char) calc(var(--d, 0ms) + var(--k, 0) * 30ms);
+}
+
+.split-in .split-char-inner {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-char-inner {
+    transform: none !important;
+    transition: none !important;
+  }
+}

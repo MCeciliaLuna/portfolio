@@ -194,70 +194,29 @@
   }
 }
 
-.hero-b-greeting {
-  margin-left: 1.5rem;
+.hero-b-title {
+  margin: 0 0 24px;
+  color: var(--ink);
   font-family: var(--font-display);
-  font-size: 36px;
-  color: var(--accent-pink);
-  margin-bottom:4px;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 2.757rem + 3.048vw, 5.5rem);
+  line-height: 0.94;
 }
 
-.hero-b-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 132px;
-  line-height: 0.82;
-  color: var(--purple-dark);
-  margin: 0 0 26px;
-  letter-spacing: -0.01em;
+.hero-b-subtitle {
+  max-width: 520px;
+  margin: 0 0 32px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);
+  line-height: 1.5;
 }
 
 @media (max-width: 767px) {
-  .hero-b-name {
-    font-size: 88px;
+  .hero-b-title {
     margin-bottom: 20px;
   }
-  .hero-b-greeting {
-    font-size: 30px;
-    margin-left: 0;
-  }
 }
-
-@media (max-width: 480px) {
-  .hero-b-name {
-    font-size: 68px;
-  }
-}
-
-.hero-b-role {
-  font-family: var(--font-body);
-  font-size: 30px;
-  font-weight: 500;
-  margin: 0 0 14px;
-  max-width: 720px;
-  color: var(--text-dark);
-  line-height: 1.35;
-}
-
-@media (max-width: 1023px) {
-  .hero-b-role {
-    color: rgba(var(--ink-rgb), 0.52);
-  }
-}
-
-@media (max-width: 767px) {
-  .hero-b-role {
-    font-size: 1.2em;
-    max-width: 100%;
-  }
-}
-
-.hero-b-role .ampersand {
-  color: var(--accent-pink);
-  font-family: var(--font-display);
-}
-
-
 
 .hero-b-buttons {
   display: flex;
@@ -273,49 +232,49 @@
   }
 }
 
-.hero-b-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 30px;
-  background: var(--accent-pink);
-  color: var(--white);
-  border-radius: 999px;
-  font-size: 17px;
-  text-decoration: none;
-  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.hero-b-btn-primary:hover {
-  background: var(--purple-dark);
-  color: var(--white);
-  transform: scale(1.03);
-}
-
-.hero-b-btn-primary:active {
-  transform: scale(0.97);
-}
-
+/* CTA principal: relleno --cta con texto --ink (8,65:1). El relleno líquido va con las animaciones de botón. */
+.hero-b-btn-primary,
 .hero-b-btn-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 16px 30px;
-  background: transparent;
-  color: var(--text-dark);
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 2px solid var(--ink);
   border-radius: 999px;
-  font-size: 17px;
+  color: var(--ink);
   text-decoration: none;
-  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  transition: background-color 0.4s var(--ease-liquid), color 0.4s var(--ease-liquid), transform 0.15s;
 }
 
-.hero-b-btn-secondary:hover {
-  color: var(--purple-dark);
-  transform: scale(1.03);
+.hero-b-btn-primary {
+  background: var(--cta);
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
 }
 
+.hero-b-btn-secondary {
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.hero-b-btn-primary:hover,
+.hero-b-btn-primary:focus-visible {
+  background: var(--ink);
+  color: var(--cta);
+}
+
+.hero-b-btn-secondary:hover,
+.hero-b-btn-secondary:focus-visible {
+  background: var(--ink);
+  color: var(--can);
+}
+
+.hero-b-btn-primary:active,
 .hero-b-btn-secondary:active {
   transform: scale(0.97);
 }

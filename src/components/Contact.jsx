@@ -3,6 +3,7 @@ import { LinkedinOutlined, GithubOutlined, MailOutlined } from "@ant-design/icon
 import ContactForm from "./ContactForm";
 
 import data from "../db/data.js";
+import SplitHeading from "./SplitHeading";
 import "./Contact.css";
 
 const Contact = () => {
@@ -20,9 +21,7 @@ const Contact = () => {
       <div className="contact-container">
         <div className="contact-info">
           <p className="contact-label" data-reveal="up">10 — Contacto</p>
-          <h2 id="contact-title" className="contact-title" data-reveal="up" data-delay="80">
-            Charlemos
-          </h2>
+          <SplitHeading as="h2" id="contact-title" className="contact-title" lines={["Charlemos"]} />
           <p className="contact-intro" data-reveal="up" data-delay="160">{contact.intro}</p>
           <p className="contact-email" data-reveal="up" data-delay="200">
             <a className="contact-link" href={`mailto:${profile.email}`}>{profile.email}</a>
