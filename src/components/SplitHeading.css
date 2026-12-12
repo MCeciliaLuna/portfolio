@@ -11,6 +11,40 @@
   display: block;
 }
 
+/* Línea marcada con un óvalo que se dibuja después de que entran las letras */
+.split-hl {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+}
+
+.split-hl-oval {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 116%;
+  height: 165%;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.split-hl-oval path {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-dashoffset 1.1s var(--ease-out) calc(var(--d, 0ms) + 1.4s);
+}
+
+.split-in .split-hl-oval path {
+  stroke-dashoffset: 0;
+}
+
 .split-word {
   display: inline-block;
   white-space: nowrap;
@@ -40,5 +74,10 @@
   .split-char-inner {
     transform: none !important;
     transition: none !important;
+  }
+
+  .split-hl-oval path {
+    stroke-dashoffset: 0;
+    transition: none;
   }
 }

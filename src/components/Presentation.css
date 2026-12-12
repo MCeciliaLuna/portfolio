@@ -1,13 +1,76 @@
+/* Presentación del wireframe v1.0 (1440): columna de texto a la izquierda; el dibujo sobre un
+   círculo de 780 px se apoya abajo a la derecha, cortado por el borde de la sección. */
 .pres-section {
+  position: relative;
+  overflow: clip;
   scroll-margin-top: 80px;
+  min-height: 900px;
+  padding: 170px 120px 140px;
   background: var(--can);
   color: var(--ink);
-  padding: 120px 120px;
+}
+
+.pres-echo {
+  position: absolute;
+  z-index: 0;
+  left: 96px;
+  bottom: 0;
+  font-family: var(--font-display);
+  font-size: 280px;
+  line-height: 0.8;
+  color: var(--s1);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pres-art-box {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pres-art {
+  position: absolute;
+  z-index: 0;
+  right: -101px;
+  bottom: -100px;
+  width: 780px;
+  height: 780px;
+}
+
+.pres-art-ci {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--s2);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.8s var(--ease-out) 0.1s, transform 0.8s var(--ease-out) 0.1s;
+}
+
+.pres-art-img {
+  position: absolute;
+  right: 161px;
+  bottom: 100px;
+  width: 457px;
+  height: 580px;
+  max-width: none;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s var(--ease-out) 0.3s, transform 1s var(--ease-out) 0.3s;
+}
+
+.pres-art-in .pres-art-ci,
+.pres-art-in .pres-art-img {
+  opacity: 1;
+  transform: none;
 }
 
 .pres-container {
-  max-width: 1200px;
-  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  max-width: calc(100% - 480px - 96px);
 }
 
 .pres-label {
@@ -17,46 +80,92 @@
   line-height: 1.3;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .pres-title {
-  max-width: 14ch;
   margin-top: 20px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.25rem, 1.695rem + 2.286vw, 3.75rem);
+  font-size: clamp(2rem, 1.2rem + 2.7vw, 3.75rem);
   line-height: 0.95;
 }
 
 .pres-text {
-  max-width: 560px;
   margin-top: 32px;
   font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.5;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 1.875rem);
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
+.pres-w {
+  display: inline-block;
+  margin-right: 0.26em;
+  opacity: 0.16;
+  transition: opacity 0.2s linear;
+}
+
+.pres-cv-wrap {
+  margin-top: 40px;
+}
+
+/* Botón fantasma del wireframe (btn-g): borde, sin relleno; se rellena de tinta al presionar o enfocar */
 .pres-cv {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  margin-top: 40px;
   padding: 0 28px;
   border: 2px solid var(--ink);
   border-radius: 999px;
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 17px;
   font-weight: 600;
+  line-height: 1;
   text-decoration: none;
-  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  transition: color 0.5s var(--ease-liquid), transform 0.15s;
+}
+
+.pres-cv::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 100%;
+  width: 160%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, 0);
+  transition: transform 0.7s var(--ease-liquid);
 }
 
 .pres-cv:hover,
+.pres-cv:active,
 .pres-cv:focus-visible {
-  background: var(--ink);
   color: var(--can);
+}
+
+.pres-cv:hover::after,
+.pres-cv:active::after,
+.pres-cv:focus-visible::after {
+  transform: translate(-50%, -61%);
+}
+
+.pres-cv:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.pres-cv:active {
+  transform: scale(0.97);
 }
 
 .pres-sr {
@@ -68,8 +177,104 @@
   white-space: nowrap;
 }
 
-@media (max-width: 768px) {
+/* Pantallas medianas: el dibujo se achica y el texto ocupa más ancho */
+@media (max-width: 1199px) {
   .pres-section {
-    padding: 80px 24px;
+    padding: 140px 48px 120px;
+  }
+
+  .pres-art {
+    width: 600px;
+    height: 600px;
+    right: -120px;
+    bottom: -110px;
+  }
+
+  .pres-art-img {
+    right: 120px;
+    bottom: 110px;
+    width: 352px;
+    height: 447px;
+  }
+
+  .pres-container {
+    max-width: calc(100% - 380px);
+  }
+}
+
+/* Mobile (wireframe 390): el dibujo va debajo del texto, en una franja de 460 px */
+@media (max-width: 767px) {
+  .pres-section {
+    min-height: 0;
+    padding: 96px 24px 0;
+  }
+
+  .pres-echo {
+    left: 12px;
+    bottom: -10px;
+    font-size: 132px;
+  }
+
+  .pres-container {
+    max-width: none;
+  }
+
+  .pres-title {
+    font-size: 32px;
+  }
+
+  .pres-text {
+    margin-top: 28px;
+    font-size: 24px;
+  }
+
+  .pres-art-box {
+    position: relative;
+    inset: auto;
+    order: 2;
+    height: 460px;
+    margin: 32px -24px 0;
+  }
+
+  .pres-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pres-container {
+    order: 1;
+  }
+
+  .pres-art {
+    right: -106px;
+    bottom: -90px;
+    width: 520px;
+    height: 520px;
+  }
+
+  .pres-art-img {
+    right: 126px;
+    bottom: 90px;
+    width: 268px;
+    height: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pres-art-ci,
+  .pres-art-img {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .pres-w {
+    opacity: 1;
+    transition: none;
+  }
+
+  .pres-cv,
+  .pres-cv::after {
+    transition: none;
   }
 }

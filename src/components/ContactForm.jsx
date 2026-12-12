@@ -112,7 +112,7 @@ const ContactForm = ({ onSuccess, buttonText = "Enviar mensaje" }) => {
               setName(e.target.value);
               if (errors.name) {setErrors({ ...errors, name: false });}
             }}
-            placeholder="Ej. Cecilia Luna…"
+            placeholder="Ej.: Laura, de Estudio Norte"
             className={`form-input ${errors.name ? "error" : ""}`}
             disabled={loading || status === "success"}
           />
@@ -133,7 +133,7 @@ const ContactForm = ({ onSuccess, buttonText = "Enviar mensaje" }) => {
               setEmail(e.target.value);
               if (errors.email) {setErrors({ ...errors, email: false });}
             }}
-            placeholder="Ej. correo@ejemplo.com…"
+            placeholder="Ej.: laura@estudionorte.com"
             className={`form-input ${errors.email ? "error" : ""}`}
             disabled={loading || status === "success"}
           />
@@ -152,7 +152,7 @@ const ContactForm = ({ onSuccess, buttonText = "Enviar mensaje" }) => {
             }}
             maxLength={500}
             rows={4}
-            placeholder="Ej. Hola, me gustaría diseñar una app…"
+            placeholder="Ej.: Tengo una inmobiliaria y quiero publicar mis propiedades sin depender de portales."
             className={`form-textarea ${errors.message ? "error" : ""}`}
             disabled={loading || status === "success"}
           ></textarea>

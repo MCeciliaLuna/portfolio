@@ -1,11 +1,32 @@
+/* Cómo trabajo del wireframe v1.0: hoja rayada de fondo y cinco tarjetas con chinche en zigzag,
+   unidas por una línea punteada que se dibuja con el scroll (lienzo de 1000 × 1240). */
 .how-section {
+  position: relative;
+  overflow: clip;
   scroll-margin-top: 80px;
+  padding: 60px 120px 140px;
   background: var(--can);
   color: var(--ink);
-  padding: 120px 120px;
 }
 
-.how-container {
+.how-rule {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.how-rule line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.08;
+}
+
+.how-top {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -17,13 +38,14 @@
   line-height: 1.3;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .how-title {
   margin-top: 20px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.5rem, 1.757rem + 3.048vw, 4.5rem);
+  font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.5rem);
   line-height: 0.95;
 }
 
@@ -35,38 +57,104 @@
   line-height: 1.5;
 }
 
-/* Versión estática: cinco tarjetas en grilla. El camino punteado que se dibuja
-   con el scroll y el escalonado van en la fase de animaciones. */
-.how-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-  margin-top: 64px;
+/* Lienzo del recorrido */
+.how-w {
+  position: relative;
+  z-index: 1;
+  width: 1000px;
+  height: 1240px;
+  margin: 56px auto 0;
+}
+
+.how-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1000px;
+  height: 1240px;
+  pointer-events: none;
+}
+
+.how-m {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.how-dash {
+  stroke: var(--s2);
+}
+
+.how-l {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.how-step {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  border-radius: 24px;
+.how-c {
+  position: absolute;
+  width: 320px;
 }
 
-.how-step-0 { background: var(--s1); color: var(--ink); }
-.how-step-1 { background: var(--cta); color: var(--ink); }
-.how-step-2 { background: var(--ink); color: var(--s1); }
+.how-p1 { left: 120px; top: 0; }
+.how-p2 { left: 560px; top: 120px; }
+.how-p3 { left: 120px; top: 460px; }
+.how-p4 { left: 600px; top: 600px; }
+.how-p5 { left: 120px; top: 900px; }
 
-.how-num {
+/* Inclinación alternada de las tarjetas */
+.how-ra { --rot: 5deg; }
+.how-rb { --rot: -5deg; }
+
+.how-t {
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.3s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .how-c:hover .how-t {
+    transform: rotate(0deg);
+  }
+}
+
+.how-card {
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--can);
+}
+
+.how-pin {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 6px auto 10px;
+  fill: var(--acc);
+}
+
+.how-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.how-pa { background: var(--s1); color: var(--ink); }
+.how-pb { background: var(--cta); color: var(--ink); }
+.how-pc { background: var(--ink); color: var(--s1); }
+
+.how-n {
   font-family: var(--font-display);
   font-size: 48px;
   line-height: 1;
 }
 
-.how-step-2 .how-num {
+.how-pc .how-n {
   color: var(--cta);
 }
 
-.how-step-title {
+.how-h {
   margin-top: 8px;
   font-family: var(--font-display);
   font-weight: 400;
@@ -74,20 +162,90 @@
   line-height: 1.1;
 }
 
-.how-step-text {
+.how-d {
   margin-top: 10px;
   font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.45;
 }
 
-@media (max-width: 768px) {
+/* Entre 1100 y 1279 px se achica el margen para que entre el lienzo de 1000 px */
+@media (max-width: 1279px) {
   .how-section {
-    padding: 80px 24px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+/* Por debajo de 1100 px el lienzo no entra: lista vertical como en el wireframe mobile */
+@media (max-width: 1099px) {
+  .how-section {
+    padding: 60px 48px 112px;
   }
 
-  .how-list {
-    grid-template-columns: 1fr;
-    margin-top: 48px;
+  .how-w {
+    width: auto;
+    height: auto;
+    max-width: 560px;
+  }
+
+  .how-svg {
+    display: none;
+  }
+
+  .how-l {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .how-c {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(100% - 12px);
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .how-section {
+    padding: 24px 24px 112px;
+  }
+
+  .how-title {
+    margin-top: 16px;
+  }
+
+  .how-intro {
+    margin-top: 20px;
+  }
+
+  .how-w {
+    margin-top: 36px;
+  }
+
+  .how-panel {
+    padding: 18px;
+  }
+
+  .how-n {
+    font-size: 40px;
+  }
+
+  .how-h {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-t {
+    transition: none;
+  }
+
+  .how-m {
+    stroke-dashoffset: 0;
   }
 }

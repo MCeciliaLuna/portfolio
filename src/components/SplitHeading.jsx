@@ -23,7 +23,14 @@ const splitLetters = (lines) => {
  *
  * Accesibilidad: el texto completo va en un span oculto visualmente y las letras llevan aria-hidden.
  */
-const SplitHeading = ({ as = "h2", id, className = "", lines, delay = 0 }) => {
+// Óvalo dibujado a mano alrededor de una línea (wireframe: Presentación, «se sienta simple.»)
+const HighlightOval = () => (
+  <svg className="split-hl-oval" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M10,30 C20,5 180,5 190,30 C180,55 20,55 10,30 Z" />
+  </svg>
+);
+
+const SplitHeading = ({ as = "h2", id, className = "", lines, delay = 0, highlightLine = -1 }) => {
   const Tag = as;
   const ref = useRef(null);
   // Sin IntersectionObserver (entornos viejos) el titular queda visible
@@ -54,7 +61,7 @@ const SplitHeading = ({ as = "h2", id, className = "", lines, delay = 0 }) => {
       <span className="split-sr">{lines.join(" ")}</span>
       <span aria-hidden="true">
         {letters.map((words, lineIndex) => (
-          <span className="split-line" key={lines[lineIndex]}>
+          <span className={`split-line${lineIndex === highlightLine ? " split-hl" : ""}`} key={lines[lineIndex]}>
             {words.map((word, wordIndex) => (
               <React.Fragment key={wordIndex}>
                 <span className="split-word">
@@ -67,6 +74,7 @@ const SplitHeading = ({ as = "h2", id, className = "", lines, delay = 0 }) => {
                 {wordIndex < words.length - 1 && " "}
               </React.Fragment>
             ))}
+            {lineIndex === highlightLine && <HighlightOval />}
           </span>
         ))}
       </span>
