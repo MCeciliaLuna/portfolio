@@ -1,4 +1,11 @@
 {
+  "name": "María Cecilia Luna",
+  "socialLabel": "También estoy en",
+  "closing": {
+    "before": "Mate o café, una pc y ",
+    "strong": "siempre buena onda",
+    "after": "."
+  },
   "socialMedia": [
     {
       "id": "linkedin",
@@ -28,17 +35,18 @@
   "websites": [
     {
       "id": 1,
-      "title": "Portfolio dev",
-      "url": "/"
+      "title": "Portfolio",
+      "url": "/",
+      "description": "proyectos, stack y contacto"
     },
     {
       "id": 4,
-      "title": "Entrevista \"Exit Case\"",
+      "title": "Entrevista: caso de éxito",
       "url": "https://www.youtube.com/watch?v=4pwIPI3ecD8"
     },
     {
       "id": 2,
-      "title": "Blog personal",
+      "title": "Blog Personal",
       "url": "https://imperfectamentefiel.blogspot.com"
     },
     {
