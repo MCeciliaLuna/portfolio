@@ -70,7 +70,7 @@ describe("Interview", () => {
     expect(iframe).toHaveAttribute("title", data.interview.videoTitle);
     expect(iframe).toHaveAttribute("loading", "lazy");
     const src = new URL(iframe.getAttribute("src"));
-    expect(src.hostname).toBe("www.youtube.com");
+    expect(src.hostname).toBe("www.youtube-nocookie.com"); // sin cookies de terceros hasta que se reproduce
     expect(src.searchParams.get("start")).toBe("231"); // conserva el minuto de inicio
     expect(src.searchParams.has("autoplay")).toBe(false); // no arranca solo
   });

@@ -56,7 +56,7 @@ const data = {
   "interview": {
     "titleLines": ["Entrevista como caso", "de éxito de Rolling", "Code School."],
     "subtitle": "Todo comenzó como un juego y se volvió una pasión",
-    "videoUrl": "https://www.youtube.com/embed/4pwIPI3ecD8?start=231",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/4pwIPI3ecD8?start=231",
     "videoTitle": "Entrevista como caso de éxito para Rolling Code School — Cecilia Luna"
   },
   "hero": {
