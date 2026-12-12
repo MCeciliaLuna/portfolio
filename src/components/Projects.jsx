@@ -1,181 +1,72 @@
-import React, { useRef, useEffect, useState } from "react";
-import {
-  GlobalOutlined,
-  GithubOutlined,
-  YoutubeOutlined,
-} from "@ant-design/icons";
-import { FaFigma } from "react-icons/fa";
-import { motion } from "framer-motion";
-
-import TypewriterText from "./TypewriterText";
+import React from "react";
 import data from "../db/data.js";
 import "./Projects.css";
 
-// Gradientes para tarjetas
-const gradients = [
-  "var(--proj-grad-0)",
-  "var(--proj-grad-1)",
-  "var(--proj-grad-2)",
-  "var(--proj-grad-3)",
-  "var(--proj-grad-4)",
-  "var(--proj-grad-5)",
-  "var(--proj-grad-6)",
-  "var(--proj-grad-7)",
-  "var(--proj-grad-8)",
-  "var(--proj-grad-9)",
-  "var(--proj-grad-10)",
-  "var(--proj-grad-11)",
-  "var(--proj-grad-12)",
-];
-
 const Projects = () => {
-  const { projects } = data;
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const containerRef = useRef(null);
-
-  // Scroll listener para calcular progreso del efecto stacked (todos los viewports)
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!containerRef.current) {return;}
-      const rect = containerRef.current.getBoundingClientRect();
-      const containerHeight = rect.height;
-      const windowHeight = window.innerHeight;
-
-      const topOffset = 80;
-      const scrolled = topOffset - rect.top;
-      const maxScroll = containerHeight - (windowHeight - topOffset);
-
-      let progress = scrolled / maxScroll;
-      progress = Math.min(Math.max(progress, 0), 1);
-
-      setScrollProgress(progress);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const { projects, profile } = data;
+  const featured = projects.filter((project) => project.featured);
 
   return (
-    /* Layout unificado stacked para desktop y mobile */
-    <div
-      ref={containerRef}
-      id="proyectos"
-      className="proj-sticky-scroll-container"
-      style={{ height: `${projects.length * 45}vh` }}
-    >
-      <div className="proj-sticky-viewport">
-        {/* Encabezado */}
-        <div className="proj-desktop-header">
-          <div>
-            <span className="proj-desktop-subtitle">no son sólo palabras</span>
-            <TypewriterText as="h2" text="Proyectos" className="proj-desktop-title" />
-          </div>
-          <a
-            href="#contacto"
-            className="proj-skip-link-btn"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            Saltar
-          </a>
-        </div>
+    <section id="proyectos" className="proj-section" aria-labelledby="proj-title">
+      <div className="proj-container">
+        <p className="proj-label" data-reveal="up">06 — Proyectos</p>
+        <h2 id="proj-title" className="proj-title" data-reveal="up" data-delay="80">
+          Hecho y online.
+        </h2>
 
-        {/* Contenedor central de apilamiento */}
-        <div className="proj-stacked-container">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              total={projects.length}
-              progress={scrollProgress}
-              gradient={gradients[index % gradients.length]}
-            />
-          ))}
-        </div>
+        {/* Versión estática: tres tarjetas. La sección fija con scroll va en la fase de animaciones */}
+        <ul className="proj-grid">
+          {featured.map((project, index) => {
+            const targetLink = project.liveUrl || project.figmaUrl;
+            return (
+              <li
+                key={project.id}
+                className="proj-card"
+                data-reveal="up"
+                data-delay={index * 80}
+              >
+                <img
+                  className="proj-card-img"
+                  src={project.imageUrl}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width={1200}
+                  height={800}
+                />
+                {project.tags && <p className="proj-card-tags">{project.tags}</p>}
+                <h3 className="proj-card-title">{project.title}</h3>
+                <p className="proj-card-text">{project.description}</p>
+                {targetLink && (
+                  <a
+                    className="proj-card-link"
+                    href={targetLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver sitio
+                    <span className="proj-sr">
+                      {" "}de {project.title} (se abre en una pestaña nueva)
+                    </span>
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
-        {/* Indicador de progreso */}
-        <div className="proj-progress-bar-wrapper">
-          <div
-            className="proj-progress-bar-fill"
-            style={{ height: `${scrollProgress * 100}%` }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-};
-
-/* Componente de Tarjeta de Proyecto Stacked con Animación de Resorte */
-const ProjectCard = ({ project, index, total, progress, gradient }) => {
-  const start = index / total;
-  const targetScale = 1 - (total - index - 1) * 0.03;
-
-  // Cálculo del y vertical — reducido de 600 a 500 para mejor ajuste
-  let yVal = 500;
-  if (index === 0) {
-    yVal = 0;
-  } else if (progress >= start) {
-    yVal = 0;
-  } else if (progress >= start - 0.06) {
-    const p = (progress - (start - 0.06)) / 0.06;
-    yVal = 500 * (1 - p);
-  }
-
-  // Cálculo de la escala
-  let scaleVal = 1;
-  if (progress >= start) {
-    const p = (progress - start) / (1 - start);
-    scaleVal = 1 - p * (1 - targetScale);
-  }
-
-  const targetLink = project.liveUrl || project.figmaUrl;
-
-  const cardImage = (
-    <img
-      src={project.imageUrl}
-      alt={project.title}
-      className="proj-card-bg-img"
-      loading="lazy"
-      width={1200}
-      height={800}
-      onError={(e) => {
-        e.target.style.display = "none";
-      }}
-    />
-  );
-
-  return (
-    <motion.div
-      animate={{
-        y: yVal,
-        scale: scaleVal,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 220,
-        damping: 25,
-        mass: 0.4,
-      }}
-      style={{
-        zIndex: index,
-        top: `calc(2% + ${index * 8}px)`,
-        background: gradient,
-      }}
-      className="proj-stacked-card"
-    >
-      {/* Imagen de fondo del proyecto, linkeada opcionalmente a liveUrl o figmaUrl */}
-      {targetLink ? (
-        <a href={targetLink} target="_blank" rel="noopener noreferrer" aria-label={project.title}>
-          {cardImage}
+        <a
+          className="proj-more"
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-reveal="up"
+        >
+          Ver más proyectos
+          <span className="proj-sr"> en GitHub (se abre en una pestaña nueva)</span>
         </a>
-      ) : (
-        cardImage
-      )}
-    </motion.div>
+      </div>
+    </section>
   );
 };
 

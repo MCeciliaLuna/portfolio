@@ -1,156 +1,87 @@
-import React, { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
-
-import TypewriterText from "./TypewriterText";
+import React, { useEffect, useRef, useState } from "react";
 import data from "../db/data.js";
 import "./Certifications.css";
 
 const Certifications = () => {
   const { certifications } = data;
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const containerRef = useRef(null);
+  const [selected, setSelected] = useState(null);
+  const dialogRef = useRef(null);
 
-  // Scroll listener para calcular progreso del efecto stacked (todos los viewports)
+  // <dialog> nativo: da el foco al abrir, lo devuelve al botón al cerrar,
+  // atrapa Tab dentro del panel y cierra con Esc.
   useEffect(() => {
-    const handleScroll = () => {
-      if (!containerRef.current) {return;}
-      const rect = containerRef.current.getBoundingClientRect();
-      const containerHeight = rect.height;
-      const windowHeight = window.innerHeight;
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+    if (selected !== null && !dialog.open) {
+      dialog.showModal();
+    } else if (selected === null && dialog.open) {
+      dialog.close();
+    }
+  }, [selected]);
 
-      const topOffset = 80;
-      const scrolled = topOffset - rect.top;
-      const maxScroll = containerHeight - (windowHeight - topOffset);
-
-      let progress = scrolled / maxScroll;
-      progress = Math.min(Math.max(progress, 0), 1);
-
-      setScrollProgress(progress);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const current = selected !== null ? certifications[selected] : null;
 
   return (
-    <>
-      {/* Layout unificado stacked para desktop y mobile */}
-      <div 
-        ref={containerRef} 
-        id="certificaciones"
-        className="cert-sticky-scroll-container"
-        style={{ height: `${certifications.length * 70}vh` }}
-      >
-        <div className="cert-sticky-viewport">
-          {/* Encabezado */}
-          <div className="cert-desktop-header">
-            <span className="cert-desktop-subtitle">modo aprendizaje on</span>
-            <TypewriterText as="h2" text="Mis Certificaciones" className="cert-desktop-title" />
-          </div>
+    <section id="certificaciones" className="cert-section" aria-labelledby="cert-title">
+      <div className="cert-container">
+        <p className="cert-label" data-reveal="up">08 — Certificaciones</p>
+        <h2 id="cert-title" className="cert-title" data-reveal="up" data-delay="80">
+          Modo<br />aprendizaje on.
+        </h2>
 
-          {/* Contenedor central de apilamiento */}
-          <div className="cert-stacked-container">
-            {certifications.map((cert, index) => (
-              <Card
-                key={cert.id}
-                cert={cert}
-                index={index}
-                total={certifications.length}
-                progress={scrollProgress}
-              />
-            ))}
-          </div>
-
-          {/* Botón de omisión (Bypass link) */}
-          <a
-            href="#stack"
-            className="cert-skip-link-btn"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            Saltar
-          </a>
-        </div>
+        {/* Versión estática: grilla. Las cartas repartidas con el scroll van en la fase de animaciones */}
+        <ul className="cert-grid">
+          {certifications.map((cert, index) => (
+            <li key={cert.id} data-reveal="up" data-delay={(index % 4) * 80}>
+              <button type="button" className="cert-card" onClick={() => setSelected(index)}>
+                <img
+                  className="cert-card-img"
+                  src={cert.imageUrl}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width={800}
+                  height={600}
+                />
+                <span className="cert-card-title">
+                  <span className="cert-sr">Ver certificado: </span>
+                  {cert.title}
+                </span>
+                <span className="cert-card-meta">{cert.institution} · {cert.year}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
-    </>
-  );
-};
-
-/* Componente de Tarjeta Stacked con Animación de Resorte Reactiva */
-const Card = ({ cert, index, total, progress }) => {
-  const start = index / total;
-  const targetScale = 1 - (total - index - 1) * 0.04;
-
-  // Cálculo del y vertical — reducido de 800 a 600 para mejor ajuste en viewport
-  let yVal = 600;
-  if (index === 0) {
-    yVal = 0; // La primera tarjeta inicia directamente en su lugar
-  } else if (progress >= start) {
-    yVal = 0;
-  } else if (progress >= start - 0.08) {
-    // Interpola progress de [start - 0.08, start] a [600, 0]
-    const p = (progress - (start - 0.08)) / 0.08;
-    yVal = 600 * (1 - p);
-  }
-
-  // Cálculo matemático de la escala (Clamped de forma segura en JS)
-  let scaleVal = 1;
-  if (progress >= start) {
-    // Interpola progress de [start, 1] a [1, targetScale]
-    const p = (progress - start) / (1 - start);
-    scaleVal = 1 - p * (1 - targetScale);
-  }
-
-  // Cálculo matemático de la opacidad de oscurecimiento
-  let overlayOpacityVal = 0;
-  if (progress >= start) {
-    // Interpola progress de [start, 1] a [0, 0.6]
-    const p = (progress - start) / (1 - start);
-    overlayOpacityVal = p * 0.6;
-  }
-
-  return (
-    <motion.div
-      animate={{
-        y: yVal,
-        scale: scaleVal,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 100,
-        damping: 20,
-        mass: 0.8,
-      }}
-      style={{
-        zIndex: index,
-        top: `calc(2% + ${index * 10}px)`,
-      }}
-      className={`cert-stacked-card cert-card-grad-${index % 5}`}
-    >
-      {/* Imagen de fondo de la certificación */}
-      <img
-        src={cert.imageUrl}
-        alt={cert.title}
-        className="cert-card-bg-img"
-        loading="lazy"
-        width={800}
-        height={600}
-        onError={(e) => {
-          e.target.style.display = "none";
+      <dialog
+        ref={dialogRef}
+        className="cert-modal"
+        aria-label={current ? `Certificado: ${current.title}, ${current.institution}, ${current.year}` : "Certificado"}
+        onClose={() => setSelected(null)}
+        onClick={(e) => {
+          // Un clic sobre el fondo (el propio <dialog>, no su contenido) cierra el panel
+          if (e.target === e.currentTarget) {
+            setSelected(null);
+          }
         }}
-      />
-
-      {/* Capa de opacidad interactiva para profundidad */}
-      <motion.div
-        animate={{ opacity: overlayOpacityVal }}
-        transition={{ duration: 0.2 }}
-        className="cert-card-overlay"
-      />
-    </motion.div>
+      >
+        {current && (
+          <div className="cert-modal-body">
+            <img
+              className="cert-modal-img"
+              src={current.imageUrl}
+              alt={`Certificado: ${current.title}, ${current.institution}, ${current.year}`}
+            />
+            <button type="button" className="cert-modal-close" onClick={() => setSelected(null)}>
+              Cerrar
+            </button>
+          </div>
+        )}
+      </dialog>
+    </section>
   );
 };
 

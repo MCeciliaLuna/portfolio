@@ -1,39 +1,33 @@
 import React from "react";
-import TypewriterText from "./TypewriterText";
+import data from "../db/data.js";
 import "./Interview.css";
 
 const Interview = () => {
-  return (
-    <section id="entrevista" className="interview-section" data-reveal>
-      <div className="interview-container">
-        {/* Header */}
-        <div className="interview-header" data-reveal style={{ transform: "translateY(24px)" }}>
-          <p className="interview-subtitle">todo empezó como un juego</p>
-          <TypewriterText
-            as="h2"
-            text="Entrevista como CASO DE ÉXITO para Rolling Code School"
-            className="interview-title"
-          />
-        </div>
+  const { interview } = data;
 
-        {/* Video embed */}
-        <div
-          className="interview-video-wrapper"
-          data-reveal
-          style={{ transform: "translateY(32px)" }}
-        >
-          <div className="interview-video-frame">
-            <iframe
-              id="interview-youtube-embed"
-              src="https://www.youtube.com/embed/4pwIPI3ecD8?start=231"
-              title="Entrevista como CASO DE ÉXITO para Rolling Code School — Cecilia Luna"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              loading="lazy"
-            />
-          </div>
-          {/* Glow decorativo */}
-          <div className="interview-glow" aria-hidden="true" />
+  return (
+    <section id="entrevista" className="interview-section" aria-labelledby="interview-title">
+      <div className="interview-container">
+        <p className="interview-label" data-reveal="up">09 — Entrevista</p>
+        <h2 id="interview-title" className="interview-title" data-reveal="up" data-delay="80">
+          {interview.titleLines.map((line, i) => (
+            <React.Fragment key={line}>
+              {i > 0 && <br />}
+              {line}
+            </React.Fragment>
+          ))}
+        </h2>
+        <p className="interview-subtitle" data-reveal="up" data-delay="160">{interview.subtitle}</p>
+
+        <div className="interview-video-frame" data-reveal="up" data-delay="240">
+          <iframe
+            id="interview-youtube-embed"
+            src={interview.videoUrl}
+            title={interview.videoTitle}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            loading="lazy"
+          />
         </div>
       </div>
     </section>

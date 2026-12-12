@@ -26,10 +26,34 @@ const data = {
       { "title": "Publicamos.", "description": "La ponemos online juntos y te explico cómo usarla, para que sigas sin depender de nadie." }
     ]
   },
+  "stack": {
+    "titleLines": ["Con qué", "construyo."],
+    "intro": "Elijo herramientas que hacen que tu web cargue rápido y sea fácil de mantener.",
+    "groups": [
+      { "label": "Diseño", "items": ["UX/UI", "Figma", "Sistemas de diseño"] },
+      { "label": "Front-end", "items": ["React", "Next.js", "Vite", "CSS"] },
+      { "label": "Back-end", "items": ["Node.js", "Express", "MongoDB", "Git"] },
+      { "label": "Producto e IA", "items": ["Product Discovery", "Metodologías ágiles", "Claude Code", "Antigravity", "GoHighLevel"] }
+    ]
+  },
+  "interview": {
+    "titleLines": ["Entrevista como caso", "de éxito de Rolling", "Code School."],
+    "subtitle": "Todo comenzó como un juego y se volvió una pasión",
+    "videoUrl": "https://www.youtube.com/embed/4pwIPI3ecD8?start=231",
+    "videoTitle": "Entrevista como caso de éxito para Rolling Code School — Cecilia Luna"
+  },
+  "contact": {
+    "intro": "Contame qué hace tu negocio y qué te gustaría resolver.",
+    "claim": "Vos contame, yo me encargo.",
+    "legalName": "María Cecilia Luna",
+    "legalRest": "Diseño y desarrollo webs · Tucumán, Argentina"
+  },
   "projects": [
     {
       id: uuidv4(),
       "title": "Sigmma.net Website",
+      "featured": true,
+      "tags": "Next.js",
       "description": "Web institucional desarrollada con Nexjs",
       "imageUrl": "/images/projects/sigmma-website_optimized.webp",
       "liveUrl": "https://web.sigmma.net/"
@@ -37,6 +61,8 @@ const data = {
     {
       id: uuidv4(),
       "title": "Fundación Valores Para Mi Ciudad",
+      "featured": true,
+      "tags": "React · Backend propio",
       "description": "Web institucional desarrollada con ReactJs, backend y DB propia",
       "imageUrl": "/images/projects/fundacion-valores_optimized.webp",
       "liveUrl": "https://valoresparamiciudadtuc.org/"
@@ -65,6 +91,8 @@ const data = {
     {
       id: uuidv4(),
       "title": "Bless Inmobiliaria Web",
+      "featured": true,
+      "tags": "React · Backend propio · Panel de gestión",
       "description": "Web empresarial desarrollada con ReactJs, backend y DB propia",
       "imageUrl": "/images/projects/blessinmobiliaria_optimized.webp",
       "liveUrl": "https://www.blessinmobiliaria.com"

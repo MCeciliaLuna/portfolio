@@ -1,213 +1,128 @@
-
-
-/* ========================================
-   Projects Desktop Stacked Cards Layout
-   ======================================== */
-
-.proj-sticky-scroll-container {
-  position: relative;
-  width: 100%;
+.proj-section {
   scroll-margin-top: 80px;
+  background: var(--s1);
+  color: var(--ink);
+  padding: 120px 120px;
 }
 
-.proj-sticky-viewport {
-  position: sticky;
-  top: 80px;
-  height: calc(100vh - 80px);
+.proj-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.proj-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.proj-title {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.386rem + 4.571vw, 5.5rem);
+  line-height: 0.95;
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 32px;
+  margin-top: 64px;
+  list-style: none;
+}
+
+.proj-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  padding: 20px 40px;
-  background-color: var(--bg-main);
   gap: 12px;
 }
 
-.proj-desktop-header {
+.proj-card-img {
   width: 100%;
-  max-width: 680px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 32px;
-  z-index: 10;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--s2);
 }
 
-.proj-desktop-subtitle {
-  font-family: var(--font-display);
-  font-size: 34px;
-  color: var(--accent-pink);
-  display: block;
-  margin-bottom: 4px;
-}
-
-.proj-desktop-title {
+.proj-card-tags {
+  margin-top: 8px;
   font-family: var(--font-body);
-  font-size: 40px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--text-dark);
-  margin: 0;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.proj-skip-link-btn {
+.proj-card-title {
   font-family: var(--font-display);
-  font-size: 26px;
-  color: var(--accent-pink);
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
+  font-weight: 400;
+  font-size: clamp(1.625rem, 1.439rem + 0.762vw, 2.125rem);
+  line-height: 1.1;
+}
+
+.proj-card-text {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.proj-card-link,
+.proj-more {
+  align-self: flex-start;
   padding-bottom: 2px;
-  transition: color 0.3s, border-color 0.3s, transform 0.3s;
-  cursor: pointer;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  transition: background-size 0.4s var(--ease-out), color 0.3s;
+}
+
+.proj-card-link:hover,
+.proj-card-link:focus-visible,
+.proj-more:hover,
+.proj-more:focus-visible {
+  background-image: linear-gradient(var(--cta), var(--cta));
+  background-size: 100% 100%;
+  color: var(--ink);
+}
+
+.proj-more {
+  display: inline-block;
+  margin-top: 56px;
+}
+
+.proj-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.proj-skip-link-btn:hover {
-  color: var(--purple-dark);
-  border-color: var(--purple-dark);
-  transform: translateY(-2px);
-  text-decoration: none;
-}
-
-/* Stacked container — Responsive */
-.proj-stacked-container {
-  position: relative;
-  width: 100%;
-  max-width: 680px;
-  height: clamp(300px, 50vh, 420px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.proj-stacked-card {
-  position: absolute;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  width: 100%;
-  max-width: min(640px, 90vw);
-  height: clamp(280px, 48vh, 380px);
-  border-radius: 24px;
-  overflow: hidden;
-}
-
-.proj-card-bg-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 1;
-  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-
-
-/* Progress bar */
-.proj-progress-bar-wrapper {
-  position: absolute;
-  right: 30px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 120px;
-  background: rgba(var(--ink-rgb), 0.08);
-  border-radius: 999px;
-  overflow: hidden;
-  z-index: 10;
-}
-
-.proj-progress-bar-fill {
-  width: 100%;
-  background: var(--accent-pink);
-  border-radius: 999px;
-  transition: height 0.15s ease-out;
-}
-
-/* ========================================
-   Mobile responsive — stacked layout unificado
-   ======================================== */
-
-@media (max-width: 880px) {
-  .proj-sticky-viewport {
-    padding: 16px 16px;
-    gap: 8px;
-  }
-
-  .proj-stacked-container {
-    max-width: 100%;
-    height: clamp(260px, 46vh, 360px);
-  }
-
-  .proj-stacked-card {
-    height: clamp(240px, 44vh, 340px);
-    border-radius: 18px;
-  }
-
-  .proj-desktop-header {
-    margin-bottom: 12px;
-  }
-
-  .proj-desktop-subtitle {
-    font-size: 26px;
-  }
-
-  .proj-desktop-title {
-    font-size: 30px;
-  }
-
-  .proj-skip-link-btn {
-    font-size: 22px;
-  }
-
-  .proj-progress-bar-wrapper {
-    right: 12px;
-    height: 80px;
+@media (max-width: 960px) {
+  .proj-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
   }
 }
 
-@media (max-width: 480px) {
-  .proj-stacked-container {
-    height: clamp(200px, 42vh, 300px);
+@media (max-width: 768px) {
+  .proj-section {
+    padding: 80px 24px;
   }
 
-  .proj-stacked-card {
-    height: clamp(180px, 40vh, 280px);
-    border-radius: 14px;
-  }
-
-  .proj-desktop-subtitle {
-    font-size: 22px;
-  }
-
-  .proj-desktop-title {
-    font-size: 26px;
-  }
-
-  .proj-skip-link-btn {
-    font-size: 18px;
+  .proj-grid {
+    margin-top: 48px;
   }
 }
-
-@media (max-width: 359px) {
-  .proj-card-blur-overlay {
-    padding: 12px 16px;
-    gap: 6px;
-  }
-  .proj-card-blur-title {
-    font-size: 16px !important;
-  }
-  .proj-card-blur-desc {
-    font-size: 12px !important;
-    -webkit-line-clamp: 1;
-  }
-  .proj-card-blur-number {
-    font-size: 24px;
-  }
-  .proj-card-blur-link-btn {
-    padding: 6px 12px;
-    font-size: 10px;
-  }
-}
-

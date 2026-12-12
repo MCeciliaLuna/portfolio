@@ -8,7 +8,7 @@ import Hero from "../components/Hero";
 const Presentation = lazy(() => import("../components/Presentation"));
 const HowWeWork = lazy(() => import("../components/HowWeWork"));
 const Certifications = lazy(() => import("../components/Certifications"));
-const Skills = lazy(() => import("../components/Skills"));
+const Stack = lazy(() => import("../components/Stack"));
 const Companies = lazy(() => import("../components/Companies"));
 const Interview = lazy(() => import("../components/Interview"));
 const References = lazy(() => import("../components/References"));
@@ -31,7 +31,7 @@ const HomePage = () => {
           <Presentation />
           <HowWeWork />
           <Projects />
-          <Skills />
+          <Stack />
           <Certifications />
           <Interview />
           <Contact />

@@ -1,5 +1,4 @@
 import { LinkedinOutlined } from "@ant-design/icons";
-import TypewriterText from "./TypewriterText";
 import { usePublishedReferences } from "../utils/usePublishedReferences";
 import "./References.css";
 
@@ -34,11 +33,14 @@ const References = () => {
 
   return (
     <section id="referencias" className="references-section" aria-labelledby="references-title">
-      <div className="references-header" data-reveal style={{ transform: "translateY(24px)" }}>
-        <p className="references-subtitle">lo que dicen de mí</p>
-        <TypewriterText as="h2" text="Referencias" className="references-title" />
+      <div className="references-header">
+        <p className="references-label" data-reveal="up">03 — Referencias</p>
+        <h2 id="references-title" className="references-title" data-reveal="up" data-delay="80">
+          Lo que dicen<br />de mi trabajo.
+        </h2>
       </div>
 
+      {/* Versión estática: grilla. La sección fija con tarjetas escalonadas va en la fase de animaciones */}
       <div className="references-grid">
         {references.map((ref, index) => {
           const fullName = [ref.firstName, ref.lastName].filter(Boolean).join(" ");
@@ -51,7 +53,6 @@ const References = () => {
               className={`references-card${ref.isFeatured ? " references-card--featured" : ""}`}
               data-reveal="up"
               data-delay={Math.min(index, 5) * 100}
-              style={{ transform: "translateY(24px)" }}
             >
               <span className="references-quote-mark" aria-hidden="true">“</span>
               <blockquote className="references-text">{ref.recommendation}</blockquote>

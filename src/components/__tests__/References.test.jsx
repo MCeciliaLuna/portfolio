@@ -52,7 +52,7 @@ describe("References", () => {
     global.fetch.mockResolvedValueOnce(apiResponse([referenciaComun, referenciaDestacada]));
     render(<References />);
 
-    expect(await screen.findByRole("heading", { name: /referencias/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /lo que dicen de mi trabajo/i })).toBeInTheDocument();
     expect(global.fetch).toHaveBeenCalledWith(
       "https://api.ejemplo.test/api/public/references",
       expect.objectContaining({ signal: expect.any(AbortSignal) })

@@ -48,21 +48,6 @@
   --border-color: rgba(var(--ink-rgb), 0.12);
   --font-caveat: var(--font-display);
   --font-lora: var(--font-body);
-  /* Sin degradados en el sistema nuevo: los de tarjetas pasan a color plano */
-  --proj-grad-0: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-1: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-2: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-3: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-4: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-5: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-6: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-7: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-8: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-9: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-10: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-11: linear-gradient(var(--ink), var(--ink));
-  --proj-grad-12: linear-gradient(var(--ink), var(--ink));
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
