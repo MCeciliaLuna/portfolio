@@ -5,8 +5,9 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  // Artefactos generados (ver CLAUDE.md): ESLint no lee .gitignore
-  globalIgnores(["dist", "coverage", "ds-bundle", ".design-sync"]),
+  // Artefactos generados (ver CLAUDE.md): ESLint no lee .gitignore.
+  // `.claude` incluye los worktrees de Claude Code (copias del repo dentro de esta carpeta).
+  globalIgnores(["dist", "coverage", "ds-bundle", ".design-sync", ".claude"]),
   {
     files: ["**/*.{js,jsx}"],
     extends: [
