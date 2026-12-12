@@ -66,6 +66,8 @@
   position: absolute;
   top: 0;
   left: 0;
+  /* El escenario mide 0 × 0: sin esto, la regla global `* { max-width: 100% }` deja la carta en 0 px */
+  max-width: none;
   will-change: transform;
   transform-style: preserve-3d;
   pointer-events: auto;

@@ -109,12 +109,10 @@ const Stack = () => {
 
         <div>
           {/* La órbita es decorativa: el lector de pantalla recibe la lista de grupos de abajo */}
-          <div
-            ref={orbitRef}
-            className={`stack-orb-w${inView ? " stack-in" : ""}`}
-            data-reveal="up"
-            data-delay="120"
-          >
+          {/* El reveal va en un envoltorio propio: si compartiera el elemento con stack-in, React
+              reescribiría className al entrar en pantalla y borraría la clase revealed del hook */}
+          <div data-reveal="up" data-delay="120">
+          <div ref={orbitRef} className={`stack-orb-w${inView ? " stack-in" : ""}`}>
             <div className={`stack-orb${hovered >= 0 ? " stack-paused" : ""}`} aria-hidden="true">
               <div className="stack-orb-tr" />
               <div className="stack-orb-c">
@@ -151,6 +149,7 @@ const Stack = () => {
                 </div>
               ))}
             </div>
+          </div>
           </div>
 
           <dl className="stack-fb">
