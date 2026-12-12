@@ -1,0 +1,75 @@
+.pres-section {
+  scroll-margin-top: 80px;
+  background: var(--can);
+  color: var(--ink);
+  padding: 120px 120px;
+}
+
+.pres-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pres-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pres-title {
+  max-width: 14ch;
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 1.695rem + 2.286vw, 3.75rem);
+  line-height: 0.95;
+}
+
+.pres-text {
+  max-width: 560px;
+  margin-top: 32px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.pres-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 40px;
+  padding: 0 28px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+.pres-cv:hover,
+.pres-cv:focus-visible {
+  background: var(--ink);
+  color: var(--can);
+}
+
+.pres-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .pres-section {
+    padding: 80px 24px;
+  }
+}

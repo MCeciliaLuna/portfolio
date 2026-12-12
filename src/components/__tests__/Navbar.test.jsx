@@ -49,7 +49,7 @@ const crearSeccionesLazy = () =>
       default: () => (
         <>
           <section id="certificaciones">Certificaciones</section>
-          <section id="skills">Skills</section>
+          <section id="stack">Stack</section>
           <section id="proyectos">Proyectos</section>
           <section id="entrevista">Entrevista</section>
         </>
@@ -64,7 +64,7 @@ const renderPagina = () => {
       <Navbar />
       <main>
         <section id="inicio">Inicio</section>
-        <section id="sobre">Sobre mí</section>
+        <section id="presentacion">Presentación</section>
         <Suspense fallback={null}>
           <SeccionesLazy />
         </Suspense>
@@ -91,9 +91,9 @@ describe("Navbar: link de la sección activa", () => {
     renderPagina();
     await screen.findByText("Proyectos", { selector: "section" });
 
-    intersectar("sobre");
+    intersectar("presentacion");
 
-    expect(screen.getByRole("link", { name: "Sobre mí" })).toHaveClass("active");
+    expect(screen.getByRole("link", { name: "Presentación" })).toHaveClass("active");
     expect(screen.getByRole("link", { name: "Inicio" })).not.toHaveClass("active");
   });
 
@@ -103,13 +103,13 @@ describe("Navbar: link de la sección activa", () => {
 
     for (const [id, nombre] of [
       ["certificaciones", "Certificaciones"],
-      ["skills", "Skills"],
+      ["stack", "Stack"],
       ["proyectos", "Proyectos"],
       ["entrevista", "Entrevista"],
     ]) {
       intersectar(id);
       expect(screen.getByRole("link", { name: nombre })).toHaveClass("active");
-      expect(screen.getByRole("link", { name: "Sobre mí" })).not.toHaveClass("active");
+      expect(screen.getByRole("link", { name: "Presentación" })).not.toHaveClass("active");
     }
   });
 });

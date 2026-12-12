@@ -64,11 +64,11 @@ const Certifications = () => {
 
           {/* Botón de omisión (Bypass link) */}
           <a
-            href="#skills"
+            href="#stack"
             className="cert-skip-link-btn"
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" });
+              document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" });
             }}
           >
             Saltar

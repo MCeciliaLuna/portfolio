@@ -8,6 +8,24 @@ const data = {
     "github": "https://github.com/MCeciliaLuna",
     "email": "lunama.cecilia@gmail.com"
   },
+  // Textos del wireframe v1.0 (COPY-SUGERIDO v2, 10/12/2026) para las secciones nuevas
+  "presentation": {
+    "title": "Hago que lo complejo se sienta simple.",
+    "text": "Soy desarrolladora full stack y diseñadora UX/UI. Programo desde 2022 y doy clases de programación, así que explicar fácil es parte de mi trabajo.",
+    "cvLabel": "Descargar CV",
+    "cvUrl": "/CV-cecilia.pdf"
+  },
+  "howWeWork": {
+    "titleLines": ["Así trabajamos,", "paso a paso."],
+    "intro": "Desde la primera charla hasta que tu web está online, sabés en qué punto estamos y qué sigue.",
+    "steps": [
+      { "title": "Charlamos.", "description": "Me contás cómo funciona tu negocio y qué te gustaría resolver. Esta charla no tiene costo." },
+      { "title": "Definimos el alcance.", "description": "Te propongo qué conviene hacer primero, con tiempos y precio por escrito. Incluye una ronda de cambios." },
+      { "title": "Diseño.", "description": "Ves cómo va a quedar tu web antes de que la programe." },
+      { "title": "Desarrollo.", "description": "Programo tu web a medida, pensada para que se use bien desde el celular." },
+      { "title": "Publicamos.", "description": "La ponemos online juntos y te explico cómo usarla, para que sigas sin depender de nadie." }
+    ]
+  },
   "projects": [
     {
       id: uuidv4(),

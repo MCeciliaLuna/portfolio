@@ -29,7 +29,7 @@ const designSkills = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="skills-section-custom">
+    <section id="stack" className="skills-section-custom">
       <div className="skills-container">
         <div className="skills-header">
           <p className="skills-subtitle">mi caja de herramientas</p>

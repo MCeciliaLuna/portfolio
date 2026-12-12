@@ -4,6 +4,19 @@ import { ArrowLeftOutlined } from "@ant-design/icons";
 import { usePublishedReferences } from "../utils/usePublishedReferences";
 import "./Navbar.css";
 
+// Orden del wireframe v1.0. "Referencias" solo aparece si la API devolvió referencias.
+const NAV_LINKS = [
+  { id: "inicio", label: "Inicio" },
+  { id: "empresas", label: "Empresas" },
+  { id: "referencias", label: "Referencias" },
+  { id: "presentacion", label: "Presentación" },
+  { id: "como-trabajo", label: "Cómo trabajo" },
+  { id: "proyectos", label: "Proyectos" },
+  { id: "stack", label: "Stack" },
+  { id: "certificaciones", label: "Certificaciones" },
+  { id: "entrevista", label: "Entrevista" },
+];
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -41,7 +54,7 @@ const Navbar = () => {
   useEffect(() => {
     if (location.pathname !== "/") {return;}
 
-    const sections = ["inicio", "sobre", "certificaciones", "skills", "proyectos", "entrevista", "referencias", "contacto"];
+    const sections = [...NAV_LINKS.map((link) => link.id), "contacto"];
     const observerOptions = {
       root: null,
       rootMargin: "-20% 0px -60% 0px",
@@ -123,57 +136,16 @@ const Navbar = () => {
       ) : (
         <>
           <div className={`navbar-menu-container ${menuOpen ? "open" : ""}`}>
-            <a
-              href="#inicio"
-              className={`navbar-link ${activeSection === "inicio" ? "active" : ""}`}
-              onClick={(e) => handleLinkClick(e, "#inicio", false)}
-            >
-              Inicio
-            </a>
-            <a
-              href="#sobre"
-              className={`navbar-link ${activeSection === "sobre" ? "active" : ""}`}
-              onClick={(e) => handleLinkClick(e, "#sobre", false)}
-            >
-              Sobre mí
-            </a>
-            <a
-              href="#certificaciones"
-              className={`navbar-link ${activeSection === "certificaciones" ? "active" : ""}`}
-              onClick={(e) => handleLinkClick(e, "#certificaciones", false)}
-            >
-              Certificaciones
-            </a>
-            <a
-              href="#skills"
-              className={`navbar-link ${activeSection === "skills" ? "active" : ""}`}
-              onClick={(e) => handleLinkClick(e, "#skills", false)}
-            >
-              Skills
-            </a>
-            <a
-              href="#proyectos"
-              className={`navbar-link ${activeSection === "proyectos" ? "active" : ""}`}
-              onClick={(e) => handleLinkClick(e, "#proyectos", false)}
-            >
-              Proyectos
-            </a>
-            <a
-              href="#entrevista"
-              className={`navbar-link ${activeSection === "entrevista" ? "active" : ""}`}
-              onClick={(e) => handleLinkClick(e, "#entrevista", false)}
-            >
-              Entrevista
-            </a>
-            {hasReferences && (
+            {NAV_LINKS.filter((link) => link.id !== "referencias" || hasReferences).map((link) => (
               <a
-                href="#referencias"
-                className={`navbar-link ${activeSection === "referencias" ? "active" : ""}`}
-                onClick={(e) => handleLinkClick(e, "#referencias", false)}
+                key={link.id}
+                href={`#${link.id}`}
+                className={`navbar-link ${activeSection === link.id ? "active" : ""}`}
+                onClick={(e) => handleLinkClick(e, `#${link.id}`, false)}
               >
-                Referencias
+                {link.label}
               </a>
-            )}
+            ))}
             <a
               href="#contacto"
               className="navbar-cta-button"
