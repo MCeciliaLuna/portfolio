@@ -14,13 +14,13 @@ const ContactForm = ({ onSuccess, buttonText = "Enviar mensaje" }) => {
 
   const validate = () => {
     const tempErrors = {};
-    if (!name.trim()) {tempErrors.name = "Ingresa tu nombre";}
+    if (!name.trim()) {tempErrors.name = "Error: falta tu nombre.";}
     if (!email.trim()) {
-      tempErrors.email = "Ingresa tu email";
+      tempErrors.email = "Error: falta tu email.";
     } else if (!/.+@.+\..+/.test(email)) {
-      tempErrors.email = "Ingresa un email válido";
+      tempErrors.email = "Error: revisá el email, tiene que ser como nombre@dominio.com.";
     }
-    if (!message.trim()) {tempErrors.message = "Ingresa tu mensaje";}
+    if (!message.trim()) {tempErrors.message = "Error: falta tu mensaje. Contame en dos líneas qué necesitás.";}
     
     setErrors(tempErrors);
 

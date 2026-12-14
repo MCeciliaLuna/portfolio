@@ -35,8 +35,8 @@ class ErrorBoundary extends React.Component {
         >
           <Result
             status="500"
-            title="¡Oops! Algo salió mal"
-            subTitle="Lo sentimos, ha ocurrido un error inesperado. Por favor intenta recargar la página."
+            title="¡Ups! Algo salió mal."
+            subTitle="Probá recargar la página."
             extra={[
               <Button
                 type="primary"

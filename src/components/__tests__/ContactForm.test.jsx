@@ -27,9 +27,9 @@ describe("ContactForm", () => {
     await user.click(submitButton);
 
     await waitFor(() => {
-      expect(screen.getByText(/ingresa tu nombre/i)).toBeInTheDocument();
-      expect(screen.getByText(/ingresa tu email/i)).toBeInTheDocument();
-      expect(screen.getByText(/ingresa tu mensaje/i)).toBeInTheDocument();
+      expect(screen.getByText(/falta tu nombre/i)).toBeInTheDocument();
+      expect(screen.getByText(/falta tu email/i)).toBeInTheDocument();
+      expect(screen.getByText(/falta tu mensaje/i)).toBeInTheDocument();
     });
   });
 

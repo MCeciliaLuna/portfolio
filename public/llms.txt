@@ -1,6 +1,6 @@
 # María Cecilia Luna - Portfolio
 
-> Portfolio de María Cecilia Luna (Cecilia Luna), desarrolladora full stack y diseñadora UX/UI de Tucumán, Argentina. Diseño y desarrollo webs para PyMEs y profesionales de Tucumán. Lema: «Vos contame, yo me encargo.»
+> Portfolio de María Cecilia Luna (Cecilia Luna), desarrolladora full stack y diseñadora UX/UI. Diseño y desarrollo web profesional. Tucumán, Argentina. Lema: «Vos contame, yo me encargo.»
 
 ## Secciones de la página principal
 
@@ -10,8 +10,8 @@
 - [Presentación](https://mcecilialuna-dev.netlify.app/#presentacion): Programa desde 2022 y da clases de programación; descarga del CV.
 - [Cómo trabajo](https://mcecilialuna-dev.netlify.app/#como-trabajo): Cinco pasos: charlamos, definimos el alcance, diseño, desarrollo y publicamos.
 - [Proyectos](https://mcecilialuna-dev.netlify.app/#proyectos): Proyectos destacados: web institucional de SIGMMA (Next.js), Fundación Valores Para Mi Ciudad y Bless Inmobiliaria (React, backend propio y panel de gestión). Más proyectos en GitHub.
-- [Stack](https://mcecilialuna-dev.netlify.app/#stack): Diseño (UX/UI, sistemas de diseño); Front-end (React, Next.js, Vite, CSS); Back-end (Node.js, Express, MongoDB, Git); Producto e IA (Product Discovery, metodologías ágiles, Claude Code, Antigravity, GoHighLevel).
-- [Certificaciones](https://mcecilialuna-dev.netlify.app/#certificaciones): Diplomatura en Product Management, Especialización en Claude Code, Curso de Prompt Engineering, Diplomatura en Desarrollo Web UX/UI, Diplomatura Universitaria en Agile Management, JS y React Avanzado y Full Stack Web Developer.
+- [Stack](https://mcecilialuna-dev.netlify.app/#stack): Diseño (UX/UI, sistemas de diseño); Front-end (React, Next.js, Vite, Tailwind); Back-end (Node.js, Express, MongoDB, Git); Producto e IA (Product Management, metodologías ágiles, Claude Code, Antigravity, GoHighLevel).
+- [Certificaciones](https://mcecilialuna-dev.netlify.app/#certificaciones): Diplomatura en Product Management (Certificado de Participación),Especialización en Claude Code, Curso de Prompt Engineering, Diplomatura en Desarrollo Web UX/UI, Diplomatura Universitaria en Agile Management, JS y React Avanzado y Full Stack Web Developer.
 - [Entrevista](https://mcecilialuna-dev.netlify.app/#entrevista): Entrevista como caso de éxito de Rolling Code School.
 - [Contacto](https://mcecilialuna-dev.netlify.app/#contacto): Formulario de contacto y redes.
 

@@ -5,7 +5,7 @@ import { Helmet } from 'react-helmet-async';
 // LinkedIn, Facebook) y deben mantenerse iguales.
 const SITE_URL = "https://mcecilialuna-dev.netlify.app";
 const DEFAULT_IMAGE = "/images/og.jpg"; // 1200×630, 109 kB
-const DEFAULT_IMAGE_ALT = "Vos contame, yo me encargo. María Cecilia Luna, diseño y desarrollo de webs para PyMEs y profesionales de Tucumán.";
+const DEFAULT_IMAGE_ALT = "Vos contame, yo me encargo. María Cecilia Luna. Diseño y desarrollo web profesional. Tucumán, Argentina.";
 
 // Open Graph y Twitter exigen la URL completa de la imagen: una ruta relativa no se muestra
 const toAbsoluteUrl = (path) =>
@@ -13,7 +13,7 @@ const toAbsoluteUrl = (path) =>
 
 const SEO = ({
   title = "María Cecilia Luna | Diseño y desarrollo de webs en Tucumán",
-  description = "Vos contame, yo me encargo. Diseño y desarrollo webs para PyMEs y profesionales de Tucumán: desde la primera charla hasta que tu web está online.",
+  description = "Vos contame, yo me encargo. Diseño y desarrollo web profesional. Tucumán, Argentina. Desde la primera charla hasta que tu web está online.",
   keywords = "desarrolladora full stack argentina, full stack developer tucuman, frontend developer tucuman, react, next.js, node.js, ux ui designer tucuman, portfolio cecilia luna, desarrollo web remoto, javascript, prompt engineering, claude code",
   url = "/",
   image = DEFAULT_IMAGE,

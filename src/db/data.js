@@ -26,7 +26,7 @@ const data = {
       {
         title: "Charlamos.",
         description:
-          "Me contás cómo funciona tu negocio y qué te gustaría resolver. Esta charla no tiene costo.",
+          "Me contás cómo funciona tu negocio y qué te gustaría resolver.",
       },
       {
         title: "Definimos el alcance.",
@@ -40,12 +40,12 @@ const data = {
       {
         title: "Desarrollo.",
         description:
-          "Programo tu web a medida, pensada para que se use bien desde el celular.",
+          "Programo tu web, pensada para que se use y vea bien desde cualquier dispositivo.",
       },
       {
         title: "Publicamos.",
         description:
-          "La ponemos online juntos y te explico cómo usarla, para que sigas sin depender de nadie.",
+          "La ponemos online juntos y acompaño en el proceso de establecimiento.",
       },
     ],
   },
@@ -66,14 +66,14 @@ const data = {
       { group: "Front-end", name: "React", brand: "SiReact" },
       { group: "Front-end", name: "Next.js", brand: "SiNextdotjs" },
       { group: "Front-end", name: "Vite", brand: "SiVite" },
-      { group: "Front-end", name: "CSS", brand: "SiCss" },
+      { group: "Front-end", name: "Tailwind", brand: "SiTailwindcss" },
       { group: "Back-end", name: "Node.js", brand: "SiNodedotjs" },
       { group: "Back-end", name: "Express", brand: "SiExpress" },
       { group: "Back-end", name: "MongoDB", brand: "SiMongodb" },
       { group: "Back-end", name: "Git", brand: "SiGit" },
       {
         group: "Producto e IA",
-        name: "Product Discovery",
+        name: "Product Management",
         icon: "M10 4a6 6 0 1 0 0 12a6 6 0 0 0 0-12M15 15l5 5",
       },
       {
@@ -99,7 +99,7 @@ const data = {
   },
   hero: {
     titleLines: ["Vos contame,", "yo me encargo."],
-    subtitle: "Diseño y desarrollo webs para PyMEs y profesionales de Tucumán.",
+    subtitle: "Diseño y desarrollo web profesional. Tucumán, Argentina.",
     primaryCta: "Charlemos sobre tu proyecto",
     secondaryCta: "Ver proyectos",
   },
@@ -112,10 +112,10 @@ const data = {
   projects: [
     {
       id: uuidv4(),
-      title: "Sigmma.net Website",
+      title: "SIGMMA.net Website",
       featured: true,
       tags: "Next.js",
-      description: "Web institucional desarrollada con Nexjs",
+      description: "Web institucional desarrollada con Next.js",
       imageUrl: "/images/projects/sigmma-website_optimized.webp",
       liveUrl: "https://web.sigmma.net/",
     },
@@ -166,17 +166,17 @@ const data = {
       id: uuidv4(),
       title: "Panel de Administración",
       description:
-        "Panel de administracion de Bless Inmobiliaria + backend propio",
+        "Panel de administración de Bless Inmobiliaria + backend propio",
       imageUrl: "/images/projects/blessinmobiliaria-panel.webp",
     },
     {
       id: uuidv4(),
       title: "Fortín Tucumano Web",
       description:
-        "Web para agrupación de hinchas velezanos en Tucumán con Claude Desig y React Vite",
+        "Web para agrupación de hinchas velezanos en Tucumán con Claude Design y React Vite",
       imageUrl: "/images/projects/fortin.webp",
       liveUrl: "https://fortintucumano.netlify.app/",
-      repoUrl: "hhttps://github.com/MCeciliaLuna/fortintucumano-frontend",
+      repoUrl: "https://github.com/MCeciliaLuna/fortintucumano-frontend",
     },
     {
       id: uuidv4(),
@@ -262,7 +262,7 @@ const data = {
   certifications: [
     {
       id: uuidv4(),
-      title: "Diplomatura en Product Management",
+      title: "Diplomatura en Product Management (Certificado de Participación)",
       institution: "Centro de E-Learning UTN-BA",
       year: "2026",
       imageUrl: "/images/certificates/product-management-certificado.jpg",
@@ -313,7 +313,7 @@ const data = {
   companies: [
     {
       id: uuidv4(),
-      name: "Sigmma.Net",
+      name: "SIGMMA",
       logo: "/images/companies/sigmma.webp",
       url: "https://sigmma.net/",
       role: "Desarrolladora Front-end",
@@ -349,7 +349,7 @@ const data = {
     },
     {
       id: uuidv4(),
-      name: "Fundacion Valores Para Mi Ciudad",
+      name: "Fundación Valores Para Mi Ciudad",
       logo: "/images/companies/valores.webp",
       url: "https://valoresparamiciudadtuc.org/",
       role: "Programadora Full Stack",

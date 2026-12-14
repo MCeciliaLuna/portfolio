@@ -8,6 +8,7 @@ import {
   SiNextdotjs,
   SiNodedotjs,
   SiReact,
+  SiTailwindcss,
   SiVite,
 } from "react-icons/si";
 
@@ -23,5 +24,6 @@ export const stackIcons = {
   SiNextdotjs,
   SiNodedotjs,
   SiReact,
+  SiTailwindcss,
   SiVite,
 };

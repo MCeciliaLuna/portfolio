@@ -89,13 +89,13 @@ describe("Stack", () => {
 
     const lista = items(container);
     fireEvent.pointerEnter(lista[11]);
-    expect(centro(container)).toBe("Product Discovery");
+    expect(centro(container)).toBe("Product Management");
     expect(container.querySelector(".stack-orb")).toHaveClass("stack-paused");
 
     act(() => {
       vi.advanceTimersByTime(2200);
     });
-    expect(centro(container)).toBe("Product Discovery"); // el ciclo no avanza mientras se apunta
+    expect(centro(container)).toBe("Product Management"); // el ciclo no avanza mientras se apunta
 
     fireEvent.pointerLeave(lista[11]);
     expect(container.querySelector(".stack-orb")).not.toHaveClass("stack-paused");
