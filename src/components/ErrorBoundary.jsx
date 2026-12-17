@@ -29,7 +29,7 @@ class ErrorBoundary extends React.Component {
             alignItems: "center",
             justifyContent: "center",
             minHeight: "100vh",
-            backgroundColor: "var(--background-main)",
+            backgroundColor: "var(--can)",
             padding: "20px",
           }}
         >
@@ -43,8 +43,8 @@ class ErrorBoundary extends React.Component {
                 key="home"
                 onClick={this.handleReset}
                 style={{
-                  backgroundColor: "var(--primary-purple)",
-                  borderColor: "var(--primary-purple)",
+                  backgroundColor: "var(--ink)",
+                  borderColor: "var(--ink)",
                 }}
               >
                 Volver al inicio
