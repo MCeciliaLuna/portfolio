@@ -50,7 +50,7 @@ const data = {
     titleLines: ["Con qué", "construyo."],
     intro:
       "Elijo herramientas que hacen que tu web cargue rápido y sea fácil de mantener.",
-    // Cada herramienta lleva su logo: "brand" es el nombre en src/utils/stackIcons.jsx; las que no
+    // Cada herramienta lleva su logo: "brand" es el nombre en src/utils/stackIcons.js; las que no
     // tienen logo (conceptos, o GoHighLevel, que no publica uno en vector) llevan el trazo de un
     // ícono genérico en "icon" (atributo d de un <path> en viewBox 24×24)
     tools: [
