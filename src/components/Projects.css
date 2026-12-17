@@ -55,7 +55,8 @@
   transition: transform 0.3s var(--ease-out), background-color 0.3s, color 0.3s;
 }
 
-.proj-card-link svg {
+/* Globo dibujado a trazo (hijo directo); el logo de GitHub es un ícono de antd con relleno */
+.proj-card-link > svg {
   width: 22px;
   height: 22px;
   fill: none;
@@ -86,13 +87,8 @@
   transform: scale(0.94);
 }
 
-.proj-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.proj-card-link .anticon {
+  font-size: 22px;
 }
 
 @media (prefers-reduced-motion: reduce) {

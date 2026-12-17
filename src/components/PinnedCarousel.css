@@ -272,10 +272,11 @@
     --pc-stage-h: 390px;
   }
 
+  /* Proyectos: 10 números en dos filas, así que el escenario se achica para que «Ver más» entre en 844 px */
   .pc-proj {
     --pc-ch: 480px;
     --pc-cp: 16px;
-    --pc-stage-h: 530px;
+    --pc-stage-h: 500px;
   }
 
   .pc-inner {
@@ -299,6 +300,11 @@
 
   .pc-nums {
     max-width: 300px;
+  }
+
+  /* Filas de cinco, centradas: no quedan debajo de los botones flotantes de los costados */
+  .pc-proj .pc-nums {
+    max-width: 240px;
   }
 
   .pc-ctrl .pc-more {
