@@ -1,7 +1,3 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
   /* Design system v1.0 (wireframe 10/12/2026): cinco colores y un lienzo */
   --ink: #64113f;
@@ -22,32 +18,6 @@
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-char: cubic-bezier(.625, .05, 0, 1);
   --ease-liquid: cubic-bezier(.65, 0, .35, 1);
-
-  /* Alias transitorios: nombres anteriores apuntando a los tokens nuevos.
-     Se eliminan a medida que las fases 2 y 3 reescriben cada sección. */
-  --bg-main: var(--can);
-  --bg-navbar: rgba(var(--can-rgb), 0.88);
-  --text-dark: var(--ink);
-  --text-mauve: var(--ink);
-  --accent-pink: var(--acc);
-  --accent-pink-rgb: var(--acc-rgb);
-  --accent-orange: var(--acc);
-  --accent-orange-rgb: var(--acc-rgb);
-  --accent-yellow: var(--s1);
-  --accent-yellow-rgb: var(--s1-rgb);
-  --accent-green: var(--acc);
-  --accent-green-rgb: var(--acc-rgb);
-  --purple-dark: var(--ink);
-  --purple-dark-rgb: var(--ink-rgb);
-  --purple-very-dark: var(--ink);
-  --white: var(--can);
-  --glass-bg: rgba(var(--can-rgb), 0.88);
-  --bg-filter: rgba(var(--can-rgb), 0.75);
-  --bg-main-fade: rgba(var(--can-rgb), 0.6);
-  --btn-bg: rgba(var(--can-rgb), 0.8);
-  --border-color: rgba(var(--ink-rgb), 0.12);
-  --font-caveat: var(--font-display);
-  --font-lora: var(--font-body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -87,15 +57,15 @@ html {
 }
 
 body {
-  background-color: var(--bg-main);
-  color: var(--text-dark);
+  background-color: var(--can);
+  color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.6;
 }
 
 ::selection {
-  background: var(--accent-yellow);
-  color: var(--text-dark);
+  background: var(--s1);
+  color: var(--ink);
 }
 
 input, textarea {

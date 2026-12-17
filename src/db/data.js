@@ -2,9 +2,6 @@ import { v4 as uuidv4 } from "uuid";
 
 const data = {
   profile: {
-    name: "Cecilia",
-    description:
-      "Disfruto de todo el <strong>proceso creativo</strong> de principio a fin y me encanta estar siempre aprendiendo y actualizándome. Pongo todo mi stack, mi energía y mi compromiso a disposición del equipo porque amo sentir que cada paso tiene un <strong>sentido real</strong>. Me adapto súper fácil a las dinámicas grupales, pero también soy bastante <strong>autogestionable</strong> y (dato de color) ¡no tengo miedo a aparecer en cámaras, ja! Por último, me apasiona <strong>compartir</strong> lo que sé, y una gran convicción es que <strong>los mejores productos nacen cuando hay un propósito claro</strong>, un gran equipo y, obvio, un par de <strong>risas</strong> en el medio.",
     linkedin: "https://www.linkedin.com/in/mcecilialuna1/",
     github: "https://github.com/MCeciliaLuna",
     email: "lunama.cecilia@live.com",
@@ -193,70 +190,6 @@ const data = {
       description: "API de frases de autor temáticas desarrollada con Express",
       imageUrl: "/images/projects/phrases-api.webp",
       repoUrl: "https://github.com/MCeciliaLuna/phrases-API",
-    },
-  ],
-  skills: [
-    {
-      name: "React",
-      icon: "FaReact",
-      tooltip:
-        "Creación de interfaces dinámicas mediante componentes reutilizables",
-    },
-    {
-      name: "Next.js",
-      icon: "SiNextdotjs",
-      tooltip:
-        "Aplicaciones de alto rendimiento con renderizado optimizado (SSR/SSG)",
-    },
-    {
-      name: "Express.js",
-      icon: "SiExpress",
-      tooltip: "Desarrollo de APIs robustas y escalables del lado del servidor",
-    },
-    {
-      name: "Git",
-      icon: "FaGithub",
-      tooltip:
-        "Gestión eficiente de versiones y colaboración técnica en equipo",
-    },
-    {
-      name: "Diseño UX/UI",
-      icon: "MdDesignServices",
-      tooltip:
-        "Arquitectura de información y diseño de interfaces centradas en el usuario",
-    },
-    {
-      name: "Metodologías Ágiles",
-      icon: "MdSpeed",
-      tooltip: "Gestión de proyectos con entregas iterativas y mejora continua",
-    },
-    {
-      name: "Docencia",
-      icon: "FaChalkboardTeacher",
-      tooltip:
-        "Facilitación de aprendizaje y comunicación efectiva de conceptos técnicos",
-    },
-    {
-      name: "Node.js",
-      icon: "SiNodedotjs",
-      tooltip: "Desarrollo de servicios backend eficientes y escalables",
-    },
-    {
-      name: "MongoDB",
-      icon: "SiMongodb",
-      tooltip: "Modelado y gestión de bases de datos NoSQL",
-    },
-    {
-      name: "IA aplicada",
-      icon: "FaBrain",
-      tooltip:
-        "Uso de herramientas de IA generativa (Claude Code, Antigravity) para optimizar diseño y desarrollo",
-    },
-    {
-      name: "Automatización",
-      icon: "MdBolt",
-      tooltip:
-        "Automatización de flujos de marketing y gestión con GoHighLevel (GHL)",
     },
   ],
   certifications: [

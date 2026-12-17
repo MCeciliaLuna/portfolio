@@ -23,7 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-package-lock.json
 # design-sync
 .ds-sync/
 ds-bundle/
