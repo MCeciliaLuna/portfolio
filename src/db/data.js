@@ -13,7 +13,9 @@ const data = {
     titleLines: ["Hago que", "lo complejo", "se sienta simple."],
     text: "Soy desarrolladora full stack y diseñadora UX/UI. Programo desde 2022 y doy clases de programación, así que explicar fácil es parte de mi trabajo.",
     cvLabel: "Descargar CV",
-    cvUrl: "/CV-cecilia.pdf",
+    // CV oculto (17/12/2026): el PDF comprimido no tiene texto legible para ATS y
+    // conserva datos viejos. Al subir el CV regenerado, descomentar esta línea.
+    // cvUrl: "/CV-cecilia.pdf",
   },
   howWeWork: {
     titleLines: ["Así trabajamos,", "paso a paso."],
@@ -104,7 +106,7 @@ const data = {
     intro: "Contame qué hace tu negocio y qué te gustaría resolver.",
     claim: "Vos contame, yo me encargo.",
     legalName: "María Cecilia Luna",
-    legalRest: "Diseño y desarrollo webs · Tucumán, Argentina",
+    legalRest: "Diseño y desarrollo web · Tucumán, Argentina",
   },
   projects: [
     {

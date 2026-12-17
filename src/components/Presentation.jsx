@@ -75,12 +75,14 @@ const Presentation = () => {
             ))}
           </span>
         </p>
-        <div data-reveal="up" className="pres-cv-wrap">
-          <a className="pres-cv" href={presentation.cvUrl} target="_blank" rel="noopener noreferrer">
-            {presentation.cvLabel}
-            <span className="pres-sr"> (se abre en una pestaña nueva)</span>
-          </a>
-        </div>
+        {presentation.cvUrl && (
+          <div data-reveal="up" className="pres-cv-wrap">
+            <a className="pres-cv" href={presentation.cvUrl} target="_blank" rel="noopener noreferrer">
+              {presentation.cvLabel}
+              <span className="pres-sr"> (se abre en una pestaña nueva)</span>
+            </a>
+          </div>
+        )}
       </div>
 
       <div className="pres-art-box">
