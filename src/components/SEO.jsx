@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 // Estos valores se repiten en index.html (los lee quien no ejecuta JavaScript: WhatsApp,
 // LinkedIn, Facebook) y deben mantenerse iguales.
 const SITE_URL = "https://mcecilialuna-dev.netlify.app";
-const DEFAULT_IMAGE = "/images/og.jpg"; // 1200×630, 109 kB
+const DEFAULT_IMAGE = "/images/og.jpg"; // 1200×630, 84 kB
 const DEFAULT_IMAGE_ALT = "Vos contame, yo me encargo. María Cecilia Luna. Diseño y desarrollo web profesional. Tucumán, Argentina.";
 
 // Open Graph y Twitter exigen la URL completa de la imagen: una ruta relativa no se muestra
@@ -12,13 +12,15 @@ const toAbsoluteUrl = (path) =>
   /^https?:\/\//i.test(path) ? path : `${SITE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 
 const SEO = ({
-  title = "María Cecilia Luna | Diseño y desarrollo de webs en Tucumán",
-  description = "Vos contame, yo me encargo. Diseño y desarrollo web profesional. Tucumán, Argentina. Desde la primera charla hasta que tu web está online.",
+  title = "María Cecilia Luna | Diseño y desarrollo web en Tucumán",
+  description = "Diseño y desarrollo web a medida para PyMEs y profesionales de Tucumán. Primero charlamos, después diseño y programo. Vos contame, yo me encargo.",
   keywords = "diseño web tucumán, desarrollo web tucumán, diseño y desarrollo web profesional, desarrolladora full stack tucumán, diseñadora ux ui tucumán, react, next.js, node.js, portfolio maría cecilia luna",
   url = "/",
   image = DEFAULT_IMAGE,
   imageAlt = image === DEFAULT_IMAGE ? DEFAULT_IMAGE_ALT : title,
-  type = "website"
+  type = "website",
+  // Sólo para páginas que no deben aparecer en buscadores (la 404 responde 200 por el redirect de la SPA)
+  noindex = false
 }) => {
   const fullUrl = `${SITE_URL}${url === '/' ? '' : url}`;
   const imageUrl = toAbsoluteUrl(image);
@@ -30,7 +32,8 @@ const SEO = ({
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
-      
+      {noindex && <meta name="robots" content="noindex" />}
+
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
       <meta property="og:url" content={fullUrl} />

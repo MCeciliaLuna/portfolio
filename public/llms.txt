@@ -11,7 +11,7 @@
 - [Cómo trabajo](https://mcecilialuna-dev.netlify.app/#como-trabajo): Cinco pasos: charlamos, definimos el alcance, diseño, desarrollo y publicamos.
 - [Proyectos](https://mcecilialuna-dev.netlify.app/#proyectos): Proyectos destacados: web institucional de SIGMMA (Next.js), Fundación Valores Para Mi Ciudad y Bless Inmobiliaria (React, backend propio y panel de gestión). Más proyectos en GitHub.
 - [Stack](https://mcecilialuna-dev.netlify.app/#stack): Diseño (UX/UI, sistemas de diseño); Front-end (React, Next.js, Vite, Tailwind); Back-end (Node.js, Express, MongoDB, Git); Producto e IA (Product Management, metodologías ágiles, Claude Code, Antigravity, GoHighLevel).
-- [Certificaciones](https://mcecilialuna-dev.netlify.app/#certificaciones): Diplomatura en Product Management (Certificado de Participación),Especialización en Claude Code, Curso de Prompt Engineering, Diplomatura en Desarrollo Web UX/UI, Diplomatura Universitaria en Agile Management, JS y React Avanzado y Full Stack Web Developer.
+- [Certificaciones](https://mcecilialuna-dev.netlify.app/#certificaciones): Diplomatura en Product Management (Certificado de Participación), Especialización en Claude Code, Curso de Prompt Engineering, Diplomatura en Desarrollo Web UX/UI, Diplomatura Universitaria en Agile Management, JS y React Avanzado y Full Stack Web Developer.
 - [Entrevista](https://mcecilialuna-dev.netlify.app/#entrevista): Entrevista como caso de éxito de Rolling Code School.
 - [Contacto](https://mcecilialuna-dev.netlify.app/#contacto): Formulario de contacto y redes.
 

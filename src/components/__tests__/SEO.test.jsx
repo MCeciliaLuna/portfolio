@@ -56,4 +56,14 @@ describe("SEO", () => {
     await waitFor(() => expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(`${SITE}/me`));
     expect(await meta('meta[property="og:url"]')).toBe(`${SITE}/me`);
   });
+
+  it("pide no indexar sólo cuando se lo indica (página 404)", async () => {
+    const { unmount } = montar({ noindex: true });
+    expect(await meta('meta[name="robots"]')).toBe("noindex");
+    unmount();
+
+    montar();
+    await waitFor(() => expect(document.head.querySelector('meta[name="description"]')).not.toBeNull());
+    expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+  });
 });
