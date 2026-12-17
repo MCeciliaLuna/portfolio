@@ -2,7 +2,7 @@
 .me-page {
   --me-h: min(100vh, 900px);
   --me-h: min(100svh, 900px);
-  --me-art-w: min(44vw, calc(var(--me-h) * 0.7111)); /* 640/900 del wireframe */
+  --me-art-w: min(44.45vw, calc(var(--me-h) * 0.7111)); /* 640 px a 1440 (44,45vw) y 640/900 del alto */
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
@@ -28,6 +28,7 @@
   min-height: 100vh;
   min-height: 100svh;
   margin: 0 auto;
+  padding-right: 40px; /* que el texto no toque el borde entre 881 y 1400 px */
 }
 
 .me-ul {
@@ -59,7 +60,7 @@
 
 .me-ci {
   position: absolute;
-  left: 0;
+  left: 6.25%; /* 40/640 */
   top: 17.78%; /* 160/900 */
   width: 87.5%; /* 560/640 */
   aspect-ratio: 1;
@@ -72,7 +73,7 @@
 
 .me-img {
   position: absolute;
-  left: -1.1%;
+  left: 5.16%; /* 33/640 */
   bottom: 0;
   display: block;
   width: 89.5%; /* 573/640 */
@@ -305,6 +306,18 @@
   font-weight: 700;
 }
 
+/* Anchos intermedios: la frase del pie baja abajo de las redes en vez de apretarse al costado */
+@media (min-width: 881px) and (max-width: 1199px) {
+  .me-sec {
+    flex-wrap: wrap;
+  }
+
+  .me-foot {
+    max-width: none;
+    text-align: left;
+  }
+}
+
 /* ── Mobile: nombre a la izquierda y foto chica a la derecha, todo apilado ── */
 @media (max-width: 880px) {
   .me-page {
@@ -314,6 +327,7 @@
   .me-layout {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     max-width: 560px;
     min-height: 0;
     padding: 24px;
@@ -321,6 +335,7 @@
 
   .me-art {
     position: relative;
+    left: auto;
     align-self: flex-end;
     width: 168px;
     margin-bottom: -224px; /* la foto comparte renglón con el nombre */
@@ -337,6 +352,7 @@
   .me-img {
     left: -4px;
     width: 176px;
+    max-width: none; /* asoma 8 px fuera de su caja de 168, como en el wireframe */
     height: 176px;
     object-fit: contain;
   }
@@ -364,6 +380,11 @@
 
   .me-fls {
     --rg: 4px;
+  }
+
+  /* En el wireframe mobile los links no llevan número */
+  .me-link-n {
+    display: none;
   }
 
   .me-sec,
