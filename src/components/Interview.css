@@ -57,7 +57,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2rem, 1.2rem + 2.2vw, 3.25rem);
+  font-size: clamp(2.125rem, 1.707rem + 1.714vw, 3.25rem); /* 34 px a 390 y 52 px a 1440 */
   line-height: 0.95;
 }
 
@@ -66,7 +66,7 @@
   margin: 0;
   color: var(--cta);
   font-family: var(--font-display);
-  font-size: clamp(1.625rem, 1.2rem + 0.8vw, 2rem);
+  font-size: clamp(1.625rem, 1.486rem + 0.571vw, 2rem); /* 32 px a 1440 */
   line-height: 1.15;
 }
 

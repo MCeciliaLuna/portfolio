@@ -2,7 +2,7 @@
   scroll-margin-top: 80px;
   background: var(--can);
   color: var(--ink);
-  padding: 120px 120px;
+  padding: 170px 120px 140px; /* relleno de sección del wireframe (.pad) */
 }
 
 .companies-container {
@@ -137,7 +137,11 @@
 
 @media (max-width: 768px) {
   .companies-section {
-    padding: 80px 24px;
+    padding: 96px 24px 112px; /* relleno de sección del wireframe mobile */
+  }
+
+  .companies-title {
+    margin-top: 16px;
   }
 
   .companies-grid {

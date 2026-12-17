@@ -87,7 +87,7 @@
   margin-top: 20px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2rem, 1.2rem + 2.7vw, 3.75rem);
+  font-size: clamp(2rem, 1.35rem + 2.667vw, 3.75rem); /* 60 px a 1440 */
   line-height: 0.95;
 }
 
@@ -220,6 +220,7 @@
   }
 
   .pres-title {
+    margin-top: 16px;
     font-size: 32px;
   }
 

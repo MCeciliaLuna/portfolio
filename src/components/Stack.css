@@ -265,7 +265,16 @@
 
 @media (max-width: 767px) {
   .stack-section {
-    padding: 80px 24px;
+    padding: 96px 24px 112px; /* relleno de sección del wireframe mobile */
+  }
+
+  /* Wireframe mobile: 16 px de la etiqueta al título y 12 px del título a la bajada */
+  .stack-sticky {
+    gap: 12px;
+  }
+
+  .stack-title {
+    margin-top: 4px;
   }
 }
 

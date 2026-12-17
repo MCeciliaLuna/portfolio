@@ -45,7 +45,7 @@
   margin-top: 20px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.5rem);
+  font-size: clamp(2.5rem, 1.757rem + 3.048vw, 4.5rem); /* 72 px a 1440 */
   line-height: 0.95;
 }
 

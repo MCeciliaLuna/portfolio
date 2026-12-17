@@ -47,7 +47,7 @@
   margin-top: 20px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.25rem, 1.757rem + 2.03vw, 3.25rem);
+  font-size: clamp(2.5rem, 2.221rem + 1.143vw, 3.25rem); /* 40 px a 390 y 52 px a 1440 */
   line-height: 0.95;
 }
 
@@ -332,6 +332,10 @@
 }
 
 @media (max-width: 767px) {
+  .cert-title {
+    margin-top: 16px;
+  }
+
   .cert-head {
     left: 24px;
     right: 24px;
