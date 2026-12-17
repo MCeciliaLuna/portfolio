@@ -10,6 +10,7 @@ vi.mock("../../components/Loader", () => ({
 vi.mock("../../utils/loaderState", () => ({ shouldPlayLoader: vi.fn(() => false) }));
 
 import MePage from "../MePage";
+import me from "../../db/me.json";
 import { shouldPlayLoader } from "../../utils/loaderState";
 
 const renderizar = () =>
@@ -42,7 +43,7 @@ describe("MePage", () => {
 
     const nav = screen.getByRole("navigation", { name: "Links principales" });
     const links = within(nav).getAllByRole("link");
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(me.websites.length);
 
     const portfolio = within(nav).getByRole("link", { name: "Portfolio: proyectos, stack y contacto" });
     expect(portfolio).toHaveAttribute("href", "/");

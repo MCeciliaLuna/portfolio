@@ -30,17 +30,18 @@ const items = (container) => [...container.querySelectorAll(".stack-orb-i")];
 const centro = (container) => container.querySelector(".stack-orb-s.stack-on .stack-orb-t")?.textContent;
 
 describe("Stack", () => {
-  it("dibuja las 16 herramientas en círculo, equiespaciadas y decorativas", () => {
+  it("dibuja todas las herramientas en círculo, equiespaciadas y decorativas", () => {
     const { container } = render(<Stack />);
 
     const lista = items(container);
-    expect(lista).toHaveLength(16);
+    const n = data.stack.tools.length;
+    expect(lista).toHaveLength(n);
     expect(lista[0].style.getPropertyValue("--angle")).toBe("0.00deg");
-    expect(lista[4].style.getPropertyValue("--angle")).toBe("90.00deg");
+    expect(lista[1].style.getPropertyValue("--angle")).toBe(`${(360 / n).toFixed(2)}deg`);
     expect(container.querySelector(".stack-orb")).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("para el lector de pantalla ofrece una lista por grupos con las 16 herramientas", () => {
+  it("para el lector de pantalla ofrece una lista por grupos con todas las herramientas", () => {
     render(<Stack />);
 
     const grupos = document.querySelectorAll(".stack-group");
@@ -71,16 +72,16 @@ describe("Stack", () => {
     act(() => {
       vi.advanceTimersByTime(1100);
     });
-    expect(centro(container)).toBe("Figma");
+    expect(centro(container)).toBe(data.stack.tools[1].name);
     act(() => {
       vi.advanceTimersByTime(3300);
     });
-    expect(centro(container)).toBe("Next.js"); // quinta: índice 4
+    expect(centro(container)).toBe(data.stack.tools[4].name); // quinta: índice 4
 
     act(() => {
       vi.advanceTimersByTime(10000);
     });
-    expect(centro(container)).toBe("Next.js"); // se detiene
+    expect(centro(container)).toBe(data.stack.tools[4].name); // se detiene
   });
 
   it("al apuntar a una herramienta el centro la muestra y la vuelta se pausa; al salir se suelta", () => {
@@ -89,13 +90,13 @@ describe("Stack", () => {
 
     const lista = items(container);
     fireEvent.pointerEnter(lista[11]);
-    expect(centro(container)).toBe("Product Management");
+    expect(centro(container)).toBe(data.stack.tools[11].name);
     expect(container.querySelector(".stack-orb")).toHaveClass("stack-paused");
 
     act(() => {
       vi.advanceTimersByTime(2200);
     });
-    expect(centro(container)).toBe("Product Management"); // el ciclo no avanza mientras se apunta
+    expect(centro(container)).toBe(data.stack.tools[11].name); // el ciclo no avanza mientras se apunta
 
     fireEvent.pointerLeave(lista[11]);
     expect(container.querySelector(".stack-orb")).not.toHaveClass("stack-paused");
