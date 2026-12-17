@@ -14,7 +14,7 @@ const toAbsoluteUrl = (path) =>
 const SEO = ({
   title = "María Cecilia Luna | Diseño y desarrollo de webs en Tucumán",
   description = "Vos contame, yo me encargo. Diseño y desarrollo web profesional. Tucumán, Argentina. Desde la primera charla hasta que tu web está online.",
-  keywords = "desarrolladora full stack argentina, full stack developer tucuman, frontend developer tucuman, react, next.js, node.js, ux ui designer tucuman, portfolio cecilia luna, desarrollo web remoto, javascript, prompt engineering, claude code",
+  keywords = "diseño web tucumán, desarrollo web tucumán, diseño y desarrollo web profesional, desarrolladora full stack tucumán, diseñadora ux ui tucumán, react, next.js, node.js, portfolio maría cecilia luna",
   url = "/",
   image = DEFAULT_IMAGE,
   imageAlt = image === DEFAULT_IMAGE ? DEFAULT_IMAGE_ALT : title,
