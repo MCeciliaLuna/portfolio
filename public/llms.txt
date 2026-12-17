@@ -7,7 +7,7 @@
 - [Inicio](https://mcecilialuna-dev.netlify.app/#inicio): Presentación y llamado a contarle el proyecto.
 - [Empresas](https://mcecilialuna-dev.netlify.app/#empresas): Dónde trabajó o trabaja: SIGMMA (desarrolladora front-end, desde 05/2024), Instituto NOA (profesora, desde 08/2025), Iglesia de Cristo Tucumán (desarrolladora front-end, desde 11/2025), Bless Inmobiliaria (programadora full stack, desde 02/2026) y Fundación Valores Para Mi Ciudad (programadora full stack, desde 03/2026).
 - [Referencias](https://mcecilialuna-dev.netlify.app/#referencias): Testimonios de empleadores, compañeros y estudiantes, publicados con su consentimiento. La sección sólo aparece si hay referencias publicadas.
-- [Presentación](https://mcecilialuna-dev.netlify.app/#presentacion): Programa desde 2022 y da clases de programación; descarga del CV.
+- [Presentación](https://mcecilialuna-dev.netlify.app/#presentacion): Programa desde 2022 y da clases de programación.
 - [Cómo trabajo](https://mcecilialuna-dev.netlify.app/#como-trabajo): Cinco pasos: charlamos, definimos el alcance, diseño, desarrollo y publicamos.
 - [Proyectos](https://mcecilialuna-dev.netlify.app/#proyectos): Proyectos destacados: web institucional de SIGMMA (Next.js), Fundación Valores Para Mi Ciudad y Bless Inmobiliaria (React, backend propio y panel de gestión). Más proyectos en GitHub.
 - [Stack](https://mcecilialuna-dev.netlify.app/#stack): Diseño (UX/UI, sistemas de diseño); Front-end (React, Next.js, Vite, Tailwind); Back-end (Node.js, Express, MongoDB, Git); Producto e IA (Product Management, metodologías ágiles, Claude Code, Antigravity, GoHighLevel).
@@ -17,10 +17,11 @@
 
 ## Otras páginas
 
-- [Enlaces](https://mcecilialuna-dev.netlify.app/me): Portfolio, entrevista, blogs y redes en un solo lugar.
+- [Enlaces](https://mcecilialuna-dev.netlify.app/me): Portfolio, entrevista, Substack, blogs y redes en un solo lugar.
 
 ## Redes y Contacto
 
 - [LinkedIn](https://www.linkedin.com/in/mcecilialuna1/): Perfil profesional de LinkedIn.
 - [GitHub](https://github.com/MCeciliaLuna): Repositorio de proyectos.
+- [Substack](https://substack.com/@mcecilialuna): Publicaciones profesionales.
 - [Email](mailto:lunama.cecilia@live.com): Contacto directo vía correo electrónico.
