@@ -183,6 +183,7 @@
   justify-content: center;
   padding: 96px 120px 40px;
   overflow-y: auto;
+  scrollbar-color: var(--s2) var(--ink);
   background: var(--ink);
   color: var(--s1);
   animation: nav-menu-in 0.6s var(--ease-out);

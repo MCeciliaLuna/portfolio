@@ -52,6 +52,7 @@ img {
 }
 
 html {
+  scrollbar-color: var(--s2) var(--can);
   scroll-behavior: smooth;
   scroll-margin-top: 80px;
 }
