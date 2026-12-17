@@ -6,7 +6,7 @@ Portfolio profesional que fusiona Desarrollo Web Frontend, Diseño UX/UI y Docen
 
 - **Frontend**: React 18.3
 - **Build Tool**: Vite 5.3
-- **UI Framework**: Ant Design 5.20
+- **Componentes puntuales**: Ant Design 5.20 (`ConfigProvider`, `Result` y `Button`; los estilos van con tokens CSS propios)
 - **Routing**: React Router DOM 6.30
 - **SEO Dinámico**: React Helmet Async
 - **Icons**: React Icons + Ant Design Icons
@@ -174,21 +174,31 @@ El proyecto está configurado para deployment automático en Netlify:
 
 ### Variables de Entorno
 
-Si necesitas agregar variables de entorno, créalas en Netlify Dashboard y accédelas con `import.meta.env.VITE_VARIABLE_NAME`.
+| Variable | Uso |
+|---|---|
+| `VITE_REFERENCES_API_URL` | URL base de la API del Portal de Referencias. Sin ella, la sección Referencias y su link del Navbar no se muestran. |
+
+- **Desarrollo**: copiá `.env.example` a `.env.local` y completala.
+- **Producción**: cargala en las Environment variables de Netlify. Vite la fija en el build, así que un cambio requiere redeploy.
+- **Si cambia el host de la API**, sumalo también a `connect-src` de la CSP en `netlify.toml`; si no, el navegador bloquea la petición y la sección desaparece sin error visible.
 
 ## 🔍 SEO
 
 El sitio maneja todo el SEO y metadatos de forma dinámica utilizando `react-helmet-async`. Antes de hacer un despliegue en un dominio nuevo, actualiza:
 
-1. **SEO.jsx**: Abre `src/components/SEO.jsx` y modifica la constante `siteUrl` con el dominio final en producción. Las rutas internas heredarán esta URL para sus tags Canonical y Open Graph.
-2. **sitemap.xml**: Reemplaza las URLs en `public/sitemap.xml` con tu dominio real.
-3. **robots.txt**: Actualiza la ruta del sitemap en `public/robots.txt`.
+1. **SEO.jsx**: Abre `src/components/SEO.jsx` y modifica la constante `SITE_URL` con el dominio final en producción. Las rutas internas heredarán esta URL para sus tags Canonical y Open Graph.
+2. **index.html**: Actualiza el dominio absoluto de los meta estáticos, Open Graph, Twitter Card y el JSON-LD `Person`.
+3. **sitemap.xml**: Reemplaza las URLs en `public/sitemap.xml` con tu dominio real.
+4. **robots.txt**: Actualiza la ruta del sitemap en `public/robots.txt`.
+5. **llms.txt**: Actualiza los links de `public/llms.txt`.
 
 ## 🧪 Tests
 
 El proyecto utiliza Vitest y React Testing Library. Los tests están organizados en:
 
 - `src/components/__tests__/`: Tests de componentes
+- `src/pages/__tests__/`: Tests de páginas
+- `src/utils/__tests__/`: Tests de hooks y utilidades
 - Coverage configurado para excluir archivos de configuración
 
 ## 📧 Contacto
