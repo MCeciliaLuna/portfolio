@@ -209,10 +209,9 @@
     padding: 96px 24px 0;
   }
 
+  /* El tablero mobile no lleva el eco «Yo» (solo desktop) */
   .pres-echo {
-    left: 12px;
-    bottom: -10px;
-    font-size: 132px;
+    display: none;
   }
 
   .pres-container {
@@ -235,6 +234,7 @@
     order: 2;
     height: 460px;
     margin: 32px -24px 0;
+    max-width: none; /* la regla global * { max-width: 100% } la dejaba en 342 px y no en 390 */
   }
 
   .pres-section {
@@ -251,6 +251,7 @@
     bottom: -90px;
     width: 520px;
     height: 520px;
+    max-width: none; /* idem: con el tope global el círculo quedaba ovalado (342 × 520) y corrido */
   }
 
   .pres-art-img {
