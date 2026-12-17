@@ -6,7 +6,7 @@ import "./NotFound.css";
 const NotFound = () => {
   return (
     <div className="not-found-page">
-      <SEO title="Página no encontrada | María Cecilia Luna" description="La página que buscás no existe." url="/404" />
+      <SEO title="Página no encontrada | María Cecilia Luna" description="La página que buscás no existe." url="/404" noindex />
       <Result
         status="404"
         title="404"
