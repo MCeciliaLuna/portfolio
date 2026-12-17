@@ -60,7 +60,7 @@ const crearSeccionesLazy = () =>
 const renderPagina = () => {
   const SeccionesLazy = crearSeccionesLazy();
   return render(
-    <MemoryRouter initialEntries={["/"]}>
+    <MemoryRouter initialEntries={["/"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Navbar />
       <main>
         <section id="inicio">Inicio</section>

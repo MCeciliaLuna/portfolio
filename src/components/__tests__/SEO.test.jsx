@@ -23,12 +23,12 @@ describe("SEO", () => {
     montar();
 
     expect(await meta('meta[property="og:image"]')).toBe(`${SITE}/images/og.jpg`);
-    expect(await meta('meta[property="twitter:image"]')).toBe(`${SITE}/images/og.jpg`);
+    expect(await meta('meta[name="twitter:image"]')).toBe(`${SITE}/images/og.jpg`);
     expect(await meta('meta[property="og:image:width"]')).toBe("1200");
     expect(await meta('meta[property="og:image:height"]')).toBe("630");
     expect(await meta('meta[property="og:image:type"]')).toBe("image/jpeg");
     expect(await meta('meta[property="og:image:alt"]')).toMatch(/vos contame, yo me encargo/i);
-    expect(await meta('meta[property="twitter:image:alt"]')).toMatch(/Tucumán/);
+    expect(await meta('meta[name="twitter:image:alt"]')).toMatch(/Tucumán/);
   });
 
   it("completa con el dominio una imagen pasada como ruta relativa", async () => {

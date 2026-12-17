@@ -19,10 +19,10 @@ function App() {
   return (
     <ErrorBoundary>
       <ConfigProvider theme={antTheme}>
-        <Router>
+        <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
 
           <div className="App">
-            <Suspense fallback={<div style={{height: '100vh', backgroundColor: 'var(--bg-main)'}} />}>
+            <Suspense fallback={<div style={{height: '100vh', backgroundColor: 'var(--can)'}} />}>
               <Routes>
                 <Route path="/" element={<PortfolioPage />} />
                 <Route path="/me" element={<MePage />} />

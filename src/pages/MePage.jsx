@@ -52,7 +52,7 @@ const MePage = () => {
               width={640}
               height={960}
               decoding="async"
-              fetchPriority="high"
+              fetchpriority="high"
             />
           </picture>
         </div>

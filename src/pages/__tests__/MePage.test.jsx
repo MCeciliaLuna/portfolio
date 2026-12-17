@@ -16,7 +16,7 @@ import { shouldPlayLoader } from "../../utils/loaderState";
 const renderizar = () =>
   render(
     <HelmetProvider>
-      <MemoryRouter>
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <MePage />
       </MemoryRouter>
     </HelmetProvider>
@@ -29,6 +29,15 @@ describe("MePage", () => {
 
   afterEach(() => {
     vi.useRealTimers();
+  });
+
+  // Va primero: React avisa una sola vez por prop desconocida en todo el archivo
+  it("no emite warnings de props desconocidas de React", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderizar();
+
+    expect(spy.mock.calls.flat().join(" ")).not.toContain("fetchPriority");
+    spy.mockRestore();
   });
 
   it("muestra el nombre como título y la página como zona principal", () => {
