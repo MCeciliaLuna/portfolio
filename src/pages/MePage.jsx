@@ -42,15 +42,19 @@ const MePage = () => {
         {/* Foto: círculo de acento y recorte que asoma por abajo (decorativa) */}
         <div className="me-art" aria-hidden="true">
           <div className="me-ci" />
-          <img
-            className="me-img"
-            src="/images/perfil-hero.webp"
-            alt=""
-            width={640}
-            height={960}
-            decoding="async"
-            fetchPriority="high"
-          />
+          {/* Mobile usa el mismo recorte cuadrado que el Hero mobile */}
+          <picture style={{ display: "contents" }}>
+            <source media="(max-width: 880px)" srcSet="/images/perfil-recorte.webp" width={1194} height={1194} />
+            <img
+              className="me-img"
+              src="/images/perfil-hero.webp"
+              alt=""
+              width={640}
+              height={960}
+              decoding="async"
+              fetchPriority="high"
+            />
+          </picture>
         </div>
 
         <div className="me-c">
