@@ -24,9 +24,12 @@
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
-    X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    # Orígenes externos: Google Fonts, video de Entrevista (youtube-nocookie), formulario
+    # (formsubmit.co) y API del Portal de Referencias. 'unsafe-inline' en estilos: antd
+    # inyecta <style> en tiempo de ejecución. Si cambia VITE_REFERENCES_API_URL, actualizar connect-src.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://formsubmit.co https://referencias-web-monorepo.onrender.com; form-action 'self' https://formsubmit.co; base-uri 'self'; frame-ancestors 'none'"
 
 # Cache para assets estáticos
 [[headers]]
