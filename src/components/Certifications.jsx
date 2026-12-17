@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import data from "../db/data.js";
-import { DEAL_CONFIG, clamp, dealFrame, layoutDeal } from "../utils/dealLayout";
+import { clamp, dealConfigFor, dealFrame, layoutDeal } from "../utils/dealLayout";
 import "./Certifications.css";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -115,7 +115,8 @@ const Certifications = () => {
         return;
       }
       const reduced = !!media?.matches;
-      const layout = layoutDeal(W, H, cards.length, DEAL_CONFIG, reduced);
+      const cfg = dealConfigFor(W);
+      const layout = layoutDeal(W, H, cards.length, cfg, reduced);
       const sectionHeight = `${layout.sectionHeight}px`;
       if (section.style.height !== sectionHeight) {
         section.style.height = sectionHeight;
@@ -128,7 +129,10 @@ const Certifications = () => {
       anim.then = now;
       anim.P = anim.P < 0 || reduced ? target : anim.P + (target - anim.P) * (1 - Math.exp(-dt * 7));
 
-      const result = dealFrame({ layout, W, H, P: anim.P, reduced });
+      // --p: progreso del reparto; en teléfono apaga el título cuando empiezan a llegar las cartas
+      pane.style.setProperty("--p", anim.P.toFixed(4));
+
+      const result = dealFrame({ layout, W, H, P: anim.P, reduced, cfg });
       cards.forEach((el, i) => {
         const card = result.cards[i];
         el.style.width = `${layout.w.toFixed(1)}px`;

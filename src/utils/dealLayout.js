@@ -9,7 +9,20 @@ export const DEAL_CONFIG = {
   curl: 100, // grados de curvatura de la hoja al salir
   headroom: 0.2, // espacio superior reservado al título, como fracción del alto
   footroom: 0.12,
+  gutter: 120, // margen lateral del título: la grilla ocupa al menos su mismo ancho
 };
+
+// Teléfono (tablero mobile): una columna, menos reserva arriba y abajo y un recorrido más largo
+export const DEAL_CONFIG_PHONE = {
+  ...DEAL_CONFIG,
+  columns: 1,
+  length: 3.4,
+  headroom: 0.16,
+  footroom: 0.1,
+};
+
+/** Con menos de 640 px de ancho, la maqueta de teléfono. */
+export const dealConfigFor = (W) => (W < 640 ? DEAL_CONFIG_PHONE : DEAL_CONFIG);
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -19,12 +32,15 @@ const smooth = (t) => t * t * (3 - 2 * t);
  * Con menos de 640 px de ancho va una sola columna, alternando el lado de entrada.
  * Si las cartas no entran en el alto disponible, `overflow` es lo que falta y la grilla se desplaza.
  */
-export const layoutDeal = (W, H, n, cfg = DEAL_CONFIG, reduced = false) => {
+export const layoutDeal = (W, H, n, cfg = dealConfigFor(W), reduced = false) => {
   const phone = W < 640;
   const cols = phone ? 1 : Math.min(cfg.columns, n);
   const rows = Math.ceil(n / cols);
   const gap = phone ? 14 : Math.min(22, Math.max(12, W * 0.014));
-  const availW = Math.min(W * 0.9, 1100);
+  // El wireframe topa la grilla en 1100 px; en desktop se deja crecer hasta el ancho del título
+  // (márgenes de `gutter`), así no queda chica en pantallas grandes. Nunca es más angosta que el tope.
+  const capped = Math.min(W * 0.9, 1100);
+  const availW = phone ? capped : Math.max(capped, W - 2 * (cfg.gutter ?? 0));
   const availH = H * (1 - cfg.headroom - cfg.footroom);
   const w = phone
     ? Math.min(availW, 520)

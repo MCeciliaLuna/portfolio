@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { DEAL_CONFIG, clamp, dealFrame, layoutDeal } from "../dealLayout";
+import { DEAL_CONFIG, DEAL_CONFIG_PHONE, clamp, dealConfigFor, dealFrame, layoutDeal } from "../dealLayout";
 
 describe("clamp", () => {
   it("limita al rango (0 a 1 por defecto)", () => {
@@ -38,7 +38,31 @@ describe("layoutDeal", () => {
     expect(layout.w).toBeLessThanOrEqual(520);
     expect(layout.side).toEqual([-1, 1, -1, 1, -1, 1, -1]);
     expect(layout.overflow).toBeGreaterThan(0);
-    expect(layout.sectionHeight).toBe(Math.round(3.2 * 844 + layout.overflow * 1.6));
+    expect(layout.sectionHeight).toBe(Math.round(DEAL_CONFIG_PHONE.length * 844 + layout.overflow * 1.6));
+  });
+
+  it("en un teléfono usa la maqueta del tablero mobile: 16 % arriba, 10 % abajo y 3,4 pantallas", () => {
+    expect(dealConfigFor(390)).toBe(DEAL_CONFIG_PHONE);
+    expect(dealConfigFor(640)).toBe(DEAL_CONFIG);
+    expect(DEAL_CONFIG_PHONE).toMatchObject({ columns: 1, length: 3.4, headroom: 0.16, footroom: 0.1 });
+
+    const { grid, h } = layoutDeal(390, 844, 7);
+    // La primera carta arranca debajo del 16 % reservado al título
+    expect(grid[0].y - h / 2 + 844 / 2).toBeCloseTo(844 * 0.16, 5);
+  });
+
+  it("en desktop la grilla ocupa el mismo ancho que el título (márgenes de 120 px)", () => {
+    const ancho = ({ w, cols, gap }) => cols * w + (cols - 1) * gap;
+
+    expect(ancho(layoutDeal(1425, 900, 7))).toBeCloseTo(1425 - 240, 5);
+    expect(layoutDeal(1425, 900, 7).w).toBeCloseTo(281.3, 1);
+    expect(ancho(layoutDeal(1905, 1080, 7))).toBeCloseTo(1905 - 240, 5);
+  });
+
+  it("en pantallas medianas nunca es más angosta que el tope del wireframe (90 % hasta 1100 px)", () => {
+    const { w, cols, gap } = layoutDeal(1024, 768, 7);
+
+    expect(cols * w + (cols - 1) * gap).toBeCloseTo(1024 * 0.9, 5);
   });
 
   it("con movimiento reducido la sección sólo mide la pantalla más el recorrido de la grilla", () => {

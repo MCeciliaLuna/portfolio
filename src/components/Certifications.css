@@ -349,6 +349,14 @@
   }
 }
 
+/* Teléfono (una columna, dealConfigFor): la columna de cartas sube por encima del título,
+   así que el título se apaga apenas empieza el reparto (del 2 % al 12 % del recorrido), como en el tablero mobile */
+@media (max-width: 639px) {
+  .cert-head {
+    opacity: clamp(0, calc(1 - (var(--p, 0) - 0.02) * 10), 1);
+  }
+}
+
 /* Movimiento reducido: sin transiciones; las cartas ya están en su lugar (lo resuelve dealLayout) */
 @media (prefers-reduced-motion: reduce) {
   .cert-cov,
