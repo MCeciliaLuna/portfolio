@@ -7,18 +7,16 @@ Portfolio profesional que fusiona Desarrollo Web Frontend, Diseño UX/UI y Docen
 - **Frontend**: React 18.3
 - **Build Tool**: Vite 5.3
 - **UI Framework**: Ant Design 5.20
-- **Animaciones**: Framer Motion
 - **Routing**: React Router DOM 6.30
 - **SEO Dinámico**: React Helmet Async
 - **Icons**: React Icons + Ant Design Icons
-- **Carousel**: Embla Carousel
 - **Testing**: Vitest + React Testing Library
 - **Linting**: ESLint
 - **Deployment**: Netlify
 
 ## 📋 Requisitos Previos
 
-- Node.js 18 o superior
+- Node.js 20 (la versión que usa Netlify)
 - npm
 
 ## 🛠️ Instalación
@@ -72,7 +70,8 @@ npm run lint:fix  # Corregir problemas automáticamente
 ### Testing
 
 ```bash
-npm test              # Ejecutar tests en modo watch
+npx vitest run        # Ejecutar los tests una sola vez
+npm test              # Tests en modo watch
 npm run test:ui       # Abrir interfaz de tests
 npm run test:coverage # Ver cobertura de tests
 ```
@@ -86,30 +85,22 @@ portfolio/
 │   ├── sitemap.xml       # Sitemap para SEO
 │   └── robots.txt        # Configuración de crawlers
 ├── src/
-│   ├── components/       # Componentes reutilizables
-│   │   ├── About.jsx
-│   │   ├── Certifications.jsx
-│   │   ├── Companies.jsx
-│   │   ├── Contact.jsx
-│   │   ├── ContactForm.jsx
-│   │   ├── ErrorBoundary.jsx
-│   │   ├── FloatingContact.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Hero.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── Projects.jsx
-│   │   ├── Skills.jsx
-│   │   ├── SkipNavigation.jsx
+│   ├── components/       # Secciones y piezas (cada .jsx con su .css hermano)
+│   │   ├── Hero.jsx, Companies.jsx, References.jsx, Presentation.jsx
+│   │   ├── HowWeWork.jsx, Projects.jsx, Stack.jsx, Certifications.jsx
+│   │   ├── Interview.jsx, Contact.jsx, ContactForm.jsx, Navbar.jsx
+│   │   ├── Loader.jsx, GuideCursor.jsx, PinnedCarousel.jsx, SEO.jsx, ...
 │   │   └── __tests__/     # Tests de componentes
 │   ├── db/               # Archivos de datos y configuración
-│   │   ├── data.js       # Archivo de datos JavaScript (perfil, proyectos, skills)
+│   │   ├── data.js       # Datos del sitio (perfil, secciones, proyectos, stack, certificaciones, empresas)
 │   │   └── me.json       # Configuración del perfil de enlaces (redes, sitios web)
 │   ├── pages/            # Páginas principales
 │   │   ├── MePage.jsx
 │   │   ├── NotFound.jsx
 │   │   └── PortfolioPage.jsx
 │   ├── test/             # Configuración de tests
-│   ├── utils/            # Utilidades
+│   ├── services/         # Cliente de la API del Portal de Referencias
+│   ├── utils/            # Hooks y utilidades
 │   ├── App.jsx           # Componente principal
 │   ├── main.jsx          # Punto de entrada
 │   └── index.css         # Estilos globales
@@ -123,7 +114,7 @@ portfolio/
 
 - ✅ **Perfil Híbrido (Dev, UX/UI & Teaching)**: Interfaz diseñada desde cero comunicando claramente los 3 roles a través de una sólida arquitectura de la información.
 - ✅ **Performance Extrema**: Implementación de Code Splitting con `React.lazy` para diferir carga, alcanzando tiempos de TTI y LCP óptimos.
-- ✅ **Animaciones y Micro-interacciones**: Físicas *spring* de 60fps con `framer-motion` y un sistema matemático de repulsión del cursor sin lag.
+- ✅ **Animaciones y Micro-interacciones**: revelado al hacer scroll con `IntersectionObserver` (contrato `data-reveal`), sin librerías de animación.
 - ✅ **SEO Dinámico On-Page**: Uso de `react-helmet-async` para administrar meta-etiquetas exclusivas para sub-rutas de la SPA y Open Graph.
 - ✅ **Accesibilidad (a11y)**: Directiva global `prefers-reduced-motion` para usuarios sensibles al movimiento, ARIA-live en formularios y Skip Navigation.
 - ✅ **Seguridad y Resiliencia**: Formulario protegido contra doble-envío (Race Conditions) y límites de input fortificados (Hardening).
@@ -131,7 +122,7 @@ portfolio/
 
 ## 📝 Cómo Agregar Contenido
 
-El portafolio consume datos dinámicos desde [data.js](file:///home/mcecilialuna/Escritorio/PERSONAL/portfolio/src/db/data.js).
+El portafolio consume datos dinámicos desde [data.js](src/db/data.js).
 
 ### Agregar un Proyecto
 
@@ -163,19 +154,15 @@ Edita `src/db/data.js` y agrega un objeto al array `certifications`:
 }
 ```
 
-### Agregar una Skill
+### Agregar una herramienta al Stack
 
-Edita `src/db/data.js` y agrega un objeto al array `skills`:
+Edita `src/db/data.js` y agrega un objeto a `stack.tools`. Si la herramienta tiene logo, `brand` es el nombre del ícono de `react-icons/si`; si no, `icon` es el trazo de un `<path>` en viewBox 24×24:
 
 ```javascript
-{
-  "name": "Tecnología",
-  "icon": "NombreDelIcono",
-  "tooltip": "Descripción de la tecnología"
-}
+{ group: "Front-end", name: "Vite", brand: "SiVite" }
 ```
 
-> **Nota**: Los iconos deben estar disponibles en `react-icons` y agregados en `src/utils/iconMap.js`
+> **Nota**: un `brand` nuevo hay que importarlo y registrarlo en `src/utils/stackIcons.js`.
 
 ## 🌐 Deployment
 
