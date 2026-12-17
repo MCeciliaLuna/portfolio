@@ -13,9 +13,7 @@ const data = {
     titleLines: ["Hago que", "lo complejo", "se sienta simple."],
     text: "Soy desarrolladora full stack y diseñadora UX/UI. Programo desde 2022 y doy clases de programación, así que explicar fácil es parte de mi trabajo.",
     cvLabel: "Descargar CV",
-    // CV oculto (17/12/2026): el PDF comprimido no tiene texto legible para ATS y
-    // conserva datos viejos. Al subir el CV regenerado, descomentar esta línea.
-    // cvUrl: "/CV-cecilia.pdf",
+    cvUrl: "/CV-cecilia.pdf",
   },
   howWeWork: {
     titleLines: ["Así trabajamos,", "paso a paso."],
