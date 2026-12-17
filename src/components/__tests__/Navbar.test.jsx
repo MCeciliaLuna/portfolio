@@ -144,7 +144,7 @@ describe("Navbar: link de la sección activa", () => {
     expect(abrir).toHaveFocus();
   });
 
-  it("muestra el nombre, el sobre para escribir y el botón Charlemos", () => {
+  it("muestra el nombre, el sobre para escribir y el botón Charlemos", async () => {
     renderPagina();
     expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveTextContent("María Cecilia Luna");
     expect(screen.getByRole("link", { name: "Escribime" })).toHaveAttribute("href", expect.stringMatching(/^mailto:/));
@@ -153,5 +153,7 @@ describe("Navbar: link de la sección activa", () => {
     expect(volver).toHaveAttribute("aria-label", "Volver arriba");
     expect(volver).not.toHaveClass("nav-on");
     expect(volver).toHaveAttribute("tabindex", "-1");
+    // Las secciones lazy se resuelven después: se esperan para que no queden fuera de act()
+    await screen.findByText("Proyectos", { selector: "section" });
   });
 });
