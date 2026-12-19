@@ -30,7 +30,10 @@
   grid-template-columns: 1fr minmax(0, 600px);
   gap: 64px;
   align-items: center;
-  padding: 0 120px;
+  /* Bloque centrado: texto (~420 px, según título y subtítulo de data.js) + 64 px + video (600 px).
+     Hasta ~1324 px de ancho rige el mínimo de 120 px; desde ahí el sobrante va a los costados */
+  --int-content: 1084px;
+  padding: 0 max(120px, calc((100% - var(--int-content)) / 2));
   background: var(--ink);
   color: var(--s1);
   /* Sin JS (o antes de medir) el panel queda visible; el recorte lo aplica el script */
