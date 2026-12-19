@@ -3,13 +3,11 @@
 .nav {
   --nav-cb: var(--ink);  /* fondo de los círculos */
   --nav-cf: var(--cta);  /* ícono de los círculos */
-  --nav-fg: var(--ink);  /* nombre */
 }
 
 .nav-dark {
   --nav-cb: var(--cta);
   --nav-cf: var(--ink);
-  --nav-fg: var(--s1);
 }
 
 .nav-circ {
@@ -56,7 +54,8 @@
   outline-color: var(--cta);
 }
 
-/* Nombre: centrado arriba en desktop */
+/* Nombre: pastilla centrada arriba en desktop. Navbar.jsx le copia el color de la superficie que tiene
+   debajo (--nav-bb): parece sin fondo, pero tapa el contenido que pasa por detrás */
 .nav-brand {
   position: fixed;
   z-index: 30;
@@ -67,14 +66,20 @@
   place-items: center;
   min-width: 48px;
   height: 48px;
-  padding: 0 14px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--nav-bb, var(--s1));
   white-space: nowrap;
   font-family: var(--font-display);
   font-size: 26px;
   line-height: 1;
-  color: var(--nav-fg);
+  color: var(--ink);
   text-decoration: none;
-  transition: color 0.6s var(--ease-out);
+}
+
+/* Sobre una superficie oscura (Entrevista) la letra pasa a rosa */
+.nav-brand-on-dark {
+  color: var(--s1);
 }
 
 /* Barra: en desktop sólo ubica el menú (izquierda) y el dock (derecha) arriba */
@@ -249,7 +254,7 @@
     top: 12px;
     left: 12px;
     transform: none;
-    padding: 0 12px;
+    padding: 0 16px;
     font-size: 22px;
   }
 

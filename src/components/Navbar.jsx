@@ -49,6 +49,35 @@ const ICON_CLOSE = ["M6 6l12 12M18 6L6 18"];
 const ICON_MAIL = ["M4 6h16v12H4z", "M4 7l8 6 8-6"];
 const ICON_UP = ["M6 15l6-6 6 6"];
 
+// Color de la superficie que hay debajo del nombre: la primera capa opaca a lo ancho de la pantalla
+// (fondo de sección o panel de Entrevista), salteando tarjetas y otros bloques angostos.
+const surfaceUnder = (el) => {
+  if (!el || typeof document.elementsFromPoint !== "function") {
+    return null;
+  }
+  const r = el.getBoundingClientRect();
+  const minWidth = window.innerWidth * 0.95;
+  for (const node of document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)) {
+    if (node.closest(".nav") || node.getBoundingClientRect().width < minWidth) {
+      continue;
+    }
+    const rgba = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
+    if (rgba && (rgba[3] === undefined || Number(rgba[3]) >= 0.5)) {
+      return rgba.slice(0, 3).map(Number);
+    }
+  }
+  return null;
+};
+
+// Luminancia relativa (WCAG) para decidir si la letra va clara u oscura
+const luminance = ([r, g, b]) => {
+  const lin = (v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+};
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
@@ -56,6 +85,7 @@ const Navbar = () => {
   const [showToTop, setShowToTop] = useState(false);
   const [dark, setDark] = useState(false);
   const openerRef = useRef(null);
+  const brandRef = useRef(null);
   const closeRef = useRef(null);
   const { references } = usePublishedReferences();
   const hasReferences = references.length > 0;
@@ -111,6 +141,12 @@ const Navbar = () => {
         setDark(rect.top <= vh * 0.5 && rect.bottom > vh * 0.5 && progress > DARK_FROM);
       } else {
         setDark(false);
+      }
+      const brand = brandRef.current;
+      const surface = surfaceUnder(brand);
+      if (brand && surface) {
+        brand.style.setProperty("--nav-bb", `rgb(${surface.join(",")})`);
+        brand.classList.toggle("nav-brand-on-dark", luminance(surface) < 0.2);
       }
     };
     const onScroll = () => {
@@ -168,7 +204,7 @@ const Navbar = () => {
 
   return (
     <div className={`nav${dark ? " nav-dark" : ""}${barOn ? " nav-bar-on" : ""}`}>
-      <a className="nav-brand" href="#inicio" onClick={go("inicio")} aria-label="Ir al inicio" data-nav-outside="">
+      <a ref={brandRef} className="nav-brand" href="#inicio" onClick={go("inicio")} aria-label="Ir al inicio" data-nav-outside="">
         {data.contact.legalName}
       </a>
 
