@@ -349,11 +349,11 @@
   }
 }
 
-/* Teléfono (una columna, dealConfigFor): la columna de cartas sube por encima del título,
-   así que el título se apaga apenas empieza el reparto (del 2 % al 12 % del recorrido), como en el tablero mobile */
+/* Teléfono (una columna, dealConfigFor): la primera carta aterriza encima del título,
+   así que el título se apaga entre el 10 % y el 2 % del recorrido antes de que llegue (--title-out) */
 @media (max-width: 639px) {
   .cert-head {
-    opacity: clamp(0, calc(1 - (var(--p, 0) - 0.02) * 10), 1);
+    opacity: clamp(0, calc((var(--title-out, 0.12) - 0.02 - var(--p, 0)) * 12.5), 1);
   }
 }
 

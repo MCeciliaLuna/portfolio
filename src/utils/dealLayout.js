@@ -10,15 +10,24 @@ export const DEAL_CONFIG = {
   headroom: 0.2, // espacio superior reservado al título, como fracción del alto
   footroom: 0.12,
   gutter: 120, // margen lateral del título: la grilla ocupa al menos su mismo ancho
+  lead: 0, // pantallas que el reparto arranca antes de que la sección quede fija
+  stepRatio: 0.32, // separación entre cartas, como fracción del vuelo de cada una
+  tilt: 1, // escala del giro de la carta en vuelo
 };
 
-// Teléfono (tablero mobile): una columna, menos reserva arriba y abajo y un recorrido más largo
+// Teléfono (tablero mobile): una columna, menos reserva arriba y abajo y un recorrido más largo.
+// El reparto arranca mientras la sección sube y cada vuelo es más corto y menos girado,
+// para que la primera carta se lea sin tener que bajar más de una pantalla.
 export const DEAL_CONFIG_PHONE = {
   ...DEAL_CONFIG,
   columns: 1,
-  length: 3.4,
+  length: 3,
   headroom: 0.16,
   footroom: 0.1,
+  curl: 60,
+  lead: 0.8,
+  stepRatio: 0.9,
+  tilt: 0.6,
 };
 
 /** Con menos de 640 px de ancho, la maqueta de teléfono. */
@@ -26,6 +35,23 @@ export const dealConfigFor = (W) => (W < 640 ? DEAL_CONFIG_PHONE : DEAL_CONFIG);
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t) => t * t * (3 - 2 * t);
+
+/**
+ * Progreso del reparto (0 a 1) según la posición de la sección.
+ * `top` es el borde superior de la sección respecto de la pantalla; con `lead` > 0 el progreso
+ * empieza cuando ese borde está a `lead` pantallas de arriba, antes de que la sección quede fija.
+ */
+export const dealProgress = (top, sectionHeight, H, lead = 0) =>
+  clamp((lead * H - top) / Math.max(1, sectionHeight - H + lead * H));
+
+const START = 0.04;
+
+/** Tiempos del reparto: cuándo arranca, cuánto dura cada vuelo y cuándo aterriza la primera carta. */
+export const dealTiming = (n, cfg = DEAL_CONFIG) => {
+  const ratio = cfg.stepRatio ?? 0.32;
+  const flight = n > 1 ? (0.8 - START) / (1 + (n - 1) * ratio) : 0.76;
+  return { start: START, flight, step: flight * ratio, firstLanding: START + flight };
+};
 
 /**
  * Maqueta: columnas, tamaño de carta y celda de cada una.
@@ -82,9 +108,8 @@ export const layoutDeal = (W, H, n, cfg = dealConfigFor(W), reduced = false) => 
  */
 export const dealFrame = ({ layout, W, H, P, reduced = false, cfg = DEAL_CONFIG }) => {
   const n = layout.grid.length;
-  const START = 0.04;
-  const FLIGHT = n > 1 ? (0.8 - START) / (1 + (n - 1) * 0.32) : 0.76;
-  const STEP = FLIGHT * 0.32;
+  const { flight: FLIGHT, step: STEP } = dealTiming(n, cfg);
+  const tilt = cfg.tilt ?? 1;
   const pt = clamp((P - (START + FLIGHT * 0.8)) / (0.95 - (START + FLIGHT * 0.8)));
   const pan = layout.overflow * smooth(pt);
   const { w, h } = layout;
@@ -103,9 +128,9 @@ export const dealFrame = ({ layout, W, H, P, reduced = false, cfg = DEAL_CONFIG 
     const y = u * u * from.y + 2 * u * e * via.y + e * e * g.y;
     const z = Math.sin(Math.PI * t) * 140;
     const v = Math.pow(1 - t, 1.5);
-    const rx = 28 * v;
-    const ry = -s * 62 * Math.pow(v, 1.3);
-    const rz = -s * 58 * Math.pow(v, 1.2);
+    const rx = 28 * tilt * v;
+    const ry = -s * 62 * tilt * Math.pow(v, 1.3);
+    const rz = -s * 58 * tilt * Math.pow(v, 1.2);
 
     const bend = reduced ? 0 : cfg.curl * Math.pow(1 - t, 1.2);
     const inner = bend / 4;

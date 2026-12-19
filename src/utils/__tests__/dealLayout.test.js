@@ -1,5 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { DEAL_CONFIG, DEAL_CONFIG_PHONE, clamp, dealConfigFor, dealFrame, layoutDeal } from "../dealLayout";
+import {
+  DEAL_CONFIG,
+  DEAL_CONFIG_PHONE,
+  clamp,
+  dealConfigFor,
+  dealFrame,
+  dealProgress,
+  dealTiming,
+  layoutDeal,
+} from "../dealLayout";
 
 describe("clamp", () => {
   it("limita al rango (0 a 1 por defecto)", () => {
@@ -41,10 +50,21 @@ describe("layoutDeal", () => {
     expect(layout.sectionHeight).toBe(Math.round(DEAL_CONFIG_PHONE.length * 844 + layout.overflow * 1.6));
   });
 
-  it("en un teléfono usa la maqueta del tablero mobile: 16 % arriba, 10 % abajo y 3,4 pantallas", () => {
+  it("en un teléfono usa la maqueta del tablero mobile: 16 % arriba, 10 % abajo y un reparto más corto", () => {
     expect(dealConfigFor(390)).toBe(DEAL_CONFIG_PHONE);
     expect(dealConfigFor(640)).toBe(DEAL_CONFIG);
-    expect(DEAL_CONFIG_PHONE).toMatchObject({ columns: 1, length: 3.4, headroom: 0.16, footroom: 0.1 });
+    expect(DEAL_CONFIG_PHONE).toMatchObject({
+      columns: 1,
+      length: 3,
+      headroom: 0.16,
+      footroom: 0.1,
+      curl: 60,
+      lead: 0.8,
+      stepRatio: 0.9,
+      tilt: 0.6,
+    });
+    // Desktop conserva los valores neutros: su reparto no cambia
+    expect(DEAL_CONFIG).toMatchObject({ lead: 0, stepRatio: 0.32, tilt: 1 });
 
     const { grid, h } = layoutDeal(390, 844, 7);
     // La primera carta arranca debajo del 16 % reservado al título
@@ -150,5 +170,49 @@ describe("dealFrame", () => {
 
     expect(arriba.pan).toBe(0);
     expect(abajo.pan).toBeCloseTo(phone.overflow, 5);
+  });
+});
+
+describe("dealProgress", () => {
+  it("sin adelanto es el progreso de la sección fija: 0 arriba de todo y 1 al final del recorrido", () => {
+    expect(dealProgress(100, 3000, 900)).toBe(0);
+    expect(dealProgress(0, 3000, 900)).toBe(0);
+    expect(dealProgress(-1050, 3000, 900)).toBeCloseTo(0.5, 5);
+    expect(dealProgress(-2100, 3000, 900)).toBe(1);
+    expect(dealProgress(-9000, 3000, 900)).toBe(1);
+  });
+
+  it("con adelanto arranca antes de que la sección quede fija y termina en el mismo lugar", () => {
+    const H = 844;
+    // La sección todavía no llegó arriba (top > 0) y el reparto ya avanzó
+    expect(dealProgress(0.8 * H, 4000, H, 0.8)).toBe(0);
+    expect(dealProgress(0.4 * H, 4000, H, 0.8)).toBeGreaterThan(0);
+    expect(dealProgress(0, 4000, H, 0.8)).toBeGreaterThan(dealProgress(0, 4000, H, 0));
+    expect(dealProgress(-(4000 - H), 4000, H, 0.8)).toBe(1);
+  });
+});
+
+describe("dealTiming", () => {
+  it("en el teléfono la primera carta aterriza antes que en desktop", () => {
+    const phone = dealTiming(7, DEAL_CONFIG_PHONE);
+    const desktop = dealTiming(7, DEAL_CONFIG);
+
+    expect(phone.firstLanding).toBeLessThan(desktop.firstLanding);
+    expect(phone.firstLanding).toBeCloseTo(phone.start + phone.flight, 10);
+    // La última carta sigue aterrizando dentro del recorrido
+    expect(phone.start + 6 * phone.step + phone.flight).toBeCloseTo(0.8, 10);
+  });
+
+  it("en el teléfono las cartas vuelan menos giradas que en desktop", () => {
+    const W = 390;
+    const H = 844;
+    const P = 0.06;
+    const giro = (cfg) => {
+      const layout = layoutDeal(W, H, 7, cfg);
+      const card = dealFrame({ layout, W, H, P, cfg }).cards[0];
+      return Math.abs(parseFloat(card.transform.match(/rotateY\(([-\d.]+)deg/)[1]));
+    };
+
+    expect(giro(DEAL_CONFIG_PHONE)).toBeLessThan(giro({ ...DEAL_CONFIG_PHONE, tilt: 1 }));
   });
 });

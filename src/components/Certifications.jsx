@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import data from "../db/data.js";
-import { clamp, dealConfigFor, dealFrame, layoutDeal } from "../utils/dealLayout";
+import { dealConfigFor, dealFrame, dealProgress, dealTiming, layoutDeal } from "../utils/dealLayout";
 import "./Certifications.css";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -124,13 +124,16 @@ const Certifications = () => {
       pane.style.perspective = `${layout.perspective.toFixed(0)}px`;
 
       // Progreso del scroll dentro de la sección, suavizado
-      const target = clamp(-section.getBoundingClientRect().top / Math.max(1, section.offsetHeight - H));
+      // (en teléfono arranca antes de que la sección quede fija: cfg.lead)
+      const target = dealProgress(section.getBoundingClientRect().top, section.offsetHeight, H, cfg.lead);
       const dt = Math.min(0.05, (now - anim.then) / 1000);
       anim.then = now;
       anim.P = anim.P < 0 || reduced ? target : anim.P + (target - anim.P) * (1 - Math.exp(-dt * 7));
 
-      // --p: progreso del reparto; en teléfono apaga el título cuando empiezan a llegar las cartas
+      // --p: progreso del reparto; --title-out: cuándo aterriza la primera carta.
+      // En teléfono el título se apaga justo antes de ese momento, porque la carta queda encima.
       pane.style.setProperty("--p", anim.P.toFixed(4));
+      pane.style.setProperty("--title-out", dealTiming(cards.length, cfg).firstLanding.toFixed(4));
 
       const result = dealFrame({ layout, W, H, P: anim.P, reduced, cfg });
       cards.forEach((el, i) => {
