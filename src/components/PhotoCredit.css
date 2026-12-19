@@ -1,0 +1,127 @@
+/* Crédito de la foto del Hero: botón invisible sobre el retrato y globo con el usuario de quien la sacó.
+   Las medidas del botón copian las de .hero-img para cubrir solo la foto. */
+.credit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.credit-btn {
+  position: absolute;
+  left: 5.2%;
+  bottom: 0;
+  width: 89.5%;
+  height: 95.5%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* El foco se muestra como un aro alrededor del círculo (Hero.css), no como una caja enorme */
+.credit-btn:focus-visible {
+  outline: none;
+}
+
+/* Globo: claro, con borde bordó y una colita hacia la cara. Sin sombras. */
+.credit-bubble {
+  position: absolute;
+  left: 0;
+  top: 15%;
+  width: max-content; /* el globo mide lo que su texto: sin espacio vacío a la derecha */
+  max-width: 230px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: var(--can);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.4;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.95);
+  transform-origin: 80% 100%;
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s linear 0.2s;
+}
+
+.credit-bubble.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0s;
+}
+
+.credit-bubble::after {
+  content: "";
+  position: absolute;
+  right: 32px;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: var(--can);
+  transform: rotate(45deg);
+}
+
+/* Segunda línea fija, así cada línea define el ancho del globo */
+.credit-after {
+  display: block;
+}
+
+.credit-link {
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.credit-link:hover {
+  text-decoration-color: var(--acc);
+}
+
+.credit-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.credit-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Mobile: el retrato es el recorte cuadrado de 360 px; el globo va arriba a la izquierda */
+@media (max-width: 767px) {
+  .credit-btn {
+    left: 50%;
+    width: 360px;
+    height: 360px;
+    margin-left: -180px;
+  }
+
+  .credit-bubble {
+    left: 16px;
+    top: 0;
+    max-width: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credit-bubble,
+  .credit-bubble.is-open {
+    transform: none;
+  }
+}

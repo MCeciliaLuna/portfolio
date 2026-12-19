@@ -99,17 +99,22 @@
 
 .companies-name {
   align-self: flex-start;
-  padding-bottom: 2px;
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
   font-weight: 400;
   line-height: 1;
+}
+
+/* La línea va en el texto inline: se pinta bajo cada renglón y mide lo que ese renglón,
+   así no pasa el texto cuando el nombre ocupa dos */
+.companies-name-text {
+  padding-bottom: 2px;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
   transition: background-size 0.4s var(--ease-out);
 }
 
-.companies-link:hover .companies-name,
-.companies-link:focus-visible .companies-name {
+.companies-link:hover .companies-name-text,
+.companies-link:focus-visible .companies-name-text {
   background-size: 100% 2px;
 }
 

@@ -72,6 +72,37 @@ describe("SplitHeading", () => {
     expect(titular).toHaveClass("split-in");
   });
 
+  it("con paintLine pinta solo las palabras de esa línea, una tras otra", () => {
+    const { container } = render(<SplitHeading lines={["Ab cd", "ef gh ij"]} paintLine={1} />);
+
+    const pintadas = [...container.querySelectorAll(".split-paint")];
+    expect(pintadas.map((p) => p.querySelector(".split-char").textContent)).toEqual(["e", "g", "i"]);
+    expect(pintadas.map((p) => p.style.getPropertyValue("--w"))).toEqual(["0", "1", "2"]);
+    expect(container.querySelectorAll(".split-brush")).toHaveLength(3);
+  });
+
+  it("sin paintLine no hay pinceladas", () => {
+    const { container } = render(<SplitHeading lines={["Hola mundo"]} />);
+
+    expect(container.querySelector(".split-brush")).toBeNull();
+  });
+
+  it("con highlightWord rodea solo esa palabra y deja la puntuación afuera", () => {
+    const { container } = render(<SplitHeading lines={["Ab cd", "ef simple."]} highlightWord="simple" />);
+
+    const marcadas = container.querySelectorAll(".split-hl");
+    expect(marcadas).toHaveLength(1);
+    expect(marcadas[0].textContent).toBe("simple");
+    expect(marcadas[0].querySelector(".split-hl-oval")).not.toBeNull();
+    expect(marcadas[0].parentElement.textContent).toBe("simple.");
+  });
+
+  it("sin coincidencia de highlightWord no hay óvalo", () => {
+    const { container } = render(<SplitHeading lines={["Hola mundo"]} highlightWord="simple" />);
+
+    expect(container.querySelector(".split-hl-oval")).toBeNull();
+  });
+
   it("sin IntersectionObserver queda visible", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     const { container } = render(<SplitHeading lines={["Hola"]} />);

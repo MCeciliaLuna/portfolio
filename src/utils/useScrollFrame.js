@@ -40,6 +40,13 @@ export const useScrollFrame = (onFrame) => {
 
 export const clamp01 = (value) => Math.min(1, Math.max(0, value));
 
+/**
+ * Progreso (0 a 1) de un párrafo que se "lee" con el scroll: empieza cuando su borde superior entra
+ * al 90 % de la pantalla y termina cuando su borde inferior llega al 70 %, así se completa con el
+ * párrafo a la vista (Presentación).
+ */
+export const wordsProgress = (top, height, vh) => clamp01((vh * 0.9 - top) / (vh * 0.2 + height));
+
 /** Parallax del wireframe (data-par): desplaza `el` según la distancia entre el centro de su padre y el de la pantalla. */
 export const applyParallax = (el, factor, vh, reduced) => {
   if (!el?.parentElement) {

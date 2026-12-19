@@ -18,10 +18,11 @@
   background: var(--s2);
 }
 
+/* Proyectos: más alto para la captura a sangre de las tarjetas */
 .pc-proj {
-  --pc-ch: 440px;
+  --pc-ch: 472px;
   --pc-cp: 24px;
-  --pc-stage-h: 500px;
+  --pc-stage-h: 532px;
   background: var(--s1);
 }
 
@@ -257,6 +258,18 @@
 @media (max-height: 820px) {
   .pc-inner {
     padding-top: 88px;
+  }
+}
+
+/* Proyectos tiene tarjetas más altas: en desktop bajo (1366×768) achica titular y márgenes para que «Ver más» entre */
+@media (min-width: 768px) and (max-height: 820px) {
+  .pc-proj .pc-title {
+    margin-top: 8px;
+    font-size: 3.5rem;
+  }
+
+  .pc-proj .pc-stage {
+    margin-top: 8px;
   }
 }
 

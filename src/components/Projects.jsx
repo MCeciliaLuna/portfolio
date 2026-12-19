@@ -36,7 +36,7 @@ const Projects = () => {
           loading="lazy"
           decoding="async"
           width={1200}
-          height={800}
+          height={625}
         />
         {project.tags && <p className="proj-card-tags">{project.tags}</p>}
         <h3 className="proj-card-title">{project.title}</h3>

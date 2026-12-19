@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import data from "../db/data.js";
 import SplitHeading from "./SplitHeading";
-import { applyParallax, clamp01, useScrollFrame } from "../utils/useScrollFrame";
+import { applyParallax, useScrollFrame, wordsProgress } from "../utils/useScrollFrame";
 import "./Presentation.css";
 
-// Wireframe v1.0: titular con la última línea marcada, texto que se "lee" palabra por palabra con
+// Wireframe v1.0: titular con una palabra marcada, texto que se "lee" palabra por palabra con
 // el scroll, dibujo sobre un círculo grande abajo a la derecha y el eco «Yo» de fondo.
 const Presentation = () => {
   const { presentation } = data;
@@ -43,7 +43,7 @@ const Presentation = () => {
     }
     const spans = box.querySelectorAll(".pres-w");
     const rect = box.getBoundingClientRect();
-    const progress = clamp01((vh * 0.8 - rect.top) / (vh * 0.55 + rect.height * 0.5));
+    const progress = wordsProgress(rect.top, rect.height, vh);
     const n = spans.length;
     spans.forEach((span, i) => {
       const opacity = reduced ? 1 : 0.16 + (0.84 * Math.min(8, Math.max(0, progress * (n + 8) - i))) / 8;
@@ -65,7 +65,7 @@ const Presentation = () => {
           id="pres-title"
           className="pres-title"
           lines={presentation.titleLines}
-          highlightLine={presentation.titleLines.length - 1}
+          highlightWord={presentation.titleHighlight}
         />
         <p ref={wordsRef} className="pres-text">
           <span className="pres-sr">{presentation.text}</span>

@@ -21,10 +21,10 @@ npm run test:coverage    # Cobertura (v8)
 npm run lint             # ESLint 9 flat config, --max-warnings 0 (el pre-push lo exige)
 ```
 
-## Estado conocido (17/12/2026)
+## Estado conocido (19/12/2026)
 
 - `npm run lint`: 0 errores y 0 warnings.
-- `npx vitest run`: 19 archivos, 117 tests en verde, sin warnings de React. En la salida sólo aparece el `console.error` esperado del caso de fetch rechazado de `ContactForm`.
+- `npx vitest run`: 21 archivos, 132 tests en verde, sin warnings de React. En la salida sólo aparece el `console.error` esperado del caso de fetch rechazado de `ContactForm`.
 - `npm run build`: el chunk más pesado es `antd` con 302,67 kB (99,19 kB gzip). Hoy antd solo se usa para `ConfigProvider` (`App.jsx`) y `Result`/`Button` (`NotFound.jsx`, `ErrorBoundary.jsx`).
 - Claves de `eslint.config.js`:
   - Preset `reactHooks.configs.flat["recommended-latest"]` (el de la raíz de `configs` es estilo eslintrc y ESLint 9 lo rechaza). Incluye reglas del React Compiler como `react-hooks/refs`: no leas ni escribas `ref.current` durante el render.

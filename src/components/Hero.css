@@ -90,6 +90,12 @@
   transition: opacity 0.8s var(--ease-out) var(--hero-base), transform 0.8s var(--ease-out) var(--hero-base);
 }
 
+/* Foco del crédito de la foto: aro alrededor del círculo (el botón es invisible) */
+.hero-art:has(.credit-btn:focus-visible) .hero-circle {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+}
+
 .hero-img {
   position: absolute;
   left: 5.2%;

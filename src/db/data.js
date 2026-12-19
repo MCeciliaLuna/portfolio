@@ -9,8 +9,10 @@ const data = {
   // Textos del wireframe v1.0 (COPY-SUGERIDO v2, 10/12/2026) para las secciones nuevas
   presentation: {
     title: "Hago que lo complejo se sienta simple.",
-    // Cortes de línea del wireframe; la última va marcada con el óvalo dibujado
+    // Cortes de línea del wireframe
     titleLines: ["Hago que", "lo complejo", "se sienta simple."],
+    // Palabra del titular que va rodeada por el óvalo dibujado (sin la puntuación)
+    titleHighlight: "simple",
     text: "Soy desarrolladora full stack y diseñadora UX/UI. Programo desde 2022 y doy clases de programación, así que explicar fácil es parte de mi trabajo.",
     cvLabel: "Descargar CV",
     cvUrl: "/CV-cecilia.pdf",
@@ -99,6 +101,12 @@ const data = {
     subtitle: "Diseño y desarrollo web profesional. Tucumán, Argentina.",
     primaryCta: "Charlemos sobre tu proyecto",
     secondaryCta: "Ver proyectos",
+    photoCredit: {
+      before: "Gracias",
+      handle: "@munineventos",
+      after: "por este fotón!",
+      url: "https://www.instagram.com/munineventos/",
+    },
   },
   contact: {
     intro: "Contame qué hace tu negocio y qué te gustaría resolver.",

@@ -11,19 +11,22 @@
   display: block;
 }
 
-/* Línea marcada con un óvalo que se dibuja después de que entran las letras */
+/* Palabra marcada con un óvalo que se dibuja después de que entran las letras */
+/* El margen lateral abre lugar para el trazo: así no pisa la palabra anterior ni la puntuación */
 .split-hl {
   position: relative;
-  width: max-content;
-  max-width: 100%;
+  display: inline-block;
+  margin-inline: 0.16em;
 }
 
+/* El trazo ocupa el 90 % del ancho y el 62 % del alto del SVG: por eso las medidas pasan de la palabra */
 .split-hl-oval {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 116%;
-  height: 165%;
+  width: 125%;
+  max-width: none;
+  height: 200%;
   overflow: visible;
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -48,6 +51,35 @@
 .split-word {
   display: inline-block;
   white-space: nowrap;
+}
+
+/* Pincelada celeste detrás de cada palabra de la línea marcada: se descubre de izquierda a derecha
+   cuando terminan de subir las letras, una palabra tras otra. Las letras quedan en --ink encima. */
+.split-paint {
+  position: relative;
+  isolation: isolate;
+}
+
+.split-brush {
+  position: absolute;
+  z-index: -1;
+  left: -0.14em;
+  bottom: 0.05em;
+  width: calc(100% + 0.28em);
+  height: 0.86em;
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-1.5deg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s var(--ease-out) calc(var(--d, 0ms) + 1.2s + var(--w, 0) * 0.35s);
+}
+
+.split-brush path {
+  fill: var(--cta);
+}
+
+.split-in .split-brush {
+  clip-path: inset(0);
 }
 
 /* Cada letra es una caja que recorta lo que sale de su línea. El relleno vertical (y el margen
@@ -78,6 +110,11 @@
 
   .split-hl-oval path {
     stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .split-brush {
+    clip-path: inset(0);
     transition: none;
   }
 }

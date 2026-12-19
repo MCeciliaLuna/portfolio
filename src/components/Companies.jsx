@@ -49,7 +49,9 @@ const Companies = () => {
                     />
                   </span>
                 </span>
-                <span className="companies-name">{company.name}</span>
+                <span className="companies-name">
+                  <span className="companies-name-text">{company.name}</span>
+                </span>
                 <span className="companies-meta">
                   {company.role} · {formatPeriod(company)}
                 </span>
