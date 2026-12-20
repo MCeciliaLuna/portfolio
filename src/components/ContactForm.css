@@ -162,3 +162,11 @@
   background: var(--ink);
   color: var(--can);
 }
+
+/* Aviso de privacidad bajo el botón: texto secundario, mismo tono que las ayudas del formulario */
+.form-privacy {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(var(--ink-rgb), 0.75);
+}

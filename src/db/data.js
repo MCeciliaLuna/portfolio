@@ -113,6 +113,7 @@ const data = {
     claim: "Vos contame, yo me encargo.",
     legalName: "María Cecilia Luna",
     legalRest: "Diseño y desarrollo web · Tucumán, Argentina",
+    privacyNote: "Tu mensaje me llega por mail a través de FormSubmit (formsubmit.co). Uso tus datos solo para responderte.",
   },
   projects: [
     {

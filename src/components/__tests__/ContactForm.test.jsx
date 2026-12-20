@@ -2,12 +2,20 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ContactForm from "../ContactForm";
+import data from "../../db/data.js";
 
 global.fetch = vi.fn();
 
 describe("ContactForm", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it("avisa por dónde viajan los datos y el botón de envío lo anuncia", () => {
+    render(<ContactForm />);
+    const aviso = screen.getByText(data.contact.privacyNote);
+    expect(screen.getByRole("button", { name: /enviar/i })).toHaveAccessibleDescription(data.contact.privacyNote);
+    expect(aviso).toBeVisible();
   });
 
   it("renderiza el formulario correctamente", () => {

@@ -3,7 +3,7 @@ import data from "../db/data.js";
 import "./ContactForm.css";
 
 const ContactForm = ({ onSuccess, buttonText = "Enviar mensaje" }) => {
-  const { profile } = data;
+  const { profile, contact } = data;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -164,10 +164,12 @@ const ContactForm = ({ onSuccess, buttonText = "Enviar mensaje" }) => {
           type="submit"
           className="form-submit-btn"
           data-guide=""
+          aria-describedby="form-privacy"
           disabled={loading || status === "success"}
         >
           {loading ? "Enviando…" : status === "success" ? "¡Enviado!" : buttonText}
         </button>
+        <p id="form-privacy" className="form-privacy">{contact.privacyNote}</p>
       </form>
 
       {status === "success" && (
