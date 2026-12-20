@@ -159,4 +159,10 @@ describe("Navbar: link de la sección activa", () => {
     // Las secciones lazy se resuelven después: se esperan para que no queden fuera de act()
     await screen.findByText("Proyectos", { selector: "section" });
   });
+
+  it("es el encabezado de la página (landmark banner) y contiene el nombre", async () => {
+    renderPagina();
+    expect(screen.getByRole("banner")).toContainElement(screen.getByRole("link", { name: "Ir al inicio" }));
+    await screen.findByText("Proyectos", { selector: "section" });
+  });
 });

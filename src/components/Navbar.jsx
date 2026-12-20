@@ -203,7 +203,7 @@ const Navbar = () => {
   const barOn = pastHero && activeSection !== "contacto";
 
   return (
-    <div className={`nav${dark ? " nav-dark" : ""}${barOn ? " nav-bar-on" : ""}`}>
+    <header className={`nav${dark ? " nav-dark" : ""}${barOn ? " nav-bar-on" : ""}`}>
       <a ref={brandRef} className="nav-brand" href="#inicio" onClick={go("inicio")} aria-label="Ir al inicio" data-nav-outside="">
         {data.contact.legalName}
       </a>
@@ -262,7 +262,7 @@ const Navbar = () => {
           </nav>
         </div>
       )}
-    </div>
+    </header>
   );
 };
 
