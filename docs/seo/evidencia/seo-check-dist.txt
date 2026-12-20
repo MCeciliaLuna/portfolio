@@ -1,0 +1,7 @@
+node <scratchpad>/seo-check-dist.mjs dist https://mcecilialuna-dev.netlify.app --allow-noindex=/404   (Apéndice E, 20/12/2026) -> exit 0
+HTML revisados: 2
+P1  /googled576703f3c5aac2f  sin <title>/description/canonical/h1, sin og:*   <- FALSO POSITIVO: archivo de verificación de Search Console
+P1  /             sin canonical
+P1  /             sin <h1> en HTML inicial
+P2  /             <html lang="es-AR"> ausente
+P3  sitemap.xml   priority/changefreq presentes (Google los ignora)

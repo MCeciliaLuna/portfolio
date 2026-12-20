@@ -1,0 +1,10 @@
+curl -s -o /dev/null -w '%{http_code} %{content_type}' (vite preview local, 20/12/2026)
+/                        200 text/html
+/me                      200 text/html
+/ruta-que-no-existe-xyz  200 text/html     <- soft 404
+/robots.txt              200 text/plain
+/sitemap.xml             200 text/xml
+Config de hosting (misma conducta en Netlify): netlify.toml [[redirects]] from="/*" to="/index.html" status=200
+y public/_redirects "/*    /index.html   200" (regla duplicada).
+Mitigación actual: src/pages/NotFound.jsx:9 <SEO ... noindex /> -> <meta name="robots" content="noindex"> inyectado por JS.
+Producción real: no verificada (sin chequeos remotos autorizados).

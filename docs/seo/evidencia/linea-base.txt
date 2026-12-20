@@ -1,0 +1,6 @@
+Línea base técnica — 20/12/2026 13:01 ART, rama seo/auditoria-2026-12-20, base 2dbf83b, Node v20.20.2
+npm run lint        -> exit 0 (0 errores, 0 warnings)
+npx vitest run      -> exit 0 · Test Files 21 passed (21) · Tests 132 passed (132)
+npm run build       -> exit 0 · chunk mayor dist/assets/antd-*.js 302,67 kB (99,19 kB gzip); index-*.js 74,44 kB (27,24 kB gzip)
+dist/index.html     -> 7.762 bytes
+Lighthouse          -> no verificado: no está en node_modules; Lighthouse 13 exige Node >= 22.19 y no se autorizó salir a la red (npx)

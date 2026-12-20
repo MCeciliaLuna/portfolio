@@ -1,0 +1,12 @@
+Comando: npx vite preview --port 4173 + curl -s http://localhost:4173<ruta> | grep -oiE '<html..>|<title>|description|canonical|<h1|og:url|og:title|ld+json|root'   (20/12/2026)
+== crudo /
+<html lang="es">
+<title>María Cecilia Luna | Diseño y desarrollo web en Tucumán</title>
+<meta name="description" content="Diseño y desarrollo web a medida para PyMEs ...">
+<meta property="og:url" content="https://mcecilialuna-dev.netlify.app/" />
+<meta property="og:title" content="María Cecilia Luna | Diseño y desarrollo web en Tucumán" />
+application/ld+json
+<div id="root"></div>            <- sin <h1>, sin texto ni enlaces en HTML crudo
+== crudo /me                     <- idéntico a /
+md5 de / y de /me: 62ba069d8ea170963cf5375d7f991837 (mismo archivo)
+Sin <link rel="canonical"> en ninguna de las dos (solo lo agrega Helmet con JS: src/components/SEO.jsx:58)
