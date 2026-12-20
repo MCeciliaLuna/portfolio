@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import SEO from "../components/SEO";
+import { routesMeta } from "../db/seo";
 import Loader from "../components/Loader";
 import MeLink from "../components/MeLink";
 import DynamicIcon from "../components/DynamicIcon";
@@ -31,11 +32,7 @@ const MePage = () => {
 
   return (
     <main className={`me-page${entered ? " me-on" : ""}`} aria-label={`Links de ${name}`}>
-      <SEO
-        title="Enlaces | María Cecilia Luna"
-        description="Portfolio, entrevista, LinkedIn y GitHub de María Cecilia Luna, diseño y desarrollo web en Tucumán."
-        url="/me"
-      />
+      <SEO {...routesMeta.me} />
       {showLoader && <Loader onDone={handleLoaderDone} />}
 
       <div className="me-layout">

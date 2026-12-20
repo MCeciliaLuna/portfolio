@@ -13,10 +13,12 @@
   NODE_VERSION = "20"
   NPM_FLAGS = "--production=false"
 
-# Configuración para SPAs (Single Page Applications)
+# Rutas de la SPA: cada una tiene su HTML generado en el build (plugin html-por-ruta de
+# vite.config.js). Sin regla comodín: una URL inexistente recibe 404.html con status 404.
+# Una ruta nueva del router necesita su HTML en el plugin y su regla acá.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
+  from = "/me"
+  to = "/me/index.html"
   status = 200
 
 # Headers de seguridad

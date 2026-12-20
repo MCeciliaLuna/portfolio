@@ -1,7 +1,10 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { render, waitFor } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import SEO from "../SEO";
+import { routesMeta } from "../../db/seo";
 
 const SITE = "https://mcecilialuna-dev.netlify.app";
 
@@ -57,13 +60,44 @@ describe("SEO", () => {
     expect(await meta('meta[property="og:url"]')).toBe(`${SITE}/me`);
   });
 
-  it("pide no indexar sólo cuando se lo indica (página 404)", async () => {
+  it("pide no indexar sólo cuando se lo indica (página 404), y entonces no declara canonical", async () => {
     const { unmount } = montar({ noindex: true });
     expect(await meta('meta[name="robots"]')).toBe("noindex");
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
     unmount();
 
     montar();
     await waitFor(() => expect(document.head.querySelector('meta[name="description"]')).not.toBeNull());
     expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+  });
+
+  describe("con las etiquetas estáticas de index.html en el <head>", () => {
+    const indexHtml = readFileSync(resolve(__dirname, "../../../index.html"), "utf8");
+    const headDeIndex = indexHtml.match(/<head>([\s\S]*)<\/head>/)[1];
+
+    afterEach(() => {
+      document.head.innerHTML = "";
+    });
+
+    it("en /me las reemplaza en vez de sumar duplicadas", async () => {
+      document.head.innerHTML = headDeIndex;
+      montar(routesMeta.me);
+
+      await waitFor(() =>
+        expect(document.head.querySelector('meta[name="description"]').getAttribute("content")).toBe(
+          routesMeta.me.description
+        )
+      );
+      for (const selector of [
+        'meta[name="description"]',
+        'meta[property="og:url"]',
+        'meta[property="og:title"]',
+        'meta[name="twitter:title"]',
+        'link[rel="canonical"]',
+      ]) {
+        expect(document.head.querySelectorAll(selector), selector).toHaveLength(1);
+      }
+      expect(document.head.querySelector('link[rel="canonical"]').getAttribute("href")).toBe(`${SITE}/me`);
+    });
   });
 });

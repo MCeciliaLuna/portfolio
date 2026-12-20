@@ -1,9 +1,11 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { SITE_URL, routesMeta } from '../db/seo';
+import { fullUrl as toFullUrl } from '../utils/htmlPorRuta';
 
 // Estos valores se repiten en index.html (los lee quien no ejecuta JavaScript: WhatsApp,
-// LinkedIn, Facebook) y deben mantenerse iguales.
-const SITE_URL = "https://mcecilialuna-dev.netlify.app";
+// LinkedIn, Facebook) y deben mantenerse iguales. Las etiquetas de index.html llevan
+// data-rh="true" para que Helmet las reemplace en vez de sumar duplicadas.
 const DEFAULT_IMAGE = "/images/og.jpg"; // 1200×630, 84 kB
 const DEFAULT_IMAGE_ALT = "Vos contame, yo me encargo. María Cecilia Luna. Diseño y desarrollo web profesional. Tucumán, Argentina.";
 
@@ -12,17 +14,17 @@ const toAbsoluteUrl = (path) =>
   /^https?:\/\//i.test(path) ? path : `${SITE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 
 const SEO = ({
-  title = "María Cecilia Luna | Diseño y desarrollo web en Tucumán",
-  description = "Diseño y desarrollo web a medida para PyMEs y profesionales de Tucumán. Primero charlamos, después diseño y programo. Vos contame, yo me encargo.",
+  title = routesMeta.home.title,
+  description = routesMeta.home.description,
   keywords = "diseño web tucumán, desarrollo web tucumán, diseño y desarrollo web profesional, desarrolladora full stack tucumán, diseñadora ux ui tucumán, react, next.js, node.js, portfolio maría cecilia luna",
   url = "/",
   image = DEFAULT_IMAGE,
   imageAlt = image === DEFAULT_IMAGE ? DEFAULT_IMAGE_ALT : title,
   type = "website",
-  // Sólo para páginas que no deben aparecer en buscadores (la 404 responde 200 por el redirect de la SPA)
+  // Sólo para páginas que no deben aparecer en buscadores (la 404)
   noindex = false
 }) => {
-  const fullUrl = `${SITE_URL}${url === '/' ? '' : url}`;
+  const fullUrl = toFullUrl(url);
   const imageUrl = toAbsoluteUrl(image);
   // Las medidas sólo se conocen de la imagen por defecto
   const isDefaultImage = image === DEFAULT_IMAGE;
@@ -54,8 +56,8 @@ const SEO = ({
       <meta name="twitter:image" content={imageUrl} />
       <meta name="twitter:image:alt" content={imageAlt} />
 
-      {/* Canonical */}
-      <link rel="canonical" href={fullUrl} />
+      {/* Canonical: una página de error no lo declara */}
+      {!noindex && <link rel="canonical" href={fullUrl} />}
     </Helmet>
   );
 };
