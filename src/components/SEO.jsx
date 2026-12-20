@@ -16,7 +16,6 @@ const toAbsoluteUrl = (path) =>
 const SEO = ({
   title = routesMeta.home.title,
   description = routesMeta.home.description,
-  keywords = "diseño web tucumán, desarrollo web tucumán, diseño y desarrollo web profesional, desarrolladora full stack tucumán, diseñadora ux ui tucumán, react, next.js, node.js, portfolio maría cecilia luna",
   url = "/",
   image = DEFAULT_IMAGE,
   imageAlt = image === DEFAULT_IMAGE ? DEFAULT_IMAGE_ALT : title,
@@ -33,7 +32,6 @@ const SEO = ({
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
       {noindex && <meta name="robots" content="noindex" />}
 
       {/* Open Graph / Facebook */}
