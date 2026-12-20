@@ -1,0 +1,13 @@
+Lighthouse 12.8.2 (npx), Chrome headless, perfil móvil por defecto (throttling simulado), --only-categories=performance,
+contra npx vite preview --port 4173 (build de producción local). 20/12/2026. JSON crudos fuera del repo (scratchpad).
+Columnas: performance score · LCP ms · TBT ms · CLS · FCP ms
+lh-antes-home-1      0.77 3909 209 0.000 2497
+lh-antes-home-2      0.74 4056 174 0.132 2265
+lh-antes-home-3      0.78 4057 157 0.000 2405
+lh-antes-me-1        0.89 3456 52 0.000 2210
+lh-despues-home-1    0.91 3173 118 0.000 2030
+lh-despues-home-2    0.9 3319 100 0.000 2122
+lh-despues-home-3    0.9 3319 102 0.000 2119
+lh-despues-me-1      0.93 2950 41 0.000 1898
+Antes: render-blocking de fonts.googleapis.com/css2 = 945 ms (render-blocking-resources). Después: sólo el CSS propio (Est savings 150 ms).
+Elemento LCP: texto (lcp-breakdown sin fase de recurso: TTFB + element render delay).
