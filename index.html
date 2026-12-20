@@ -130,12 +130,9 @@
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=National+Park:wght@200..800&family=Ranchers&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fuentes del primer viewport (las declara src/index.css); Vite reescribe la ruta con hash -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/ranchers-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/national-park-latin.woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
