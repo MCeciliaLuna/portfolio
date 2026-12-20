@@ -92,7 +92,7 @@ Un cambio de dominio obliga a tocar `index.html`, `src/db/seo.js`, el script `se
 
 ## Deploy
 
-Netlify (`netlify.toml`): build `npm run build` → `dist`, Node 20 (también en `.nvmrc`) y cache inmutable para `/assets/*`. **No hay regla comodín `/* → /index.html`:** el plugin `html-por-ruta` de `vite.config.js` escribe `dist/me/index.html` (con el `<head>` de `/me`, que leen WhatsApp y los bots sin JS) y `dist/404.html` (`noindex`, que Netlify sirve con status 404). Una ruta nueva va en `routesMeta`, en el plugin y como regla 200 en `netlify.toml`. Vite compila con `base: '/'` (rutas absolutas: con `'./'` el 404 de una URL anidada queda sin estilos).
+Netlify (`netlify.toml`): build `npm run build` → `dist`, Node 20 (también en `.nvmrc`) y cache inmutable para `/assets/*`. **No hay regla comodín `/* → /index.html`:** el plugin `html-por-ruta` de `vite.config.js` escribe `dist/me.html` (con el `<head>` de `/me`; un `me/index.html` haría que Netlify redirija `/me` a `/me/`, que leen WhatsApp y los bots sin JS) y `dist/404.html` (`noindex`, que Netlify sirve con status 404). Una ruta nueva va en `routesMeta`, en el plugin y como regla 200 en `netlify.toml`. Vite compila con `base: '/'` (rutas absolutas: con `'./'` el 404 de una URL anidada queda sin estilos).
 
 Headers: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` y una **CSP aplicada** con orígenes externos explícitos (`youtube-nocookie.com`, `formsubmit.co` y la API de Referencias). **Un origen externo nuevo (imagen, iframe, API, fuente) requiere sumarlo a la CSP**, si no el navegador lo bloquea. HSTS lo manda Netlify por defecto.
 

@@ -18,7 +18,7 @@
 # Una ruta nueva del router necesita su HTML en el plugin y su regla acá.
 [[redirects]]
   from = "/me"
-  to = "/me/index.html"
+  to = "/me.html"
   status = 200
 
 # Headers de seguridad

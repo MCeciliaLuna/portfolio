@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { routesMeta } from './src/db/seo.js'
 import { htmlPorRuta } from './src/utils/htmlPorRuta.js'
@@ -18,8 +18,8 @@ const htmlPorRutaPlugin = () => {
     },
     closeBundle() {
       const base = readFileSync(resolve(outDir, 'index.html'), 'utf8')
-      mkdirSync(resolve(outDir, 'me'), { recursive: true })
-      writeFileSync(resolve(outDir, 'me/index.html'), htmlPorRuta(base, routesMeta.me))
+      // me.html y no me/index.html: con una carpeta, Netlify redirige /me a /me/ (301)
+      writeFileSync(resolve(outDir, 'me.html'), htmlPorRuta(base, routesMeta.me))
       writeFileSync(resolve(outDir, '404.html'), htmlPorRuta(base, routesMeta.notFound))
     },
   }
