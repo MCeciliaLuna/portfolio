@@ -11,7 +11,8 @@
     "lint:fix": "eslint . --fix",
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "test:coverage": "vitest --coverage"
+    "test:coverage": "vitest --coverage",
+    "seo:check": "node scripts/seo-check-dist.mjs dist https://mcecilialuna-dev.netlify.app --allow-noindex=/404"
   },
   "dependencies": {
     "antd": "^5.20.0",
