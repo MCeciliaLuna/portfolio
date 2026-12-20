@@ -12,10 +12,7 @@ Rama `seo/auditoria-2026-12-20` · base `2dbf83b` · final: ver `git log 2dbf83b
   - El sitio declara `es-AR` y el nombre del sitio en JSON-LD.
   - Las fuentes se alojan en el sitio.
   - Performance en móvil (laboratorio) pasó de 0,77 a 0,90 y el LCP bajó 737 ms.
-- **Falta:**
-  - Que el LCP llegue a ≤ 2,5 s: hoy 3,3 s en laboratorio, lo frena el Loader de entrada.
-  - Las decisiones de copy, bots, analítica, dominio y privacidad.
-  - Las verificaciones en producción.
+- **Falta:** solo las verificaciones en producción (sección 5). El LCP de laboratorio (3,3 s) queda por encima de 2,5 s por decisión de diseño (DEC-09).
 - **Riesgo general: bajo.** Un único cambio sensible: se sacó la regla comodín de Netlify, y hay que probarla en un deploy preview antes de mergear (sección 7).
 
 ## 2. Qué se hizo
@@ -36,13 +33,14 @@ Rama `seo/auditoria-2026-12-20` · base `2dbf83b` · final: ver `git log 2dbf83b
 | PLN-017 | ENV-04, ENV-05 | `b883951` | ⚠️ parcial | `npm run seo:check` y `.nvmrc`; sin `jsx-a11y` (dependencia nueva) |
 | PLN-015 | A11Y-01 | `77389d8` | ⚠️ parcial | `<header>` con test de landmark; `<footer>` pendiente |
 | PLN-014 | ENV-02 | `718a375` | ⚠️ parcial | El dominio de `SEO.jsx` y del plugin vive en `src/db/seo.js` |
-| PLN-007, 011, 012, 013 | MET-03, IA-02, MED-04, CON-01 | — | ⏸ | DEC-03, DEC-04, DEC-05, DEC-08 |
+| PLN-013 | CON-01 | `384c1c8` | ✅ | Aviso bajo el botón; test con `toHaveAccessibleDescription` |
+| PLN-007, 011, 012, 014 | MET-03, IA-02, MED-04, ENV-02 | — | Cerrados por decisión | DEC-03, DEC-04, DEC-05, DEC-07 (sección 6) |
 
 ## 3. Evidencia de verificación (20/12/2026, sobre el último commit)
 
 | Gate | Resultado |
 |---|---|
-| VG-01 | `npm run lint` exit 0 · `npx vitest run` 22 archivos, 139 tests en verde (antes 21 y 132) · `npm run build` exit 0 |
+| VG-01 | `npm run lint` exit 0 · `npx vitest run` 22 archivos, 140 tests en verde (antes 21 y 132) · `npm run build` exit 0 |
 | VG-02 | `npm run seo:check`: `/` y `/me` con title, description, canonical absoluto, og:* y `lang="es-AR"`; `noindex` solo en `/404`. Pendiente: «sin `<h1>` en HTML inicial» (REN-01, aceptado con la opción A) |
 | VG-03 | Title, description y canonical distintos entre `/` y `/me` |
 | VG-04 | `robots.txt` sin cambios (`Allow: /` + `Sitemap:`); sitemap con 2 URL del host, sin `lastmod`, `priority` ni `changefreq` |
@@ -96,8 +94,12 @@ Lighthouse 12.8.2, móvil simulado, `vite preview`; detalle en `evidencia/CWV-01
 | DEC-01 autonomía | Tomada: «Todo» |
 | DEC-02 arquitectura | Tomada: A, plugin de build |
 | DEC-06 medición | Tomada: `lighthouse@12` |
-| DEC-03 H1 · DEC-04 bots de IA · DEC-05 analítica · DEC-07 dominio · DEC-08 privacidad | Pendientes (ver `02-plan-accion.md`) |
-| **DEC-09 (nueva)** Loader de entrada y LCP | Pendiente. El H1 (elemento LCP) espera al Loader en la primera visita. Opciones: **A ★** que el Loader no retrase el H1 (por ejemplo, mostrarlo solo en `/me` o acortarlo) · B dejarlo y aceptar el LCP de laboratorio · C reproducirlo solo una vez por sesión. Es una decisión de diseño |
+| DEC-03 H1 | Tomada: el H1 queda como está; las palabras clave van en el subtítulo |
+| DEC-04 bots de IA | Tomada: todo permitido, sin reglas por bot |
+| DEC-05 analítica | Tomada: sin analítica por ahora |
+| DEC-07 dominio | Tomada: `mcecilialuna-dev.netlify.app` es definitivo |
+| DEC-08 privacidad | Tomada: aviso breve bajo el formulario (texto a validar por Ceci) |
+| DEC-09 Loader y LCP | Tomada: el Loader queda. El LCP de laboratorio de `/` (3,3 s) se acepta como costo de diseño |
 
 ## 7. Riesgos antes del deploy y plan de reversión
 
@@ -119,7 +121,7 @@ Lighthouse 12.8.2, móvil simulado, `vite preview`; detalle en `evidencia/CWV-01
 ```
 repo: portfolio  stack: Vite 5 + React 18 + RR 6 (SPA con HTML por ruta en build)  tipo(s): T5/T3 (/), T4 (/me)  nivel: Todo
 hallazgos: {P0: 0, P1: 8, P2: 15, P3: 7}   resueltos: {P1: 8 (local; 404 a confirmar en Netlify), P2: 4 + 2 parciales, P3: 5}
-humanos_pendientes: 9   decisiones_pendientes: 6   riesgo: bajo
+humanos_pendientes: 9   decisiones_pendientes: 0   riesgo: bajo
 ```
 
 ## 10. Ítems [VERIFICAR] resueltos

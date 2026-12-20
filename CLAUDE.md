@@ -25,7 +25,7 @@ npm run seo:check        # Tras el build: title, canonical, og:*, noindex y site
 ## Estado conocido (20/12/2026)
 
 - `npm run lint`: 0 errores y 0 warnings.
-- `npx vitest run`: 22 archivos, 139 tests en verde, sin warnings de React. En la salida sólo aparece el `console.error` esperado del caso de fetch rechazado de `ContactForm`.
+- `npx vitest run`: 22 archivos, 140 tests en verde, sin warnings de React. En la salida sólo aparece el `console.error` esperado del caso de fetch rechazado de `ContactForm`.
 - `npm run build`: el chunk más pesado es `antd` con 302,67 kB (99,19 kB gzip). Hoy antd solo se usa para `ConfigProvider` (`App.jsx`) y `Result`/`Button` (`NotFound.jsx`, `ErrorBoundary.jsx`).
 - Claves de `eslint.config.js`:
   - Preset `reactHooks.configs.flat["recommended-latest"]` (el de la raíz de `configs` es estilo eslintrc y ESLint 9 lo rechaza). Incluye reglas del React Compiler como `react-hooks/refs`: no leas ni escribas `ref.current` durante el render.
