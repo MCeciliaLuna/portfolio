@@ -19,12 +19,13 @@ npx vitest run -t "muestra errores de validación"              # Un test por no
 npm run test:coverage    # Cobertura (v8)
 
 npm run lint             # ESLint 9 flat config, --max-warnings 0 (el pre-push lo exige)
+npm run seo:check        # Tras el build: title, canonical, og:*, noindex y sitemap de dist/ (sale con 1 si hay un P0)
 ```
 
-## Estado conocido (19/12/2026)
+## Estado conocido (20/12/2026)
 
 - `npm run lint`: 0 errores y 0 warnings.
-- `npx vitest run`: 21 archivos, 132 tests en verde, sin warnings de React. En la salida sólo aparece el `console.error` esperado del caso de fetch rechazado de `ContactForm`.
+- `npx vitest run`: 22 archivos, 139 tests en verde, sin warnings de React. En la salida sólo aparece el `console.error` esperado del caso de fetch rechazado de `ContactForm`.
 - `npm run build`: el chunk más pesado es `antd` con 302,67 kB (99,19 kB gzip). Hoy antd solo se usa para `ConfigProvider` (`App.jsx`) y `Result`/`Button` (`NotFound.jsx`, `ErrorBoundary.jsx`).
 - Claves de `eslint.config.js`:
   - Preset `reactHooks.configs.flat["recommended-latest"]` (el de la raíz de `configs` es estilo eslintrc y ESLint 9 lo rechaza). Incluye reglas del React Compiler como `react-hooks/refs`: no leas ni escribas `ref.current` durante el render.
@@ -36,7 +37,7 @@ npm run lint             # ESLint 9 flat config, --max-warnings 0 (el pre-push l
 ## Arquitectura
 
 ### Rutas y carga diferida (`src/App.jsx`, `src/pages/PortfolioPage.jsx`)
-React Router 6.30.6. Tres rutas: `/` (`PortfolioPage`, eager), `/me` (`MePage`, tipo linktree) y `*` (`NotFound`). `MePage` y `NotFound` van con `React.lazy`. El `BrowserRouter` lleva los future flags `v7_startTransition` y `v7_relativeSplatPath`; los `MemoryRouter` de los tests también, para no imprimir avisos.
+React Router 6.30.6. Tres rutas: `/` (`PortfolioPage`, eager), `/me` (`MePage`, tipo linktree) y `*` (`NotFound`). `MePage` y `NotFound` van con `React.lazy`. **Una ruta nueva necesita su HTML y su regla de Netlify** (ver «Deploy»), o en producción da 404. El `BrowserRouter` lleva los future flags `v7_startTransition` y `v7_relativeSplatPath`; los `MemoryRouter` de los tests también, para no imprimir avisos.
 
 En `PortfolioPage` son eager `SEO`, `SkipNavigation`, `Navbar`, `GuideCursor`, `Loader` (sólo si `shouldPlayLoader()`) y `Hero`. El resto va `lazy` bajo un único `Suspense`, en este orden: `Companies`, `References`, `Presentation`, `HowWeWork`, `Projects`, `Stack`, `Certifications`, `Interview`, `Contact`. **Al agregar una sección nueva, seguí ese patrón**: eager sólo lo que entra en el primer viewport.
 
@@ -70,17 +71,17 @@ El hook se invoca una vez por página y observa **todo el DOM** vía `Intersecti
 Los estilos base viven en `index.css` (`[data-reveal]` / `.revealed`), con su bloque `prefers-reduced-motion`. No hace falta ningún hook ni wrapper por componente.
 
 ### Estilos: tokens CSS + CSS por componente
-- `src/index.css` define **todos** los tokens en `:root` (design system v1.0): `--ink`, `--acc`, `--s2`, `--s1`, `--cta`, `--can`, cada uno con su variante `--*-rgb` para `rgba(var(--x-rgb), .16)`; fuentes `--font-display` (Ranchers) y `--font-body` (National Park, desde Google Fonts); curvas `--ease-*`.
+- `src/index.css` define **todos** los tokens en `:root` (design system v1.0): `--ink`, `--acc`, `--s2`, `--s1`, `--cta`, `--can`, cada uno con su variante `--*-rgb` para `rgba(var(--x-rgb), .16)`; fuentes `--font-display` (Ranchers) y `--font-body` (National Park), alojadas en `src/assets/fonts/` (subset latino, `@font-face` en `index.css` y `preload` en `index.html`); curvas `--ease-*`.
 - Cada componente importa su propio `.css` hermano (`Hero.jsx` → `Hero.css`) con clases planas prefijadas por componente (`hero-*`, `me-*`, `how-*`). No hay CSS Modules.
 - **Regla del proyecto: nada de colores hardcodeados en JS ni en CSS de componente — usá las variables de `:root`.** La única excepción es `colorPrimary` de antd en `App.jsx`.
 - **No hay Tailwind ni configuración de PostCSS** (se quitaron el 17/12/2026): no introduzcas clases utilitarias.
 - antd se usa puntualmente (`ConfigProvider`, `Result`, `Button`), no como sistema de diseño.
 
 ### SEO: dos fuentes que hay que mantener sincronizadas
-1. `index.html` — meta estáticos, Open Graph, Twitter Card (`name="twitter:*"`) y JSON-LD `Person` con el dominio **absoluto** hardcodeado.
-2. `src/components/SEO.jsx` — meta dinámicos por ruta vía `react-helmet-async`; el dominio vive en la constante `SITE_URL`. Usa también `name="twitter:*"`.
+1. `index.html` — meta de la home, Open Graph, Twitter Card (`name="twitter:*"`) y JSON-LD `Person` y `WebSite` con el dominio **absoluto** hardcodeado. Las etiquetas que también emite `SEO.jsx` llevan `data-rh="true"`: así Helmet las reemplaza en vez de duplicarlas. Una etiqueta nueva que maneje `SEO.jsx` lleva ese atributo.
+2. `src/db/seo.js` — `SITE_URL` y `routesMeta` (title, description, url y noindex de cada ruta). Lo leen `SEO.jsx` (meta dinámicos vía `react-helmet-async`) y el plugin de build (ver «Deploy»).
 
-Un cambio de dominio obliga a tocar `index.html`, `SEO.jsx`, `public/sitemap.xml`, `public/robots.txt` y `public/llms.txt`.
+Un cambio de dominio obliga a tocar `index.html`, `src/db/seo.js`, el script `seo:check` de `package.json`, `public/sitemap.xml`, `public/robots.txt` y `public/llms.txt`. La auditoría SEO del 20/12/2026 y sus pendientes están en `docs/seo/`.
 
 ### Formulario de contacto
 `ContactForm.jsx` postea a `https://formsubmit.co/ajax/{profile.email}` sin backend propio. Valida en cliente, mueve el foco al primer campo con error y bloquea el doble envío con `loading`. El test lo mockea con `global.fetch = vi.fn()`.
@@ -91,11 +92,11 @@ Un cambio de dominio obliga a tocar `index.html`, `SEO.jsx`, `public/sitemap.xml
 
 ## Deploy
 
-Netlify (`netlify.toml`): build `npm run build` → `dist`, Node 20, redirect SPA `/* → /index.html 200` y cache inmutable para `/assets/*`. Vite compila con `base: '/'` (rutas absolutas: con `'./'` el 404 de una URL anidada queda sin estilos).
+Netlify (`netlify.toml`): build `npm run build` → `dist`, Node 20 (también en `.nvmrc`) y cache inmutable para `/assets/*`. **No hay regla comodín `/* → /index.html`:** el plugin `html-por-ruta` de `vite.config.js` escribe `dist/me/index.html` (con el `<head>` de `/me`, que leen WhatsApp y los bots sin JS) y `dist/404.html` (`noindex`, que Netlify sirve con status 404). Una ruta nueva va en `routesMeta`, en el plugin y como regla 200 en `netlify.toml`. Vite compila con `base: '/'` (rutas absolutas: con `'./'` el 404 de una URL anidada queda sin estilos).
 
-Headers: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` y una **CSP aplicada** con orígenes externos explícitos (Google Fonts, `youtube-nocookie.com`, `formsubmit.co` y la API de Referencias). **Un origen externo nuevo (imagen, iframe, API, fuente) requiere sumarlo a la CSP**, si no el navegador lo bloquea. HSTS lo manda Netlify por defecto.
+Headers: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` y una **CSP aplicada** con orígenes externos explícitos (`youtube-nocookie.com`, `formsubmit.co` y la API de Referencias). **Un origen externo nuevo (imagen, iframe, API, fuente) requiere sumarlo a la CSP**, si no el navegador lo bloquea. HSTS lo manda Netlify por defecto.
 
-`public/` se copia tal cual (incluye `CV-cecilia.pdf`, `sitemap.xml`, `robots.txt`, `llms.txt`, `_redirects`). `package-lock.json` está versionado.
+`public/` se copia tal cual (incluye `CV-cecilia.pdf`, `sitemap.xml`, `robots.txt`, `llms.txt`). `package-lock.json` está versionado.
 
 **Riesgo residual conocido:** `npm audit` sigue marcando react-router (el arreglo sólo está en v7) y la cadena de Vitest 3 y Vite 5 (dev). Son advisories de SSR, open redirect con datos externos en `<Link>`/`navigate` y del dev server: no aplican al sitio publicado. Cerrarlas requiere migraciones mayores.
 
