@@ -168,38 +168,6 @@ const data = {
       imageUrl: "/images/projects/blessinmobiliaria_optimized.webp",
       liveUrl: "https://www.blessinmobiliaria.com",
     },
-    {
-      id: uuidv4(),
-      title: "Panel de Administración",
-      description:
-        "Panel de administración de Bless Inmobiliaria + backend propio",
-      imageUrl: "/images/projects/blessinmobiliaria-panel.webp",
-    },
-    {
-      id: uuidv4(),
-      title: "Fortín Tucumano Web",
-      description:
-        "Web para agrupación de hinchas velezanos en Tucumán con Claude Design y React Vite",
-      imageUrl: "/images/projects/fortin.webp",
-      liveUrl: "https://fortintucumano.netlify.app/",
-      repoUrl: "https://github.com/MCeciliaLuna/fortintucumano-frontend",
-    },
-    {
-      id: uuidv4(),
-      title: "Procrastinant APP",
-      description:
-        "WebApp checklist de gestión de tareas para cursado de Prompt Engineering",
-      imageUrl: "/images/projects/procrastinant-app_optimized.webp",
-      liveUrl: "https://procrastinant-app.vercel.app/",
-      repoUrl: "https://github.com/MCeciliaLuna/procrastinant-app",
-    },
-    {
-      id: uuidv4(),
-      title: "Phrases API",
-      description: "API de frases de autor temáticas desarrollada con Express",
-      imageUrl: "/images/projects/phrases-api.webp",
-      repoUrl: "https://github.com/MCeciliaLuna/phrases-API",
-    },
   ],
   certifications: [
     {
