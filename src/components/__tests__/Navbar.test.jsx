@@ -117,7 +117,7 @@ describe("Navbar: link de la sección activa", () => {
     }
   });
 
-  it("el menú numera las secciones, oculta Referencias sin datos y se cierra con Escape devolviendo el foco", async () => {
+  it("el menú numera las secciones con su número fijo, oculta Referencias sin datos y se cierra con Escape devolviendo el foco", async () => {
     renderPagina();
     await screen.findByText("Proyectos", { selector: "section" });
     const abrir = screen.getByRole("button", { name: "Abrir menú de navegación" });
@@ -129,7 +129,10 @@ describe("Navbar: link de la sección activa", () => {
     expect(menu).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Cerrar menú" })).toHaveFocus();
     expect(screen.getByRole("link", { name: "01 Inicio" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "09 Contacto" })).toBeInTheDocument();
+    // Sin Referencias se salta el 03: los números coinciden con las etiquetas de cada sección
+    expect(screen.getByRole("link", { name: "02 Empresas" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "04 Presentación" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "10 Contacto" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Referencias/ })).not.toBeInTheDocument();
     expect(document.querySelector("main")).not.toBeNull();
 

@@ -247,7 +247,7 @@ const Navbar = () => {
             <Icon d={ICON_CLOSE} />
           </button>
           <nav aria-label="Secciones">
-            {links.map((link, index) => (
+            {links.map((link) => (
               <a
                 key={link.id}
                 className="nav-mi"
@@ -255,7 +255,7 @@ const Navbar = () => {
                 aria-current={activeSection === link.id ? "true" : undefined}
                 onClick={go(link.id)}
               >
-                <small>{String(index + 1).padStart(2, "0")}</small>
+                <small>{String(NAV_LINKS.indexOf(link) + 1).padStart(2, "0")}</small>
                 <span>{link.label}</span>
               </a>
             ))}

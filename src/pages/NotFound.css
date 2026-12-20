@@ -6,24 +6,92 @@
   background: var(--can);
 }
 
+/* Mismo estilo que el botón primario del sitio (.hero-btn): base celeste y relleno líquido */
 .back-home-button {
-  background-color: var(--acc) !important;
-  border: none !important;
-  border-radius: 50px !important;
-  height: 50px !important;
-  font-size: 1.1rem !important;
-  font-family: var(--font-body) !important;
-  font-weight: 600 !important;
-  padding: 0 2.5rem !important;
-  color: var(--can) !important;
-  box-shadow: 0 6px 18px rgba(var(--acc-rgb), 0.2);
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden !important;
+  min-height: 48px;
+  height: auto !important;
+  padding: 0 28px !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 999px !important;
+  background: var(--cta) !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  font-family: var(--font-display) !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  transition: color 0.5s var(--ease-liquid), transform 0.15s !important;
 }
 
-.back-home-button:hover {
-  background-color: var(--ink) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(var(--ink-rgb), 0.3) !important;
+.back-home-button > span {
+  position: relative;
+  z-index: 1;
+}
+
+.back-home-button::before,
+.back-home-button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 100%;
+  width: 160%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, 0);
+  transition: transform 0.7s var(--ease-liquid);
+}
+
+.back-home-button::before {
+  background: var(--acc);
+}
+
+.back-home-button::after {
+  background: var(--ink);
+  transition-delay: 0.08s;
+}
+
+.back-home-button:hover::before,
+.back-home-button:hover::after,
+.back-home-button:active::before,
+.back-home-button:active::after,
+.back-home-button:focus-visible::before,
+.back-home-button:focus-visible::after,
+a:focus-visible > .back-home-button::before,
+a:focus-visible > .back-home-button::after {
+  transform: translate(-50%, -61%);
+}
+
+.back-home-button:hover,
+.back-home-button:active,
+.back-home-button:focus-visible,
+a:focus-visible > .back-home-button {
+  color: var(--cta) !important;
+}
+
+.back-home-button:active {
+  transform: scale(0.97);
+}
+
+.back-home-button:focus-visible,
+.not-found-page a:focus-visible {
+  outline: 3px solid var(--ink) !important;
+  outline-offset: 3px;
+}
+
+.not-found-page a:focus-visible {
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-home-button,
+  .back-home-button::before,
+  .back-home-button::after {
+    transition: none !important;
+  }
 }
 
 /* Ant Design overrides for NotFound */

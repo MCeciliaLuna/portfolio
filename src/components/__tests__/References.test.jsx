@@ -158,7 +158,8 @@ describe("Navbar con referencias", () => {
     fireEvent.click(screen.getByRole("button", { name: "Abrir menú de navegación" }));
 
     await waitFor(() => expect(global.fetch).toHaveBeenCalled());
-    expect(screen.getByRole("link", { name: "03 Presentación" })).toBeInTheDocument();
+    // El número es fijo: sin Referencias se salta el 03
+    expect(screen.getByRole("link", { name: "04 Presentación" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Referencias/ })).not.toBeInTheDocument();
   });
 });

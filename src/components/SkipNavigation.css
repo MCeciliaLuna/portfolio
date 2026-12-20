@@ -4,9 +4,9 @@
   z-index: 999;
   padding: 1em;
   background-color: var(--ink);
-  color: white;
+  color: var(--can);
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: 4px;
   font-weight: 600;
 }
 
