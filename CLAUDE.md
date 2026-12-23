@@ -22,10 +22,10 @@ npm run lint             # ESLint 9 flat config, --max-warnings 0 (el pre-push l
 npm run seo:check        # Tras el build: title, canonical, og:*, noindex y sitemap de dist/ (sale con 1 si hay un P0)
 ```
 
-## Estado conocido (20/12/2026)
+## Estado conocido (23/12/2026)
 
 - `npm run lint`: 0 errores y 0 warnings.
-- `npx vitest run`: 22 archivos, 140 tests en verde, sin warnings de React. En la salida sólo aparece el `console.error` esperado del caso de fetch rechazado de `ContactForm`.
+- `npx vitest run`: 23 archivos, 147 tests en verde, sin warnings de React. En la salida sólo aparece el `console.error` esperado del caso de fetch rechazado de `ContactForm`.
 - `npm run build`: el chunk más pesado es `antd` con 302,67 kB (99,19 kB gzip). Hoy antd solo se usa para `ConfigProvider` (`App.jsx`) y `Result`/`Button` (`NotFound.jsx`, `ErrorBoundary.jsx`).
 - Claves de `eslint.config.js`:
   - Preset `reactHooks.configs.flat["recommended-latest"]` (el de la raíz de `configs` es estilo eslintrc y ESLint 9 lo rechaza). Incluye reglas del React Compiler como `react-hooks/refs`: no leas ni escribas `ref.current` durante el render.
@@ -45,6 +45,7 @@ Todo cuelga de `ErrorBoundary` (fuera del `ConfigProvider`: sus colores van por 
 
 ### Contenido dirigido por datos (`src/db/`)
 - `data.js` — export default con `profile` (`linkedin`, `github`, `email`), `presentation`, `howWeWork`, `stack`, `interview`, `hero`, `contact`, `projects`, `certifications` y `companies`. Los ítems de listas usan `uuidv4()` como `id`. `profile.email` es a la vez el destinatario del formulario de contacto.
+  - Cada proyecto lleva `tags` (stack), `description` (de qué se trata) y `highlight` (lo más valioso), de hasta 90 caracteres cada texto para que entren en la tarjeta. `imageUrl` y `videoUrl` salen de `scripts/grabar-proyectos.mjs`.
 - `me.json` — `name`, `socialLabel`, `closing`, `socialMedia` y `websites`, que consume `/me`.
 
 **No hardcodees contenido en los componentes**: agregá o editá el objeto en `src/db/` y el componente lo renderiza. Ningún componente usa `dangerouslySetInnerHTML`: los textos de `data.js` son planos.
@@ -69,6 +70,9 @@ El hook se invoca una vez por página y observa **todo el DOM** vía `Intersecti
 ```
 
 Los estilos base viven en `index.css` (`[data-reveal]` / `.revealed`), con su bloque `prefers-reduced-motion`. No hace falta ningún hook ni wrapper por componente.
+
+### Muestra animada de proyectos (`src/components/ProjectPreview.jsx`)
+Un MP4 de hasta 5 s sobre la imagen fija. Se reproduce una sola vez, sin loop, cuando la tarjeta es la central y está a la vista; con `prefers-reduced-motion`, sin `videoUrl` o si el navegador lo bloquea, queda la imagen. Va con `preload="none"`: no se descarga hasta que le toca. `scripts/grabar-proyectos.mjs` graba los videos con el Chrome instalado y bloquea todo pedido que no sea de lectura: **no lo uses para iniciar sesión ni enviar formularios.** El portal de SIGMMA va sin link porque es el ingreso de pasajeros de una agencia cliente.
 
 ### Estilos: tokens CSS + CSS por componente
 - `src/index.css` define **todos** los tokens en `:root` (design system v1.0): `--ink`, `--acc`, `--s2`, `--s1`, `--cta`, `--can`, cada uno con su variante `--*-rgb` para `rgba(var(--x-rgb), .16)`; fuentes `--font-display` (Ranchers) y `--font-body` (National Park), alojadas en `src/assets/fonts/` (subset latino, `@font-face` en `index.css` y `preload` en `index.html`); curvas `--ease-*`.

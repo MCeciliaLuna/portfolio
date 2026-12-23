@@ -131,14 +131,24 @@ Edita `src/db/data.js` y agrega un objeto al array `projects` utilizando `uuidv4
 ```javascript
 {
   id: uuidv4(),
-  "title": "Nombre del Proyecto",
-  "description": "Descripción breve del proyecto",
-  "imageUrl": "/images/projects/proyecto_optimized.webp",
-  "liveUrl": "https://proyecto.com",
-  "repoUrl": "https://github.com/usuario/repo",
-  "youtubeUrl": "https://youtube.com/..." // Opcional
+  title: "Nombre del Proyecto",
+  featured: true, // Opcional: los destacados van primero
+  tags: "React · Vite", // Stack
+  description: "De qué se trata, hasta 90 caracteres.",
+  highlight: "Lo más valioso para contar, hasta 90 caracteres.",
+  imageUrl: "/images/projects/proyecto.webp", // Imagen fija
+  videoUrl: "/videos/projects/proyecto.mp4", // Opcional: muestra animada de hasta 5 s
+  liveUrl: "https://proyecto.com", // El botón usa liveUrl, figmaUrl o repoUrl, en ese orden. Sin ninguno, no hay botón
 }
 ```
+
+La imagen fija y el video se graban juntos. Agregá el recorrido de la página en `PROYECTOS`, dentro de [grabar-proyectos.mjs](scripts/grabar-proyectos.mjs), y corré:
+
+```bash
+node scripts/grabar-proyectos.mjs proyecto
+```
+
+Necesita Google Chrome y ImageMagick. Solo abre páginas públicas y bloquea el envío de formularios.
 
 ### Agregar una Certificación
 

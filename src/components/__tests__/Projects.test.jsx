@@ -46,6 +46,18 @@ describe("Projects", () => {
     });
   });
 
+  it("cada tarjeta cuenta el stack, de qué se trata y lo más valioso", () => {
+    const { container } = render(<Projects />);
+
+    ordered.forEach((project, index) => {
+      fireEvent.click(screen.getByRole("button", { name: `Proyecto ${index + 1}` }));
+      const card = within(centerCard(container));
+      [project.tags, project.description, project.highlight].filter(Boolean).forEach((texto) => {
+        expect(card.getByText(texto)).toBeInTheDocument();
+      });
+    });
+  });
+
   it("«Ver más proyectos» es un botón que avanza de a tres", () => {
     render(<Projects />);
     const actual = () =>

@@ -1,0 +1,36 @@
+/* Muestra a sangre: tapa el padding de arriba y de los costados de la tarjeta, en proporción 1200×625 */
+.proj-preview {
+  position: relative;
+  flex: none;
+  width: calc(100% + 2 * var(--pc-cp));
+  max-width: none; /* index.css limita todo a 100 % */
+  aspect-ratio: 1200 / 625;
+  margin: calc(var(--pc-cp) * -1) calc(var(--pc-cp) * -1) 0;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 22px 22px 0 0;
+  background: var(--s2);
+}
+
+.pc-c .proj-preview {
+  background: var(--cta);
+}
+
+.proj-preview img,
+.proj-preview video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* El video tapa la imagen fija solo mientras le toca */
+.proj-preview video {
+  visibility: hidden;
+}
+
+.proj-preview .is-playing {
+  visibility: visible;
+}

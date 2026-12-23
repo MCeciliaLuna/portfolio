@@ -1,22 +1,4 @@
 /* Contenido de cada tarjeta de Proyectos; la sección fija y las tarjetas están en PinnedCarousel.css */
-/* Captura a sangre: tapa el padding de arriba y de los costados, con la proporción de las capturas (1200×625) */
-.proj-card-img {
-  flex: none;
-  width: calc(100% + 2 * var(--pc-cp));
-  max-width: none;
-  aspect-ratio: 1200 / 625;
-  height: auto;
-  margin: calc(var(--pc-cp) * -1) calc(var(--pc-cp) * -1) 0;
-  object-fit: cover;
-  border-bottom: 2px solid var(--ink);
-  border-radius: 22px 22px 0 0;
-  background: var(--s2);
-}
-
-.pc-c .proj-card-img {
-  background: var(--cta);
-}
-
 .proj-card-tags {
   font-family: var(--font-body);
   font-size: 14px;
@@ -26,11 +8,20 @@
   text-transform: uppercase;
 }
 
+/* Título y botón en la misma fila: libera alto para el texto */
+.proj-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .proj-card-title {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 24px;
   line-height: 1.1;
+  text-wrap: balance;
 }
 
 @media (min-width: 768px) {
@@ -42,17 +33,28 @@
 .proj-card-text {
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.4;
+}
+
+/* Lo más valioso del proyecto: se destaca por la letra y el color, sin adornos */
+.proj-card-highlight {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+
+.pc-c .proj-card-highlight {
+  color: var(--cta);
 }
 
 .proj-card-link {
   display: grid;
   place-items: center;
   flex: none;
-  align-self: flex-start;
   width: 48px;
   height: 48px;
-  margin-top: auto;
   border-radius: 50%;
   background: var(--ink);
   color: var(--cta);
