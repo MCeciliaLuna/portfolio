@@ -32,6 +32,11 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
+  pointer-events: none; /* pasa por encima de las cartas: no les quita el clic */
+}
+
+.cert-head > div {
+  flex-shrink: 0; /* el título no se parte para hacerles lugar a las aptitudes */
 }
 
 .cert-label {
@@ -49,6 +54,30 @@
   font-weight: 400;
   font-size: clamp(2.5rem, 2.221rem + 1.143vw, 3.25rem); /* 40 px a 390 y 52 px a 1440 */
   line-height: 0.95;
+}
+
+/* Aptitudes: texto corrido separado con barras, como los grupos de Stack */
+.cert-skills,
+.cert-modal-skills {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.35em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cert-skills {
+  max-width: 580px;
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);
+}
+
+.cert-skills li:not(:last-child)::after,
+.cert-modal-skills li:not(:last-child)::after {
+  content: " /";
 }
 
 /* Escenario 3D: el centro de la pantalla es el origen de todas las cartas */
@@ -302,11 +331,32 @@
 
 .cert-modal-img {
   max-width: min(1100px, 100%);
-  max-height: calc(100vh - 160px);
+  max-height: calc(100vh - 264px); /* deja lugar al detalle y a «Cerrar» */
   width: auto;
   height: auto;
   border-radius: 16px;
   background: var(--can);
+}
+
+.cert-modal-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 800px;
+}
+
+.cert-modal-detail {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--cta);
+}
+
+.cert-modal-skills {
+  justify-content: center;
+  font-size: 18px;
 }
 
 .cert-modal-close {
@@ -353,7 +403,56 @@
    así que el título se apaga entre el 10 % y el 2 % del recorrido antes de que llegue (--title-out) */
 @media (max-width: 639px) {
   .cert-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
     opacity: clamp(0, calc((var(--title-out, 0.12) - 0.02 - var(--p, 0)) * 12.5), 1);
+  }
+}
+
+/* Pantallas bajas: las cartas empiezan más arriba, así que las aptitudes suben a la línea del rótulo */
+@media (max-height: 800px) and (min-width: 640px) {
+  .cert-head {
+    align-items: flex-start;
+  }
+}
+
+/* Celular apaisado: las cartas llegan hasta el título y no queda lugar para las aptitudes */
+@media (max-height: 500px) and (min-width: 640px) {
+  .cert-skills {
+    display: none;
+  }
+}
+
+/* Celular apaisado: el detalle va al lado de la imagen, que si no quedaría diminuta */
+@media (max-height: 500px) and (orientation: landscape) {
+  .cert-modal-body {
+    display: grid;
+    grid-template-columns: auto minmax(200px, 1fr);
+    column-gap: 32px;
+  }
+
+  .cert-modal-img {
+    grid-row: 1 / 3;
+    max-height: calc(100vh - 48px);
+  }
+
+  .cert-modal-info {
+    align-self: end;
+    align-items: flex-start;
+  }
+
+  .cert-modal-detail {
+    text-align: left;
+  }
+
+  .cert-modal-skills {
+    justify-content: flex-start;
+  }
+
+  .cert-modal-close {
+    align-self: start;
+    justify-self: start;
   }
 }
 

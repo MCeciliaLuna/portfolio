@@ -206,26 +206,42 @@ const data = {
         "https://www.figma.com/proto/PIE5e4ga4ndZ4NrSnD9VOz/Pantallas-Finales?page-id=0%3A1&node-id=9-1100&p=f&viewport=261%2C173%2C0.28&t=VLgMJdHNW4zjYtsD-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=9%3A1115",
     },
   ],
+  // Aptitudes principales que se ven junto al título de Certificaciones
+  certificationSkills: [
+    "Desarrollo full stack",
+    "JavaScript y React",
+    "Diseño UX/UI",
+    "IA aplicada al desarrollo",
+    "Producto digital",
+    "Gestión ágil",
+  ],
+  // "detail" (horas y nota, o período) es opcional: sin él, el detalle muestra sólo las aptitudes.
+  // Las imágenes van con el DNI, el QR y el código tapados: el validador de la UTN muestra el DNI.
   certifications: [
     {
       id: uuidv4(),
       title: "Diplomatura en Product Management (Certificado de Participación)",
       institution: "Centro de E-Learning UTN-BA",
       year: "2026",
-      imageUrl: "/images/certificates/product-management-certificado.jpg",
+      detail: "90 h",
+      skills: ["Descubrimiento de producto", "Estrategia de producto", "Entrega de producto"],
+      imageUrl: "/images/certificates/product-management-certificado.webp",
     },
     {
       id: uuidv4(),
       title: "Especialización en Claude Code",
       institution: "Rolling Code School",
       year: "2026",
+      skills: ["Desarrollo asistido por IA", "Automatización de tareas", "Revisión de código con IA"],
       imageUrl: "/images/certificates/claude-code-certificado.webp",
     },
     {
       id: uuidv4(),
-      title: "Curso de Prompt Engineering",
+      title: "Prompt Engineering para desarrolladores FrontEnd",
       institution: "Centro de E-Learning UTN-BA",
       year: "2026",
+      detail: "82 h · Excelente",
+      skills: ["Integración de IA en proyectos web", "Prompts para desarrollo", "Automatización de pruebas con IA"],
       imageUrl: "/images/certificates/prompt-engineering.webp",
     },
     {
@@ -233,6 +249,8 @@ const data = {
       title: "Diplomatura en Desarrollo Web UX/UI",
       institution: "Centro de E-Learning UTN-BA",
       year: "2025",
+      detail: "105 h · Sobresaliente",
+      skills: ["Investigación de usuarios", "Wireframes y prototipos", "Diseño de interfaces en Figma"],
       imageUrl: "/images/certificates/ux-ui-certificado.webp",
     },
     {
@@ -240,13 +258,16 @@ const data = {
       title: "Diplomatura Universitaria en Agile Management",
       institution: "Agencia I + UTN Tucumán",
       year: "2024",
+      detail: "130 h",
+      skills: ["Gestión ágil de proyectos", "Management 3.0", "Coordinación de equipos"],
       imageUrl: "/images/certificates/agile-managment-certificado.webp",
     },
     {
       id: uuidv4(),
-      title: "JS y React Avanzado",
+      title: "JavaScript y React - Nivel Avanzado",
       institution: "Global Learning Digital Empowerment",
       year: "2023",
+      skills: ["JavaScript avanzado", "Componentes en React", "Consumo de APIs"],
       imageUrl: "/images/certificates/global-learning-certificado.webp",
     },
     {
@@ -254,6 +275,8 @@ const data = {
       title: "Full Stack Web Developer",
       institution: "Rolling Code School",
       year: "2022",
+      detail: "Febrero a octubre de 2022",
+      skills: ["Front-end con React", "APIs con Node.js y Express", "Bases de datos con MongoDB"],
       imageUrl: "/images/certificates/Certificado.webp",
     },
   ],

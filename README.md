@@ -160,9 +160,13 @@ Edita `src/db/data.js` y agrega un objeto al array `certifications`:
   "title": "Nombre del Curso",
   "institution": "Instituto",
   "year": "2026",
+  "detail": "82 h · Excelente", // Opcional: horas y nota, o período
+  "skills": ["Aptitud 1", "Aptitud 2", "Aptitud 3"], // Se ven al abrir el certificado
   "imageUrl": "/images/certificates/certificado.webp"
 }
 ```
+
+Las aptitudes que se ven junto al título de la sección están en `certificationSkills`. **Antes de subir la imagen, tapá el DNI, el QR y el código de validación:** el validador de la UTN muestra el DNI completo.
 
 ### Agregar una herramienta al Stack
 

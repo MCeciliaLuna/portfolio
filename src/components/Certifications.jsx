@@ -75,7 +75,7 @@ const Strip = ({ cert, index, side, k }) => {
 };
 
 const Certifications = () => {
-  const { certifications } = data;
+  const { certifications, certificationSkills } = data;
   const [selected, setSelected] = useState(null);
   const dialogRef = useRef(null);
   const sectionRef = useRef(null);
@@ -187,6 +187,11 @@ const Certifications = () => {
               Modo<br />aprendizaje on.
             </h2>
           </div>
+          <ul className="cert-skills" aria-label="Aptitudes principales" data-reveal="up" data-delay="160">
+            {certificationSkills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
         </div>
 
         {/* Las cartas son decorativas para el lector de pantalla: abajo hay un botón por certificado */}
@@ -226,6 +231,7 @@ const Certifications = () => {
         ref={dialogRef}
         className="cert-modal"
         aria-label={current ? `Certificado: ${current.title}, ${current.institution}, ${current.year}` : "Certificado"}
+        aria-describedby={current ? "cert-modal-info" : undefined}
         onClose={() => setSelected(null)}
         onClick={(e) => {
           // Un clic sobre el fondo (el propio <dialog>, no su contenido) cierra el panel
@@ -241,6 +247,14 @@ const Certifications = () => {
               src={current.imageUrl}
               alt={`Certificado: ${current.title}, ${current.institution}, ${current.year}`}
             />
+            <div id="cert-modal-info" className="cert-modal-info">
+              {current.detail && <p className="cert-modal-detail">{current.detail}</p>}
+              <ul className="cert-modal-skills" aria-label="Aptitudes">
+                {current.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </div>
             <button type="button" className="cert-modal-close" onClick={() => setSelected(null)}>
               Cerrar
             </button>

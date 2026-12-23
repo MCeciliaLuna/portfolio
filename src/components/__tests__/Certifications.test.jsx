@@ -106,6 +106,28 @@ describe("Certifications", () => {
     expect(dialogo).not.toHaveAttribute("open");
   });
 
+  it("muestra las aptitudes principales junto al título", () => {
+    render(<Certifications />);
+
+    const lista = screen.getByRole("list", { name: "Aptitudes principales" });
+    expect(within(lista).getAllByRole("listitem").map((li) => li.textContent)).toEqual(data.certificationSkills);
+  });
+
+  it("cada certificado abierto muestra sus aptitudes y, si tiene, sus horas y nota", () => {
+    const { container } = render(<Certifications />);
+    const dialogo = container.querySelector("dialog");
+
+    data.certifications.forEach((cert, i) => {
+      fireEvent.click(screen.getAllByRole("button", { name: /^Ver certificado:/, hidden: true })[i]);
+
+      const aptitudes = within(dialogo).getAllByRole("listitem").map((li) => li.textContent);
+      expect(aptitudes).toEqual(cert.skills);
+      expect(aptitudes.length).toBeGreaterThan(0);
+      expect(dialogo.querySelector(".cert-modal-detail")?.textContent).toBe(cert.detail);
+      expect(dialogo).toHaveAccessibleDescription(expect.stringContaining(cert.skills[0]));
+    });
+  });
+
   it("un clic sobre una carta también abre su certificado", () => {
     const { container } = render(<Certifications />);
 
