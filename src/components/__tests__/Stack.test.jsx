@@ -44,22 +44,24 @@ describe("Stack", () => {
   it("para el lector de pantalla ofrece una lista por grupos con todas las herramientas", () => {
     render(<Stack />);
 
-    const grupos = document.querySelectorAll(".stack-group");
-    expect(grupos).toHaveLength(4);
-    expect(within(grupos[0]).getByText("Diseño")).toBeInTheDocument();
-    expect(grupos[3]).toHaveTextContent("Claude Code");
-    const total = [...grupos].reduce((n, g) => n + g.querySelector("dd").textContent.split(" / ").length, 0);
-    expect(total).toBe(data.stack.tools.length);
+    // Un grupo repetido en la lista querría decir que sus herramientas no están seguidas en data.js
+    const esperados = [...new Set(data.stack.tools.map((tool) => tool.group))];
+    const grupos = [...document.querySelectorAll(".stack-group")];
+    expect(grupos.map((g) => g.querySelector("dt").textContent)).toEqual(esperados);
+    grupos.forEach((grupo, i) => {
+      const nombres = data.stack.tools.filter((tool) => tool.group === esperados[i]).map((tool) => tool.name);
+      expect(within(grupo).getByText(nombres.join(" / "))).toBeInTheDocument();
+    });
   });
 
   it("el centro arranca en la primera herramienta y no gira hasta entrar en pantalla", () => {
     const { container } = render(<Stack />);
 
-    expect(centro(container)).toBe("UX/UI");
+    expect(centro(container)).toBe(data.stack.tools[0].name);
     act(() => {
       vi.advanceTimersByTime(5000);
     });
-    expect(centro(container)).toBe("UX/UI");
+    expect(centro(container)).toBe(data.stack.tools[0].name);
     expect(container.querySelector(".stack-orb-w")).not.toHaveClass("stack-in");
   });
 
@@ -124,7 +126,7 @@ describe("Stack", () => {
       vi.advanceTimersByTime(6000);
     });
 
-    expect(centro(container)).toBe("UX/UI");
+    expect(centro(container)).toBe(data.stack.tools[0].name);
   });
 
   it("cada herramienta tiene un logo registrado o un trazo genérico (un nombre mal escrito no se vería)", () => {

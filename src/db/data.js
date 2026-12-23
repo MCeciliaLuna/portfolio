@@ -53,8 +53,8 @@ const data = {
     intro:
       "Elijo herramientas que hacen que tu web cargue rápido y sea fácil de mantener.",
     // Cada herramienta lleva su logo: "brand" es el nombre en src/utils/stackIcons.js; las que no
-    // tienen logo (conceptos, o GoHighLevel, que no publica uno en vector) llevan el trazo de un
-    // ícono genérico en "icon" (atributo d de un <path> en viewBox 24×24)
+    // tienen logo (conceptos) llevan el trazo de un ícono genérico en "icon" (atributo d de un
+    // <path> en viewBox 24×24). Las de un mismo grupo van seguidas.
     tools: [
       { group: "Diseño", name: "UX/UI", icon: "M4 4h16v16H4zM4 9h16M9 9v11" },
       {
@@ -64,12 +64,19 @@ const data = {
       },
       { group: "Front-end", name: "React", brand: "SiReact" },
       { group: "Front-end", name: "Next.js", brand: "SiNextdotjs" },
+      { group: "Front-end", name: "TypeScript", brand: "SiTypescript" },
       { group: "Front-end", name: "Vite", brand: "SiVite" },
       { group: "Front-end", name: "Tailwind", brand: "SiTailwindcss" },
+      { group: "Front-end", name: "Material UI", brand: "SiMui" },
+      { group: "Front-end", name: "Framer Motion", brand: "SiFramer" },
       { group: "Back-end", name: "Node.js", brand: "SiNodedotjs" },
       { group: "Back-end", name: "Express", brand: "SiExpress" },
       { group: "Back-end", name: "MongoDB", brand: "SiMongodb" },
-      { group: "Back-end", name: "Git", brand: "SiGit" },
+      { group: "Calidad y entrega", name: "Git", brand: "SiGit" },
+      { group: "Calidad y entrega", name: "Vitest", brand: "SiVitest" },
+      { group: "Calidad y entrega", name: "Playwright", brand: "SiPlaywright" },
+      { group: "Calidad y entrega", name: "GitHub Actions", brand: "SiGithubactions" },
+      { group: "Calidad y entrega", name: "Docker", brand: "SiDocker" },
       {
         group: "Producto e IA",
         name: "Product Management",
@@ -82,11 +89,6 @@ const data = {
       },
       { group: "Producto e IA", name: "Claude Code", brand: "SiClaudecode" },
       { group: "Producto e IA", name: "Antigravity", brand: "SiAntigravity" },
-      {
-        group: "Producto e IA",
-        name: "GoHighLevel",
-        icon: "M4 5h16l-6 8v6l-4-2v-4z",
-      },
     ],
   },
   interview: {

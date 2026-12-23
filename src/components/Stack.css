@@ -58,7 +58,9 @@
 
 .stack-orb {
   --ob-w: min(700px, 100cqw);
-  --ob-r: calc(var(--ob-w) * 0.4143); /* 290/700 del wireframe */
+  /* 290 px como en el wireframe; si no entra, lo más grande que deja lugar al ícono resaltado */
+  --ob-m: 28px;
+  --ob-r: min(290px, calc(var(--ob-w) / 2 - var(--ob-m)));
   position: relative;
   width: var(--ob-w);
   height: var(--ob-w);
@@ -236,6 +238,10 @@
 }
 
 @media (min-width: 768px) {
+  .stack-orb {
+    --ob-m: 40px;
+  }
+
   .stack-orb-i {
     width: 56px;
     height: 56px;
@@ -247,8 +253,8 @@
   }
 }
 
-/* Debajo de 1024 px la columna del título pasa arriba y deja de ser fija */
-@media (max-width: 1023px) {
+/* Debajo de 1280 px la rueda no entra al lado del título: pasa arriba y deja de ser fijo */
+@media (max-width: 1279px) {
   .stack-section {
     padding: 120px 48px;
   }
@@ -275,6 +281,24 @@
 
   .stack-title {
     margin-top: 4px;
+  }
+
+  /* La rueda ocupa todo el ancho de la pantalla para que los íconos no se toquen */
+  .stack-orb-w {
+    max-width: none; /* index.css limita todo a 100 % */
+    margin: 0 -24px;
+  }
+}
+
+@media (max-width: 359px) {
+  .stack-orb {
+    --ob-m: 26px;
+  }
+
+  .stack-orb-i {
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
   }
 }
 
