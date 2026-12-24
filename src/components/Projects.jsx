@@ -57,7 +57,6 @@ const Projects = () => {
           )}
         </div>
         <p className="proj-card-text">{project.description}</p>
-        {project.highlight && <p className="proj-card-highlight">{project.highlight}</p>}
       </article>
     );
   };

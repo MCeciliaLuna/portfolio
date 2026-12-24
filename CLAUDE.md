@@ -45,7 +45,7 @@ Todo cuelga de `ErrorBoundary` (fuera del `ConfigProvider`: sus colores van por 
 
 ### Contenido dirigido por datos (`src/db/`)
 - `data.js` — export default con `profile` (`linkedin`, `github`, `email`), `presentation`, `howWeWork`, `stack`, `interview`, `hero`, `contact`, `projects`, `certifications` y `companies`. Los ítems de listas usan `uuidv4()` como `id`. `profile.email` es a la vez el destinatario del formulario de contacto.
-  - Cada proyecto lleva `tags` (stack), `description` (de qué se trata) y `highlight` (lo más valioso), de hasta 90 caracteres cada texto para que entren en la tarjeta. `imageUrl` y `videoUrl` salen de `scripts/grabar-proyectos.mjs`.
+  - Cada proyecto lleva `tags` (stack) y `description` (de qué se trata, hasta 90 caracteres para que entre en la tarjeta). `imageUrl` y `videoUrl` salen de `scripts/grabar-proyectos.mjs`.
 - `me.json` — `name`, `socialLabel`, `closing`, `socialMedia` y `websites`, que consume `/me`.
 
 **No hardcodees contenido en los componentes**: agregá o editá el objeto en `src/db/` y el componente lo renderiza. Ningún componente usa `dangerouslySetInnerHTML`: los textos de `data.js` son planos.

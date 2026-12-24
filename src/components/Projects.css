@@ -36,19 +36,6 @@
   line-height: 1.4;
 }
 
-/* Lo más valioso del proyecto: se destaca por la letra y el color, sin adornos */
-.proj-card-highlight {
-  margin-top: auto;
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.15;
-  text-wrap: pretty;
-}
-
-.pc-c .proj-card-highlight {
-  color: var(--cta);
-}
-
 .proj-card-link {
   display: grid;
   place-items: center;

@@ -46,13 +46,13 @@ describe("Projects", () => {
     });
   });
 
-  it("cada tarjeta cuenta el stack, de qué se trata y lo más valioso", () => {
+  it("cada tarjeta cuenta el stack y de qué se trata", () => {
     const { container } = render(<Projects />);
 
     ordered.forEach((project, index) => {
       fireEvent.click(screen.getByRole("button", { name: `Proyecto ${index + 1}` }));
       const card = within(centerCard(container));
-      [project.tags, project.description, project.highlight].filter(Boolean).forEach((texto) => {
+      [project.tags, project.description].filter(Boolean).forEach((texto) => {
         expect(card.getByText(texto)).toBeInTheDocument();
       });
     });

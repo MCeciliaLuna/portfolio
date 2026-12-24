@@ -117,7 +117,7 @@ const data = {
     legalRest: "Diseño y desarrollo web · Tucumán, Argentina",
     privacyNote: "Tu mensaje me llega por mail a través de FormSubmit (formsubmit.co). Uso tus datos solo para responderte.",
   },
-  // tags: stack; description: de qué se trata; highlight: lo más valioso (hasta 90 caracteres cada texto).
+  // tags: stack; description: de qué se trata (hasta 90 caracteres).
   // imageUrl y videoUrl salen de scripts/grabar-proyectos.mjs
   projects: [
     {
@@ -126,7 +126,6 @@ const data = {
       featured: true,
       tags: "Next.js · React · CSS Modules",
       description: "Web comercial de SIGMMA.net, el ERP para agencias de viajes y turismo.",
-      highlight: "Revisa sola precios y módulos: si un dato no cierra, no se publica.",
       imageUrl: "/images/projects/sigmma.webp",
       videoUrl: "/videos/projects/sigmma.mp4",
       liveUrl: "https://web.sigmma.net/",
@@ -137,7 +136,6 @@ const data = {
       featured: true,
       tags: "Next.js · React · TypeScript · MUI",
       description: "Portal donde los pasajeros de cada agencia entran a ver sus viajes.",
-      highlight: "Un mismo portal para muchas agencias, cada una con su marca. Hecho en equipo.",
       imageUrl: "/images/projects/portal.webp",
       videoUrl: "/videos/projects/portal.mp4",
       // Sin link: es el ingreso de pasajeros de una agencia cliente
@@ -148,7 +146,6 @@ const data = {
       featured: true,
       tags: "React · Vite · Framer Motion",
       description: "Web de una ONG tucumana que promueve valores, educación, salud e inclusión.",
-      highlight: "Pensada para que la encuentren en buscadores y se pueda usar solo con teclado.",
       imageUrl: "/images/projects/fundacion.webp",
       videoUrl: "/videos/projects/fundacion.mp4",
       liveUrl: "https://valoresparamiciudadtuc.org/",
@@ -159,7 +156,6 @@ const data = {
       featured: true,
       tags: "React · Node.js · Express · MongoDB",
       description: "Web pública con catálogo, panel interno para cargar propiedades y API propia.",
-      highlight: "El sistema completo, de punta a punta: frontend, backend y panel con permisos.",
       imageUrl: "/images/projects/bless.webp",
       videoUrl: "/videos/projects/bless.mp4",
       liveUrl: "https://www.blessinmobiliaria.com",
@@ -169,7 +165,6 @@ const data = {
       title: "Iglesia de Cristo Tucumán Web",
       tags: "React · TypeScript · Tailwind CSS",
       description: "Web institucional: quiénes son, en qué creen y cómo contactarlos.",
-      highlight: "Reescrita desde cero en su versión 2, con foco en accesibilidad.",
       imageUrl: "/images/projects/iglesia.webp",
       videoUrl: "/videos/projects/iglesia.mp4",
       liveUrl: "https://iglesiadecristotuc.org/",
@@ -179,7 +174,6 @@ const data = {
       title: "Web informativa para asesor de ventas",
       tags: "React · TypeScript · Tailwind CSS",
       description: "Página de un asesor de servicios sociales que lleva cada consulta a su WhatsApp.",
-      highlight: "Un dato sin validar nunca se publica: se oculta o dice «Consultar».",
       imageUrl: "/images/projects/asesor.webp",
       videoUrl: "/videos/projects/asesor.mp4",
       liveUrl: "https://santiagoposse-rcmora.vercel.app/",
@@ -189,7 +183,6 @@ const data = {
       title: "Fortín Tucumano Web",
       tags: "React · Vite · CSS",
       description: "Web de la peña de hinchas de Vélez en Tucumán.",
-      highlight: "Se recorre en horizontal, con scroll y parallax programados a medida.",
       imageUrl: "/images/projects/fortin.webp",
       videoUrl: "/videos/projects/fortin.mp4",
       liveUrl: "https://fortintucumano.netlify.app/",
@@ -199,7 +192,6 @@ const data = {
       title: "Plan Go APP",
       tags: "Figma · UX/UI",
       description: "Diseño de una app para descubrir eventos y sumarlos a tu agenda.",
-      highlight: "Recomienda planes según tus gustos, tu presupuesto y con quién salís.",
       imageUrl: "/images/projects/plango.webp",
       videoUrl: "/videos/projects/plango.mp4",
       figmaUrl:

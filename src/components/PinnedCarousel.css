@@ -20,9 +20,9 @@
 
 /* Proyectos: más alto para la captura a sangre de las tarjetas */
 .pc-proj {
-  --pc-ch: 472px;
+  --pc-ch: 412px;
   --pc-cp: 24px;
-  --pc-stage-h: 532px;
+  --pc-stage-h: 472px;
   background: var(--s1);
 }
 
@@ -287,9 +287,9 @@
 
   /* Proyectos: 10 números en dos filas, así que el escenario se achica para que «Ver más» entre en 844 px */
   .pc-proj {
-    --pc-ch: 480px;
+    --pc-ch: 388px;
     --pc-cp: 16px;
-    --pc-stage-h: 500px;
+    --pc-stage-h: 408px;
   }
 
   .pc-inner {
