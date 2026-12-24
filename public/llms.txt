@@ -5,7 +5,7 @@
 ## Secciones de la página principal
 
 - [Inicio](https://mcecilialuna-dev.netlify.app/#inicio): Presentación y llamado a contarle el proyecto.
-- [Empresas](https://mcecilialuna-dev.netlify.app/#empresas): Dónde trabajó o trabaja: SIGMMA (desarrolladora full stack, desde 05/2024), Instituto NOA (profesora, desde 08/2025), Iglesia de Cristo Tucumán (desarrolladora front-end, desde 11/2025), Bless Inmobiliaria (programadora full stack, desde 02/2026) y Fundación Valores Para Mi Ciudad (desarrolladora front-end, desde 03/2026).
+- [Empresas](https://mcecilialuna-dev.netlify.app/#empresas): Dónde trabajó o trabaja: SIGMMA (desarrolladora full stack, desde 05/2024), Instituto NOA (profesora de programación, desde 08/2025), Iglesia de Cristo Tucumán (desarrolladora front-end, desde 11/2025), Bless Inmobiliaria (programadora full stack, desde 02/2026) y Fundación Valores Para Mi Ciudad (desarrolladora front-end, desde 03/2026).
 - [Referencias](https://mcecilialuna-dev.netlify.app/#referencias): Testimonios de empleadores, compañeros y estudiantes, publicados con su consentimiento. La sección sólo aparece si hay referencias publicadas.
 - [Presentación](https://mcecilialuna-dev.netlify.app/#presentacion): Programa desde 2022 y da clases de programación.
 - [Cómo trabajo](https://mcecilialuna-dev.netlify.app/#como-trabajo): Cinco pasos: charlamos, definimos el alcance, diseño, desarrollo y publicamos.

@@ -1,6 +1,6 @@
-# Portfolio de Cecilia Luna
+# Portfolio de María Cecilia Luna
 
-Portfolio profesional que fusiona Desarrollo Web Frontend, Diseño UX/UI y Docencia Tecnológica (Teaching). Especializado en React, optimización de performance e interacciones de usuario de alta fidelidad.
+Portfolio de María Cecilia Luna, desarrolladora full stack y diseñadora UX/UI. Diseño y desarrollo web profesional. Tucumán, Argentina.
 
 ## 🚀 Tecnologías
 
@@ -135,7 +135,6 @@ Edita `src/db/data.js` y agrega un objeto al array `projects` utilizando `uuidv4
   featured: true, // Opcional: los destacados van primero
   tags: "React · Vite", // Stack
   description: "De qué se trata, hasta 90 caracteres.",
-  highlight: "Lo más valioso para contar, hasta 90 caracteres.",
   imageUrl: "/images/projects/proyecto.webp", // Imagen fija
   videoUrl: "/videos/projects/proyecto.mp4", // Opcional: muestra animada de hasta 5 s
   liveUrl: "https://proyecto.com", // El botón usa liveUrl, figmaUrl o repoUrl, en ese orden. Sin ninguno, no hay botón
@@ -200,7 +199,7 @@ El proyecto está configurado para deployment automático en Netlify:
 
 El sitio maneja todo el SEO y metadatos de forma dinámica utilizando `react-helmet-async`. Antes de hacer un despliegue en un dominio nuevo, actualiza:
 
-1. **SEO.jsx**: Abre `src/components/SEO.jsx` y modifica la constante `SITE_URL` con el dominio final en producción. Las rutas internas heredarán esta URL para sus tags Canonical y Open Graph.
+1. **seo.js**: Abre `src/db/seo.js` y modifica la constante `SITE_URL` con el dominio final en producción. Las rutas internas heredarán esta URL para sus tags Canonical y Open Graph.
 2. **index.html**: Actualiza el dominio absoluto de los meta estáticos, Open Graph, Twitter Card y el JSON-LD `Person`.
 3. **sitemap.xml**: Reemplaza las URLs en `public/sitemap.xml` con tu dominio real.
 4. **robots.txt**: Actualiza la ruta del sitemap en `public/robots.txt`.
@@ -232,4 +231,4 @@ Este proyecto es personal y privado.
 
 ## 🙏 Créditos
 
-Desarrollado por Cecilia Luna
+Desarrollado por María Cecilia Luna

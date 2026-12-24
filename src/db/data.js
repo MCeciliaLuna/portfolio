@@ -96,7 +96,7 @@ const data = {
     subtitle: "Todo comenzó como un juego y se volvió una pasión",
     videoUrl: "https://www.youtube-nocookie.com/embed/4pwIPI3ecD8?start=231",
     videoTitle:
-      "Entrevista como caso de éxito para Rolling Code School — Cecilia Luna",
+      "Entrevista como caso de éxito de Rolling Code School — María Cecilia Luna",
   },
   hero: {
     titleLines: ["Vos contame,", "yo me encargo."],
@@ -152,7 +152,7 @@ const data = {
     },
     {
       id: uuidv4(),
-      title: "Bless Inmobiliaria Web",
+      title: "Bless Inmobiliaria",
       featured: true,
       tags: "React · Node.js · Express · MongoDB",
       description: "Web pública con catálogo, panel interno para cargar propiedades y API propia.",
@@ -162,7 +162,7 @@ const data = {
     },
     {
       id: uuidv4(),
-      title: "Iglesia de Cristo Tucumán Web",
+      title: "Iglesia de Cristo Tucumán",
       tags: "React · TypeScript · Tailwind CSS",
       description: "Web institucional: quiénes son, en qué creen y cómo contactarlos.",
       imageUrl: "/images/projects/iglesia.webp",
@@ -180,7 +180,7 @@ const data = {
     },
     {
       id: uuidv4(),
-      title: "Fortín Tucumano Web",
+      title: "Fortín Tucumano",
       tags: "React · Vite · CSS",
       description: "Web de la peña de hinchas de Vélez en Tucumán.",
       imageUrl: "/images/projects/fortin.webp",
@@ -189,7 +189,7 @@ const data = {
     },
     {
       id: uuidv4(),
-      title: "Plan Go APP",
+      title: "Plan Go",
       tags: "Figma · UX/UI",
       description: "Diseño de una app para descubrir eventos y sumarlos a tu agenda.",
       imageUrl: "/images/projects/plango.webp",
@@ -287,7 +287,7 @@ const data = {
       name: "Instituto NOA",
       logo: "/images/companies/instituto-noa.webp",
       url: "https://institutonoa.com.ar/",
-      role: "Profesora",
+      role: "Profesora de Programación",
       startDate: "2025-08",
       endDate: null,
     },
